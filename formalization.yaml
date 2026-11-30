@@ -1,0 +1,629 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
+  description: >-
+    Chessboard-oriented 2x2 domino flips on an m x n rectangle (mn even) form a graded distributive lattice L(m, n). All 5/5 proved main results are formalized unconditionally in pure-kernel Lean 4.35 + Mathlib (137 compared theorems, 0 sorry, 0 native_decide, standard axioms only): (1) every tileable width-3 rectangle (3 x 2k, 2k x 3, k >= 1) is rank-symmetric and rank-unimodal with centered flat-row sum S_k(q) = sum F_{k,j}[2j+1] (F_{k,j} >= 0); (2) L(3, 2k) = L_k = J(P_k) for the (4k-2)-element hexagon-chain poset P_k, rational generating function, D_k = u V_{k-1}(c), 3x3 transfer matrix T, and OEIS A001835 recurrence; (3) signed-matching UM-word model, four-type reflection involution Phi proving a_j - a_{j+1} = f_{k,j} >= 0, and strict positivity f_{k,j} > 0 for k = 4 and k >= 6; (4) forced palindromy (m odd, n odd, or m = n) and log-concavity, real-rootedness, and block-nonnegative 3x3 matrix obstructions; and (5) Thurston Young-diagram grading, 7 worked rectangles, and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49). Conjecture 6 (m, n >= 4) remains open. Unrefereed. https://mathdiscoveries.org/results/domino-flips
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B45", "05A15", "06D05", "68V20"]
+
+sources:
+  - title: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/domino-flips"
+    type: paper
+    location: "https://mathdiscoveries.org/results/domino-flips"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 preprint. Covers all 5/5 proved main results and all 5/5 abstract
+      claims unconditionally in pure-kernel Lean 4 (137 compared theorems in this repository;
+      326/326 audited public declarations in the companion verification archive). Conjecture 6
+      (rank-unimodality of rectangular domino flip lattices for widths m, n >= 4 with mn even)
+      remains explicitly open; extended compute-scale replay (40,544 width-3 tilings, 29,678
+      UM-words, DP to k = 60, 76-square staircase) and archived multi-program sweeps up to
+      18 x 20 are separated in Section 4 as secondary external certificates. Generated and checked
+      by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      refereed the proof.
+
+status:
+  scope: >-
+    All 137 compared theorems in comparator.json (and all DominoFlips modules in this
+    repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero
+    native_decide, and only standard axioms [propext, Classical.choice, Quot.sound]; all 326/326
+    public declarations of the companion manuscript snapshot are axiom-audited in the
+    downloadable verification archive at mathdiscoveries.org. sorry_count does not count the
+    sorry bodies of the statements in Challenge.lean, which Solution.lean proves. Conjecture 6
+    (widths m, n >= 4) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent cross-family OpenAI audit verified statement fidelity against the Google formalizer across all 5 proved main results, the abstract inventory, and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization with slice-lattice encoding, hexagon-chain order ideals, formal power series and transfer matrix identities, sign-reversing edge-switching and four-type reflection involutions, Thurston height grading on Young diagrams, and proved-sound column-major transfer DP."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on any of the 5 proved main results or 5 abstract claims (Conjecture 6 for widths m, n >= 4 remains explicitly open; extended compute-scale replay and archived multi-program sweeps through 18 x 20 are separated in Section 4 of the companion preprint as secondary external certificates)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 5/5 Lean-proved main results passed an independent blind read-only cross-family OpenAI
+    statement-fidelity audit (against the Google formalizer) covering every theorem, proposition,
+    lemma, abstract claim, and the full 326-theorem axiom transcript, plus Palomar Comparator
+    verification across all 137 compared theorems. No human mathematician has yet refereed
+    the proof.
+
+alignment:
+  namespace: "DominoFlipsChallenge"
+  statements:
+    - source: "sanity_isBlue_origin"
+      lean: "DominoFlipsChallenge.sanity_isBlue_origin"
+      module: "Solution"
+      status: proved
+    - source: "sanity_isBlue_0_1"
+      lean: "DominoFlipsChallenge.sanity_isBlue_0_1"
+      module: "Solution"
+      status: proved
+    - source: "sanity_vertWeight_0_1"
+      lean: "DominoFlipsChallenge.sanity_vertWeight_0_1"
+      module: "Solution"
+      status: proved
+    - source: "sanity_rect_3x4_rank3"
+      lean: "DominoFlipsChallenge.sanity_rect_3x4_rank3"
+      module: "Solution"
+      status: proved
+    - source: "sanity_staircase40_rank13"
+      lean: "DominoFlipsChallenge.sanity_staircase40_rank13"
+      module: "Solution"
+      status: proved
+    - source: "isBlue_iff"
+      lean: "DominoFlipsChallenge.isBlue_iff"
+      module: "Solution"
+      status: proved
+    - source: "isBlue_swap"
+      lean: "DominoFlipsChallenge.isBlue_swap"
+      module: "Solution"
+      status: proved
+    - source: "mem_rectBoard"
+      lean: "DominoFlipsChallenge.mem_rectBoard"
+      module: "Solution"
+      status: proved
+    - source: "card_rectBoard"
+      lean: "DominoFlipsChallenge.card_rectBoard"
+      module: "Solution"
+      status: proved
+    - source: "isYoungBoard_rectBoard"
+      lean: "DominoFlipsChallenge.isYoungBoard_rectBoard"
+      module: "Solution"
+      status: proved
+    - source: "domino_card_cells"
+      lean: "DominoFlipsChallenge.domino_card_cells"
+      module: "Solution"
+      status: proved
+    - source: "domino_cells_injective"
+      lean: "DominoFlipsChallenge.domino_cells_injective"
+      module: "Solution"
+      status: proved
+    - source: "domino_transpose_transpose"
+      lean: "DominoFlipsChallenge.domino_transpose_transpose"
+      module: "Solution"
+      status: proved
+    - source: "tiling_card_doms_mul_two"
+      lean: "DominoFlipsChallenge.tiling_card_doms_mul_two"
+      module: "Solution"
+      status: proved
+    - source: "rectBoard_odd_isEmpty"
+      lean: "DominoFlipsChallenge.rectBoard_odd_isEmpty"
+      module: "Solution"
+      status: proved
+    - source: "rectBoard_3_odd_isEmpty"
+      lean: "DominoFlipsChallenge.rectBoard_3_odd_isEmpty"
+      module: "Solution"
+      status: proved
+    - source: "upFlip_psi"
+      lean: "DominoFlipsChallenge.upFlip_psi"
+      module: "Solution"
+      status: proved
+    - source: "upFlip_totalHorizWeight"
+      lean: "DominoFlipsChallenge.upFlip_totalHorizWeight"
+      module: "Solution"
+      status: proved
+    - source: "upFlipPath_psi"
+      lean: "DominoFlipsChallenge.upFlipPath_psi"
+      module: "Solution"
+      status: proved
+    - source: "upFlipPath_length_unique"
+      lean: "DominoFlipsChallenge.upFlipPath_length_unique"
+      module: "Solution"
+      status: proved
+    - source: "upFlipPath_acyclic"
+      lean: "DominoFlipsChallenge.upFlipPath_acyclic"
+      module: "Solution"
+      status: proved
+    - source: "isUnimodal_iff_no_dip"
+      lean: "DominoFlipsChallenge.isUnimodal_iff_no_dip"
+      module: "Solution"
+      status: proved
+    - source: "isUnimodal_reverse"
+      lean: "DominoFlipsChallenge.isUnimodal_reverse"
+      module: "Solution"
+      status: proved
+    - source: "young_unique_minimal_and_graded"
+      lean: "DominoFlipsChallenge.young_unique_minimal_and_graded"
+      module: "Solution"
+      status: proved
+    - source: "tilingRankCount_eq_card_psi"
+      lean: "DominoFlipsChallenge.tilingRankCount_eq_card_psi"
+      module: "Solution"
+      status: proved
+    - source: "sum_tilingRankCount_eq_card"
+      lean: "DominoFlipsChallenge.sum_tilingRankCount_eq_card"
+      module: "Solution"
+      status: proved
+    - source: "width3Vec_coordSum_bounds"
+      lean: "DominoFlipsChallenge.width3Vec_coordSum_bounds"
+      module: "Solution"
+      status: proved
+    - source: "width3Vec_covBy_iff_unitStepUp"
+      lean: "DominoFlipsChallenge.width3Vec_covBy_iff_unitStepUp"
+      module: "Solution"
+      status: proved
+    - source: "width3_bijection_and_grading"
+      lean: "DominoFlipsChallenge.width3_bijection_and_grading"
+      module: "Solution"
+      status: proved
+    - source: "tilingRankCount_width3_eq_card"
+      lean: "DominoFlipsChallenge.tilingRankCount_width3_eq_card"
+      module: "Solution"
+      status: proved
+    - source: "tilingRankCount_width3_eq_zero_of_gt"
+      lean: "DominoFlipsChallenge.tilingRankCount_width3_eq_zero_of_gt"
+      module: "Solution"
+      status: proved
+    - source: "tilingRankCount_width3_transpose"
+      lean: "DominoFlipsChallenge.tilingRankCount_width3_transpose"
+      module: "Solution"
+      status: proved
+    - source: "card_hexagonElem_of_pos"
+      lean: "DominoFlipsChallenge.card_hexagonElem_of_pos"
+      module: "Solution"
+      status: proved
+    - source: "hexagonElem_covBy_iff"
+      lean: "DominoFlipsChallenge.hexagonElem_covBy_iff"
+      module: "Solution"
+      status: proved
+    - source: "width3Vec_orderIso_hexIdeal"
+      lean: "DominoFlipsChallenge.width3Vec_orderIso_hexIdeal"
+      module: "Solution"
+      status: proved
+    - source: "cPoly_eq_uPoly"
+      lean: "DominoFlipsChallenge.cPoly_eq_uPoly"
+      module: "Solution"
+      status: proved
+    - source: "blockPoly_zero"
+      lean: "DominoFlipsChallenge.blockPoly_zero"
+      module: "Solution"
+      status: proved
+    - source: "blockPoly_one"
+      lean: "DominoFlipsChallenge.blockPoly_one"
+      module: "Solution"
+      status: proved
+    - source: "blockPoly_two"
+      lean: "DominoFlipsChallenge.blockPoly_two"
+      module: "Solution"
+      status: proved
+    - source: "coeff_blockPoly"
+      lean: "DominoFlipsChallenge.coeff_blockPoly"
+      module: "Solution"
+      status: proved
+    - source: "isBlockNonneg_add"
+      lean: "DominoFlipsChallenge.isBlockNonneg_add"
+      module: "Solution"
+      status: proved
+    - source: "isBlockNonneg_mul"
+      lean: "DominoFlipsChallenge.isBlockNonneg_mul"
+      module: "Solution"
+      status: proved
+    - source: "symm_and_unimodal_of_blockDecomp"
+      lean: "DominoFlipsChallenge.symm_and_unimodal_of_blockDecomp"
+      module: "Solution"
+      status: proved
+    - source: "tilingRankCount_width3_eq_S_coeff"
+      lean: "DominoFlipsChallenge.tilingRankCount_width3_eq_S_coeff"
+      module: "Solution"
+      status: proved
+    - source: "S_symm"
+      lean: "DominoFlipsChallenge.S_symm"
+      module: "Solution"
+      status: proved
+    - source: "S_eq_centered_rankPoly"
+      lean: "DominoFlipsChallenge.S_eq_centered_rankPoly"
+      module: "Solution"
+      status: proved
+    - source: "S_eq_Tmat_pow"
+      lean: "DominoFlipsChallenge.S_eq_Tmat_pow"
+      module: "Solution"
+      status: proved
+    - source: "trace_Tmat"
+      lean: "DominoFlipsChallenge.trace_Tmat"
+      module: "Solution"
+      status: proved
+    - source: "det_Tmat"
+      lean: "DominoFlipsChallenge.det_Tmat"
+      module: "Solution"
+      status: proved
+    - source: "principalMinors_Tmat"
+      lean: "DominoFlipsChallenge.principalMinors_Tmat"
+      module: "Solution"
+      status: proved
+    - source: "charpoly_Tmat"
+      lean: "DominoFlipsChallenge.charpoly_Tmat"
+      module: "Solution"
+      status: proved
+    - source: "D_one"
+      lean: "DominoFlipsChallenge.D_one"
+      module: "Solution"
+      status: proved
+    - source: "D_two"
+      lean: "DominoFlipsChallenge.D_two"
+      module: "Solution"
+      status: proved
+    - source: "D_recurrence"
+      lean: "DominoFlipsChallenge.D_recurrence"
+      module: "Solution"
+      status: proved
+    - source: "D_eq_uPoly_mul_V"
+      lean: "DominoFlipsChallenge.D_eq_uPoly_mul_V"
+      module: "Solution"
+      status: proved
+    - source: "D_symm"
+      lean: "DominoFlipsChallenge.D_symm"
+      module: "Solution"
+      status: proved
+    - source: "S_recurrence"
+      lean: "DominoFlipsChallenge.S_recurrence"
+      module: "Solution"
+      status: proved
+    - source: "S_one"
+      lean: "DominoFlipsChallenge.S_one"
+      module: "Solution"
+      status: proved
+    - source: "S_eq_sum_D"
+      lean: "DominoFlipsChallenge.S_eq_sum_D"
+      module: "Solution"
+      status: proved
+    - source: "S_powerSeries_identity"
+      lean: "DominoFlipsChallenge.S_powerSeries_identity"
+      module: "Solution"
+      status: proved
+    - source: "evalOne_S_eq_card"
+      lean: "DominoFlipsChallenge.evalOne_S_eq_card"
+      module: "Solution"
+      status: proved
+    - source: "card_tiling_width3_recurrence"
+      lean: "DominoFlipsChallenge.card_tiling_width3_recurrence"
+      module: "Solution"
+      status: proved
+    - source: "card_tiling_3x2"
+      lean: "DominoFlipsChallenge.card_tiling_3x2"
+      module: "Solution"
+      status: proved
+    - source: "card_tiling_3x4"
+      lean: "DominoFlipsChallenge.card_tiling_3x4"
+      module: "Solution"
+      status: proved
+    - source: "card_tiling_3x6"
+      lean: "DominoFlipsChallenge.card_tiling_3x6"
+      module: "Solution"
+      status: proved
+    - source: "card_tiling_3x8"
+      lean: "DominoFlipsChallenge.card_tiling_3x8"
+      module: "Solution"
+      status: proved
+    - source: "no_blockNonneg_3x3_matrix"
+      lean: "DominoFlipsChallenge.no_blockNonneg_3x3_matrix"
+      module: "Solution"
+      status: proved
+    - source: "D_eq_admissible_umwords"
+      lean: "DominoFlipsChallenge.D_eq_admissible_umwords"
+      module: "Solution"
+      status: proved
+    - source: "prefixHeight_nonneg_of_eventFree"
+      lean: "DominoFlipsChallenge.prefixHeight_nonneg_of_eventFree"
+      module: "Solution"
+      status: proved
+    - source: "eventFree_iff_conditions"
+      lean: "DominoFlipsChallenge.eventFree_iff_conditions"
+      module: "Solution"
+      status: proved
+    - source: "D_diff_eq_eventFree"
+      lean: "DominoFlipsChallenge.D_diff_eq_eventFree"
+      module: "Solution"
+      status: proved
+    - source: "D_coeff_eq_zero_of_abs_ge"
+      lean: "DominoFlipsChallenge.D_coeff_eq_zero_of_abs_ge"
+      module: "Solution"
+      status: proved
+    - source: "D_block_decomp"
+      lean: "DominoFlipsChallenge.D_block_decomp"
+      module: "Solution"
+      status: proved
+    - source: "width3_block_decomp"
+      lean: "DominoFlipsChallenge.width3_block_decomp"
+      module: "Solution"
+      status: proved
+    - source: "width3_rank_symm_and_unimodal"
+      lean: "DominoFlipsChallenge.width3_rank_symm_and_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "width3_rank_symmetric"
+      lean: "DominoFlipsChallenge.width3_rank_symmetric"
+      module: "Solution"
+      status: proved
+    - source: "width3_rank_unimodal"
+      lean: "DominoFlipsChallenge.width3_rank_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "width3_conjecture_holds"
+      lean: "DominoFlipsChallenge.width3_conjecture_holds"
+      module: "Solution"
+      status: proved
+    - source: "width3_transposed_rank_symmetric"
+      lean: "DominoFlipsChallenge.width3_transposed_rank_symmetric"
+      module: "Solution"
+      status: proved
+    - source: "width3_transposed_rank_unimodal"
+      lean: "DominoFlipsChallenge.width3_transposed_rank_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "width3_transposed_conjecture_holds"
+      lean: "DominoFlipsChallenge.width3_transposed_conjecture_holds"
+      module: "Solution"
+      status: proved
+    - source: "eventFreeCount_le_succ"
+      lean: "DominoFlipsChallenge.eventFreeCount_le_succ"
+      module: "Solution"
+      status: proved
+    - source: "eventFreeCount_pos"
+      lean: "DominoFlipsChallenge.eventFreeCount_pos"
+      module: "Solution"
+      status: proved
+    - source: "D_strictly_decreasing"
+      lean: "DominoFlipsChallenge.D_strictly_decreasing"
+      module: "Solution"
+      status: proved
+    - source: "rectBoard_tileable_of_even"
+      lean: "DominoFlipsChallenge.rectBoard_tileable_of_even"
+      module: "Solution"
+      status: proved
+    - source: "rectBoard_unique_min_max_and_topRank"
+      lean: "DominoFlipsChallenge.rectBoard_unique_min_max_and_topRank"
+      module: "Solution"
+      status: proved
+    - source: "rectBoard_selfDual_and_palindromic"
+      lean: "DominoFlipsChallenge.rectBoard_selfDual_and_palindromic"
+      module: "Solution"
+      status: proved
+    - source: "splits_reverse_real"
+      lean: "DominoFlipsChallenge.splits_reverse_real"
+      module: "Solution"
+      status: proved
+    - source: "splits_derivative_real"
+      lean: "DominoFlipsChallenge.splits_derivative_real"
+      module: "Solution"
+      status: proved
+    - source: "quadratic_discriminant_nonneg_of_splits"
+      lean: "DominoFlipsChallenge.quadratic_discriminant_nonneg_of_splits"
+      module: "Solution"
+      status: proved
+    - source: "newton_ineq_of_splits_real"
+      lean: "DominoFlipsChallenge.newton_ineq_of_splits_real"
+      module: "Solution"
+      status: proved
+    - source: "logConcave_of_splits_real"
+      lean: "DominoFlipsChallenge.logConcave_of_splits_real"
+      module: "Solution"
+      status: proved
+    - source: "not_splits_of_not_isLogConcave"
+      lean: "DominoFlipsChallenge.not_splits_of_not_isLogConcave"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x2_not_splits"
+      lean: "DominoFlipsChallenge.rect_3x2_not_splits"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x4_not_splits"
+      lean: "DominoFlipsChallenge.rect_3x4_not_splits"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x6_not_splits"
+      lean: "DominoFlipsChallenge.rect_3x6_not_splits"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x8_not_splits"
+      lean: "DominoFlipsChallenge.rect_3x8_not_splits"
+      module: "Solution"
+      status: proved
+    - source: "width3_small_failures"
+      lean: "DominoFlipsChallenge.width3_small_failures"
+      module: "Solution"
+      status: proved
+    - source: "rect_2x3_card"
+      lean: "DominoFlipsChallenge.rect_2x3_card"
+      module: "Solution"
+      status: proved
+    - source: "rect_2x3_upFlipCount"
+      lean: "DominoFlipsChallenge.rect_2x3_upFlipCount"
+      module: "Solution"
+      status: proved
+    - source: "rect_2x3_rankCountList"
+      lean: "DominoFlipsChallenge.rect_2x3_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_2x3_unimodal"
+      lean: "DominoFlipsChallenge.rect_2x3_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x2_upFlipCount"
+      lean: "DominoFlipsChallenge.rect_3x2_upFlipCount"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x2_rankCountList"
+      lean: "DominoFlipsChallenge.rect_3x2_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x2_no_real_roots"
+      lean: "DominoFlipsChallenge.rect_3x2_no_real_roots"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x4_upFlipCount"
+      lean: "DominoFlipsChallenge.rect_3x4_upFlipCount"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x4_rankCountList"
+      lean: "DominoFlipsChallenge.rect_3x4_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x4_not_logConcave"
+      lean: "DominoFlipsChallenge.rect_3x4_not_logConcave"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x4_card"
+      lean: "DominoFlipsChallenge.rect_4x4_card"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x4_upFlipCount"
+      lean: "DominoFlipsChallenge.rect_4x4_upFlipCount"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x4_rankCountList"
+      lean: "DominoFlipsChallenge.rect_4x4_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x4_symmetric"
+      lean: "DominoFlipsChallenge.rect_4x4_symmetric"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x4_unimodal"
+      lean: "DominoFlipsChallenge.rect_4x4_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x4_flat_top"
+      lean: "DominoFlipsChallenge.rect_4x4_flat_top"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x6_upFlipCount"
+      lean: "DominoFlipsChallenge.rect_3x6_upFlipCount"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x6_rankCountList"
+      lean: "DominoFlipsChallenge.rect_3x6_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x6_not_logConcave"
+      lean: "DominoFlipsChallenge.rect_3x6_not_logConcave"
+      module: "Solution"
+      status: proved
+    - source: "S_3_block_stack"
+      lean: "DominoFlipsChallenge.S_3_block_stack"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x8_rankCountList"
+      lean: "DominoFlipsChallenge.rect_3x8_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_3x8_not_logConcave"
+      lean: "DominoFlipsChallenge.rect_3x8_not_logConcave"
+      module: "Solution"
+      status: proved
+    - source: "S_4_block_stack"
+      lean: "DominoFlipsChallenge.S_4_block_stack"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x6_card"
+      lean: "DominoFlipsChallenge.rect_4x6_card"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x6_rankCountList"
+      lean: "DominoFlipsChallenge.rect_4x6_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x6_unimodal"
+      lean: "DominoFlipsChallenge.rect_4x6_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "rect_4x6_not_symmetric"
+      lean: "DominoFlipsChallenge.rect_4x6_not_symmetric"
+      module: "Solution"
+      status: proved
+    - source: "staircase40_isYoungBoard"
+      lean: "DominoFlipsChallenge.staircase40_isYoungBoard"
+      module: "Solution"
+      status: proved
+    - source: "staircase40_card_cells"
+      lean: "DominoFlipsChallenge.staircase40_card_cells"
+      module: "Solution"
+      status: proved
+    - source: "staircase40_card_tilings"
+      lean: "DominoFlipsChallenge.staircase40_card_tilings"
+      module: "Solution"
+      status: proved
+    - source: "staircase40_rankCountList"
+      lean: "DominoFlipsChallenge.staircase40_rankCountList"
+      module: "Solution"
+      status: proved
+    - source: "staircase40_dip"
+      lean: "DominoFlipsChallenge.staircase40_dip"
+      module: "Solution"
+      status: proved
+    - source: "staircase40_not_unimodal"
+      lean: "DominoFlipsChallenge.staircase40_not_unimodal"
+      module: "Solution"
+      status: proved
+    - source: "exists_nonunimodal_youngBoard"
+      lean: "DominoFlipsChallenge.exists_nonunimodal_youngBoard"
+      module: "Solution"
+      status: proved
+    - source: "paper_thm1_width3_main"
+      lean: "DominoFlipsChallenge.paper_thm1_width3_main"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop2_slice_lattice"
+      lean: "DominoFlipsChallenge.paper_prop2_slice_lattice"
+      module: "Solution"
+      status: proved
+    - source: "paper_lem3_um_involution"
+      lean: "DominoFlipsChallenge.paper_lem3_um_involution"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop4_rect_sym_failures"
+      lean: "DominoFlipsChallenge.paper_prop4_rect_sym_failures"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop5_worked_and_staircase"
+      lean: "DominoFlipsChallenge.paper_prop5_worked_and_staircase"
+      module: "Solution"
+      status: proved

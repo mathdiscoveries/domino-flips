@@ -1,0 +1,31 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census (Lean 4 Formalization)",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5/5 proved main results (100%) and all 5/5 abstract claims (100%) (137 compared theorems in Challenge.lean / Solution.lean; 326/326 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only): rank symmetry, unimodality, and centered flat-row decomposition S_k(q) = sum F_{k,j}[2j+1] for every tileable width-3 rectangle (3 x 2k and 2k x 3, k >= 1); slice lattice and hexagon-chain order-ideal isomorphisms L(3, 2k) = L_k = J(P_k), exact rational generating function, D_k = u V_{k-1}(c), 3x3 transfer matrix T, and OEIS A001835 recurrence; signed-matching UM-word model, four-type reflection involution Phi proving a_j - a_{j+1} = f_{k,j} >= 0, and strict positivity f_{k,j} > 0 for k = 4 and all k >= 6; forced palindromy for m odd, n odd, or m = n alongside log-concavity, real-rootedness, and 3x3 block-nonnegative transfer-matrix obstructions; and universal Thurston grading on downward-closed Young diagrams, 7 worked rectangles, and the non-unimodal 40-square staircase (8, 7, 6, 6, 6, 6, 1) (580 tilings, dip 49, 48, 49). Conjecture 6 (widths m, n >= 4) remains open. Generated and checked by AI research agents. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "domino tilings",
+    "flip lattice",
+    "rank unimodality",
+    "distributive lattices",
+    "sign-reversing involution"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/domino-flips",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents."
+}

@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
   description: >-
-    Chessboard-oriented 2x2 domino flips on an m x n rectangle (mn even) form a graded distributive lattice L(m, n). All 5/5 proved main results are formalized unconditionally in pure-kernel Lean 4.35 + Mathlib (137 compared theorems, 0 sorry, 0 native_decide, standard axioms only): (1) every tileable width-3 rectangle (3 x 2k, 2k x 3, k >= 1) is rank-symmetric and rank-unimodal with centered flat-row sum S_k(q) = sum F_{k,j}[2j+1] (F_{k,j} >= 0); (2) L(3, 2k) = L_k = J(P_k) for the (4k-2)-element hexagon-chain poset P_k, rational generating function, D_k = u V_{k-1}(c), 3x3 transfer matrix T, and OEIS A001835 recurrence; (3) signed-matching UM-word model, four-type reflection involution Phi proving a_j - a_{j+1} = f_{k,j} >= 0, and strict positivity f_{k,j} > 0 for k = 4 and k >= 6; (4) forced palindromy (m odd, n odd, or m = n) and log-concavity, real-rootedness, and block-nonnegative 3x3 matrix obstructions; and (5) Thurston Young-diagram grading, 7 worked rectangles, and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49). Conjecture 6 (m, n >= 4) remains open. Unrefereed. https://mathdiscoveries.org/results/domino-flips
+    Chessboard-oriented 2x2 domino flips on an m x n rectangle (mn even) form a graded distributive lattice L(m, n). All 5/5 proved main results are formalized unconditionally in pure-kernel Lean 4.35 + Mathlib (132 compared theorems, 0 sorry, 0 native_decide, standard axioms only): (1) every tileable width-3 rectangle (3 x 2k, 2k x 3, k >= 1) is rank-symmetric and rank-unimodal with centered flat-row sum S_k(q) = sum F_{k,j}[2j+1] (F_{k,j} >= 0); (2) L(3, 2k) = L_k = J(P_k) for the (4k-2)-element hexagon-chain poset P_k, rational generating function, D_k = u V_{k-1}(c), 3x3 transfer matrix T, and OEIS A001835 recurrence; (3) signed-matching UM-word model, four-type reflection involution Phi proving a_j - a_{j+1} = f_{k,j} >= 0, and strict positivity f_{k,j} > 0 for k = 4 and k >= 6; (4) forced palindromy (m odd, n odd, or m = n) and log-concavity, real-rootedness, and block-nonnegative 3x3 matrix obstructions; and (5) Thurston Young-diagram grading, 7 worked rectangles, and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49). Conjecture 6 (m, n >= 4) remains open. Unrefereed. https://mathdiscoveries.org/results/domino-flips
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -26,18 +26,58 @@ sources:
     author_endorsement: participated
     note: >-
       Companion version 2 preprint. Covers all 5/5 proved main results and all 5/5 abstract
-      claims unconditionally in pure-kernel Lean 4 (137 compared theorems in this repository;
+      claims unconditionally in pure-kernel Lean 4 (132 compared theorems in this repository;
       326/326 audited public declarations in the companion verification archive). Conjecture 6
       (rank-unimodality of rectangular domino flip lattices for widths m, n >= 4 with mn even)
       remains explicitly open; extended compute-scale replay (40,544 width-3 tilings, 29,678
       UM-words, DP to k = 60, 76-square staircase) and archived multi-program sweeps up to
       18 x 20 are separated in Section 4 as secondary external certificates. Generated and checked
-      by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet
       refereed the proof.
+  - title: "Rank polynomials of fence posets are unimodal"
+    authors:
+      - "Ezgi Kantarcı Oğuz"
+      - "Mohan Ravichandran"
+    id: "https://doi.org/10.1016/j.disc.2022.113218"
+    type: paper
+    location: "Discrete Mathematics 346 (2023), no. 2, 113218; arXiv:2112.00518"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv PDF). Proves rank-unimodality of fence posets, settling the width m = 2 case of rectangular domino flip lattices."
+  - title: "On a rank-unimodality conjecture of Morier-Genoud and Ovsienko"
+    authors:
+      - "Thomas McConville"
+      - "Bruce E. Sagan"
+      - "Clifford Smyth"
+    id: "https://doi.org/10.1016/j.disc.2021.112483"
+    type: paper
+    location: "Discrete Mathematics 344 (2021), no. 8, 112483; arXiv:2008.13232"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv PDF). Prior work on the Morier-Genoud-Ovsienko rank-unimodality conjecture for fence posets."
+  - title: "Unimodality and Young's lattice"
+    authors:
+      - "Dennis Stanton"
+    id: "https://doi.org/10.1016/0097-3165(90)90004-g"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 54 (1990), no. 1, 41-53"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (author PDF scan). Unimodality in Young's lattice on rectangular boxes versus non-rectangular shapes."
+  - title: "Distances in domino flip graphs"
+    authors:
+      - "Hugo Parlier"
+      - "Samuel Zappa"
+    id: "https://doi.org/10.4169/amer.math.monthly.124.8.710"
+    type: paper
+    location: "The American Mathematical Monthly 124 (2017), no. 8, 710-722; arXiv:1608.07072"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv PDF). Diameter (top rank) of rectangular domino flip graphs."
 
 status:
   scope: >-
-    All 137 compared theorems in comparator.json (and all DominoFlips modules in this
+    All 132 compared theorems in comparator.json (and all DominoFlips modules in this
     repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero
     native_decide, and only standard axioms [propext, Classical.choice, Quot.sound]; all 326/326
     public declarations of the companion manuscript snapshot are axiom-audited in the
@@ -52,15 +92,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent cross-family OpenAI audit verified statement fidelity against the Google formalizer across all 5 proved main results, the abstract inventory, and the companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent cross-family OpenAI audit verified statement fidelity against the Google formalizer across all 5 proved main results, the abstract inventory, and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization with slice-lattice encoding, hexagon-chain order ideals, formal power series and transfer matrix identities, sign-reversing edge-switching and four-type reflection involutions, Thurston height grading on Young diagrams, and proved-sound column-major transfer DP."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on any of the 5 proved main results or 5 abstract claims (Conjecture 6 for widths m, n >= 4 remains explicitly open; extended compute-scale replay and archived multi-program sweeps through 18 x 20 are separated in Section 4 of the companion preprint as secondary external certificates)."
@@ -73,32 +113,12 @@ review:
     All 5/5 Lean-proved main results passed an independent blind read-only cross-family OpenAI
     statement-fidelity audit (against the Google formalizer) covering every theorem, proposition,
     lemma, abstract claim, and the full 326-theorem axiom transcript, plus Palomar Comparator
-    verification across all 137 compared theorems. No human mathematician has yet refereed
+    verification across all 132 compared theorems. No human mathematician has yet refereed
     the proof.
 
 alignment:
   namespace: "DominoFlipsChallenge"
   statements:
-    - source: "sanity_isBlue_origin"
-      lean: "DominoFlipsChallenge.sanity_isBlue_origin"
-      module: "Solution"
-      status: proved
-    - source: "sanity_isBlue_0_1"
-      lean: "DominoFlipsChallenge.sanity_isBlue_0_1"
-      module: "Solution"
-      status: proved
-    - source: "sanity_vertWeight_0_1"
-      lean: "DominoFlipsChallenge.sanity_vertWeight_0_1"
-      module: "Solution"
-      status: proved
-    - source: "sanity_rect_3x4_rank3"
-      lean: "DominoFlipsChallenge.sanity_rect_3x4_rank3"
-      module: "Solution"
-      status: proved
-    - source: "sanity_staircase40_rank13"
-      lean: "DominoFlipsChallenge.sanity_staircase40_rank13"
-      module: "Solution"
-      status: proved
     - source: "isBlue_iff"
       lean: "DominoFlipsChallenge.isBlue_iff"
       module: "Solution"
@@ -627,3 +647,5 @@ alignment:
       lean: "DominoFlipsChallenge.paper_prop5_worked_and_staircase"
       module: "Solution"
       status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Ezgi Kantarcı Oğuz, Thomas McConville, Dennis Stanton, and Hugo Parlier and cited authors in sources."

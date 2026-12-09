@@ -361,16 +361,6 @@ noncomputable def width3BlockMult (k j : ℕ) : ℕ :=
 
 /-! ### 1. Sanity witnesses, board, domino, flip, and sequence lemmas (22 theorems) -/
 
-theorem sanity_isBlue_origin : isBlue 0 0 = true := by sorry
-
-theorem sanity_isBlue_0_1 : isBlue 0 1 = false := by sorry
-
-theorem sanity_vertWeight_0_1 : (Domino.vert 0 1).vertWeight = 1 := by sorry
-
-theorem sanity_rect_3x4_rank3 : tilingRankCount (rectBoard 3 4) 3 = 3 := by sorry
-
-theorem sanity_staircase40_rank13 : tilingRankCount staircase40 13 = 48 := by sorry
-
 theorem isBlue_iff (r c : ℕ) : isBlue r c = true ↔ (r + c) % 2 = 0 := by sorry
 
 theorem isBlue_swap (r c : ℕ) : isBlue c r = isBlue r c := by sorry

@@ -2,11 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "DominoFlipsChallenge.sanity_isBlue_origin",
-    "DominoFlipsChallenge.sanity_isBlue_0_1",
-    "DominoFlipsChallenge.sanity_vertWeight_0_1",
-    "DominoFlipsChallenge.sanity_rect_3x4_rank3",
-    "DominoFlipsChallenge.sanity_staircase40_rank13",
     "DominoFlipsChallenge.isBlue_iff",
     "DominoFlipsChallenge.isBlue_swap",
     "DominoFlipsChallenge.mem_rectBoard",

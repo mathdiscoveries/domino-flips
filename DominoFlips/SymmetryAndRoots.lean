@@ -19,7 +19,7 @@ import Mathlib.Tactic
 # Forced Palindromy, Newton's Inequality & Non-Real-Rootedness, and Lattice / Characteristic Polynomial Completeness
 
 Completes the 100% unconditional pure-kernel formalization of all proved claims in
-`papers/domino-flips/draft1/`:
+the companion paper:
 
 1. **Proposition 4(1) — Forced Self-Duality and Palindromy (`rectBoard_selfDual_and_palindromic`)**:
    For every tileable rectangle `m × n` (`Even (m * n)`), we prove existence of a tiling,

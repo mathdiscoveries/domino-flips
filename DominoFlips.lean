@@ -13,3 +13,5 @@ public import DominoFlips.UMWords
 public import DominoFlips.TransferDP
 public import DominoFlips.Examples
 public import DominoFlips.SymmetryAndRoots
+public import DominoFlips.PaperDraft2
+public import DominoFlips.ChallengeBridge

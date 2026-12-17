@@ -2,11 +2,11 @@
   "creators": [
     {
       "name": "Hughes, Tyler B.",
-      "orcid": "https://orcid.org/0000-0001-6221-9014"
+      "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census (Lean 4 Formalization)",
-  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5/5 proved main results (100%) and all 5/5 abstract claims (100%) (132 compared theorems in Challenge.lean / Solution.lean; 326/326 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only): rank symmetry, unimodality, and centered flat-row decomposition S_k(q) = sum F_{k,j}[2j+1] for every tileable width-3 rectangle (3 x 2k and 2k x 3, k >= 1); slice lattice and hexagon-chain order-ideal isomorphisms L(3, 2k) = L_k = J(P_k), exact rational generating function, D_k = u V_{k-1}(c), 3x3 transfer matrix T, and OEIS A001835 recurrence; signed-matching UM-word model, four-type reflection involution Phi proving a_j - a_{j+1} = f_{k,j} >= 0, and strict positivity f_{k,j} > 0 for k = 4 and all k >= 6; forced palindromy for m odd, n odd, or m = n alongside log-concavity, real-rootedness, and 3x3 block-nonnegative transfer-matrix obstructions; and universal Thurston grading on downward-closed Young diagrams, 7 worked rectangles, and the non-unimodal 40-square staircase (8, 7, 6, 6, 6, 6, 1) (580 tilings, dip 49, 48, 49). Conjecture 6 (widths m, n >= 4) remains open. Generated and checked by AI research agents. No human mathematician has yet refereed the proof.",
+  "title": "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census",
+  "description": "Lean 4 + Mathlib formalization proving new width-3 domino-flip rank symmetry and unimodality on every 3 x 2k rectangle, the slice-lattice isomorphism L(3, 2k) = L_k = J(P_k) and exact rational generating function, the admissible UM-word reflection involution, forced palindromy and 3 x 3 transfer-matrix obstruction, and classical Thurston Young-board grading alongside new worked rectangles and the 40-square staircase dip (zero sorry in Solution.lean and the audited proof library, zero native_decide, standard axioms only). Generated and checked by AI systems; the human author defined the scope, operated the workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/domino-flips",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -14,18 +14,70 @@
   "keywords": [
     "Lean 4",
     "formalized mathematics",
-    "domino tilings",
-    "flip lattice",
-    "rank unimodality",
-    "distributive lattices",
-    "sign-reversing involution"
+    "theorem proving",
+    "combinatorics"
   ],
   "related_identifiers": [
     {
       "identifier": "https://mathdiscoveries.org/results/domino-flips",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.1080/00029890.1990.11995660",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/bf02570703",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.37236/9474",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2004.03.020",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.disc.2022.113218",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.disc.2021.112483",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0097-3165(90)90004-g",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4169/amer.math.monthly.124.8.710",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0001-8708(86)90095-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1111/j.1749-6632.1989.tb16434.x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00026-022-00600-8",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents."
+  "notes": "Generated and checked by AI systems; the human author defined the scope, operated the workflow, and curated the release. No human mathematician has yet refereed the proof."
 }

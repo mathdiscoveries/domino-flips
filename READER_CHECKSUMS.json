@@ -1,0 +1,142 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "DominoFlips/PaperDraft2.lean",
+      "source_sha256": "552ba9adebba551f1735a436121a247981553bdf6c3ab4232eb9b49ff517d599",
+      "source_lines": 446,
+      "reader_sha256": "552ba9adebba551f1735a436121a247981553bdf6c3ab4232eb9b49ff517d599",
+      "reader_lines": 446,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "665f984c2f0212c9e7edd06ca73fa0c86d954a430f52976b893162ca60c2b79d",
+      "dossier_code_sha256": "c53e521b3aaa91429186836e6681d9118482d9ffc25359547bbcb3c1793d2449",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DominoFlips/VerifyDraft2.lean",
+      "source_sha256": "44343ae91d03c67608b68a7a890c1c5491a92ba28303108a411d1be72f9d3d66",
+      "source_lines": 366,
+      "reader_sha256": "44343ae91d03c67608b68a7a890c1c5491a92ba28303108a411d1be72f9d3d66",
+      "reader_lines": 366,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "327265b16d16cc4a923ac3f041421a544140a09db81a78609f066ee417284a1d",
+      "dossier_code_sha256": "e10a6dae491367349fb59192a3e0a159f935bd09dfa2aa1a0ae92456ac1d28d2",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DominoFlips/fidelity.json",
+      "source_sha256": "d2820ce9b954493719341a7bba01be25dc6e889d1dbc105da46c5e103edb3914",
+      "source_lines": 379,
+      "reader_sha256": "bb396013f831150c4abf92ec79ade036e28771936f815f9b280d8c212ea9c0c3",
+      "reader_lines": 347,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "DominoFlips/receipt.json",
+      "source_sha256": "41cd5610c8a745c2d63306e43680e0adc29cd8ed24ad521ccb055980e4aa68fc",
+      "source_lines": 7038,
+      "reader_sha256": "0c42cadf3f0c1ae08e1173b48087b02015b71626b1085f1d0cfbf53cfb7d3fd0",
+      "reader_lines": 6930,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "b734309c244eb46bf6ed7bc400c82f1942eb05f354e4a3eda3c04db9c062d4d0",
+      "source_lines": 48,
+      "reader_sha256": "35dfe7df963689763569aa7516e63bca204baceb057b6aaebbee8fba3baef794",
+      "reader_lines": 50,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "5074200f26ac7f5a536cba3da891d10fc3fb25daebe36dca7bcc2e09dcb29a61",
+      "source_lines": 261,
+      "reader_sha256": "330950136b56a06396d4b1c77e4595602ad5ae0ef77aa4d5ab97344e4e39a619",
+      "reader_lines": 261,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

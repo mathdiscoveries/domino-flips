@@ -5,15 +5,22 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import DominoFlips
+public import DominoFlips.Board
+public import DominoFlips.Thurston
+public import DominoFlips.Width3Lattice
+public import DominoFlips.GeneratingFunction
+public import DominoFlips.UMWords
+public import DominoFlips.TransferDP
+public import DominoFlips.Examples
+public import DominoFlips.SymmetryAndRoots
 
 import Mathlib.Tactic
 
 /-!
-# Draft 2 Headline Alignment Bundles and Sanity Witnesses for `DominoFlips`
+# Companion-Paper Headline Alignment Bundles and Sanity Witnesses for `DominoFlips`
 
 Pure-kernel, 100% additive 1-to-1 theorem bundles aligning every proved main result of
-Draft 2 (`Theorem 1`, `Proposition 2`, `Lemma 3`, `Proposition 4`, and `Proposition 5`)
+the companion paper (`Theorem 1`, `Proposition 2`, `Lemma 3`, `Proposition 4`, and `Proposition 5`)
 with the `DominoFlips` library, plus the exact Hasse-diagram cover-relation theorem for
 the hexagon-chain poset `HexagonElem k` and five explicit sanity witnesses.
 
@@ -55,7 +62,7 @@ theorem sanity_staircase40_rank13 : tilingRankCount staircase40 13 = 48 :=
 - an upper hexagon edge `t_{2i} ⋖ t_{2i+1}` or `t_{2i+2} ⋖ t_{2i+1}` (0-indexed).
 In particular, for `k ≥ 2`, the Hasse diagram of `P_k` is a chain of `k - 1` hexagons
 sharing the vertical rungs at interior even 0-indexed positions (1-indexed odd positions). -/
-theorem hexagonElem_covBy_iff {k : ℕ} (hk : 1 ≤ k) (x y : HexagonElem k) :
+theorem hexagonElem_covBy_iff {k : ℕ} (_hk : 1 ≤ k) (x y : HexagonElem k) :
     x ⋖ y ↔
       (x.top = false ∧ y.top = true ∧ x.idx = y.idx ∧ x.idx.val % 2 = 0) ∨
       (x.top = false ∧ y.top = false ∧ x.idx.val % 2 = 1 ∧
@@ -162,9 +169,9 @@ theorem hexagonElem_covBy_iff {k : ℕ} (hk : 1 ≤ k) (x y : HexagonElem k) :
         · rw [h1.2.1] at h2; cases h2.1
       · rw [hx] at h1; cases h1.1
 
-/-! ## Draft 2 Headline Alignment Theorems (5 of 5 Main Proved Results) -/
+/-! ## Companion-Paper Headline Alignment Theorems (5 of 5 Main Proved Results) -/
 
-/-- **Draft 2 Theorem 1 (Width-3 Rank Symmetry and Unimodality)**:
+/-- **Theorem 1 (Width-3 Rank Symmetry and Unimodality)**:
 For every integer `k ≥ 1`, the flip-rank counts `r_0, ..., r_{4k - 2}` of `L(3, 2k)` satisfy
 `r_i = 0` for `i > 4k - 2`, symmetry `r_i = r_{4k - 2 - i}`, unimodality peaking at `2k - 1`,
 and the centered flat-row decomposition
@@ -218,7 +225,7 @@ theorem paper_thm1_width3_main :
     exact ⟨4 * k - 2, fun r hr => tilingRankCount_width3_eq_zero_of_gt hk hr,
       width3_rank_symmetric hk, width3_rank_unimodal hk⟩
 
-/-- **Draft 2 Proposition 2 (Slice Lattice `L_k`, Exact Generating Function, and Hexagon Poset `P_k`)**:
+/-- **Proposition 2 (Slice Lattice `L_k`, Exact Generating Function, and Hexagon Poset `P_k`)**:
 1. For every `k ≥ 1`, `tilingToVec` is a bijection `L(3, 2k) ≃ L_k` under which upward flips
    correspond to single-coordinate unit increases (`UnitStepUp`), upward-flip reachability
    matches the coordinate distributive-lattice order `≤`, cover relations in `L_k` coincide
@@ -300,7 +307,7 @@ theorem paper_prop2_slice_lattice :
       fun v => card_vecToHexIdeal v,
       fun x y => hexagonElem_covBy_iff hk x y⟩
 
-/-- **Draft 2 Lemma 3 (Admissible UM-Word Model, Reflection Involution, and Strict Positivity)**:
+/-- **Lemma 3 (Admissible UM-Word Model, Reflection Involution, and Strict Positivity)**:
 1. For every `k ≥ 1`, `D_k(q) = ∑_{y ∈ W_k} q^{H_{2k-1}(y)}` via signed path-matching cancellation.
 2. For every `k ≥ 2`, `D_k` is symmetric, event-free admissible words stay at nonnegative prefix
    heights and coincide with Conditions 1–4, `(D k).coeff j - (D k).coeff (j + 1) = eventFreeCount k j`,
@@ -327,7 +334,7 @@ theorem paper_lem3_um_involution :
    fun _ hk j => eventFreeCount_le_succ hk j,
    fun _ hk _ hj => ⟨eventFreeCount_pos hk hj, D_strictly_decreasing hk hj⟩⟩
 
-/-- **Draft 2 Proposition 4 (Forced Palindromy and Structural Proof Obstructions)**:
+/-- **Proposition 4 (Forced Palindromy and Structural Proof Obstructions)**:
 1. For every tileable rectangle `m × n` (`Even (m * n)`), if `m` is odd, `n` is odd, or `m = n`,
    then `L(m, n)` admits a flip-reversing anti-automorphism and its rank sequence is palindromic.
 2. For width `3`, the rank sequence of `3 × 2k` fails log-concavity for `k ∈ {2, 3, 4}` and its
@@ -359,7 +366,7 @@ theorem paper_prop4_rect_sym_failures :
    width3_small_failures,
    no_blockNonneg_3x3_matrix⟩
 
-/-- **Draft 2 Proposition 5 (Universal Young-Board Grading, Worked Boards, and Sharp 40-Square Staircase Dip)**:
+/-- **Proposition 5 (Universal Young-Board Grading, Worked Boards, and Sharp 40-Square Staircase Dip)**:
 1. Every tileable Young diagram `B` has a unique minimal tiling `T₀`, every tiling is reachable
    from `T₀` by a unique-length upward flip path of length `T.psi - T₀.psi`, and rank counts
    match `psi`-level cardinalities.

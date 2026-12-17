@@ -1,6 +1,6 @@
-name = "domino_flips"
+name = "domino_flips_rank_unimodality"
 version = "0.1.0"
-defaultTargets = ["DominoFlips", "DominoFlips.PaperDraft2", "Challenge", "Solution"]
+defaultTargets = ["DominoFlips", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false

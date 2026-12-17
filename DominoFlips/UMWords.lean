@@ -100,7 +100,7 @@ def StepWord.Admissible {m : ℕ} (y : StepWord m) : Prop :=
     ¬ (y.val ⟨p, by omega⟩ = .pos ∧ y.val ⟨p + 1, hp⟩ = .neg ∧ 0 ≤ y.prefixHeight p) ∧
     ¬ (y.val ⟨p, by omega⟩ = .neg ∧ y.val ⟨p + 1, hp⟩ = .pos ∧ y.prefixHeight p ≤ -1)
 
-instance instDecidableAdmissible {m : ℕ} (y : StepWord m) : Decidable y.Admissible := by
+instance decidableAdmissible {m : ℕ} (y : StepWord m) : Decidable y.Admissible := by
   have hiff : y.Admissible ↔
       ∀ p : Fin m, ∀ hp : p.val + 1 < m,
         ¬ (y.val p = .pos ∧ y.val ⟨p.val + 1, hp⟩ = .neg ∧ 0 ≤ y.prefixHeight p.val) ∧

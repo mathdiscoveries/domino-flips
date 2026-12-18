@@ -5,16 +5,18 @@ project:
   name: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
   description: >-
     Chessboard-oriented 2 x 2 domino flips on an m x n rectangle (mn even) form a graded
-    distributive lattice L(m, n), the domino analogue of Sylvester's theorem for partitions in a
-    box; width 2 yields fence lattices, proved rank-unimodal by Kantarci Oguz and Ravichandran
-    (2023). This Lean 4 + Mathlib formalization proves all 5 of 5 main results of the companion
-    paper unconditionally (zero sorry, zero native_decide, standard axioms only): width-3 rank symmetry, unimodality, and nonnegative centered flat-row
-    decomposition for every 3 x 2k rectangle, and rank symmetry and unimodality for every 2k x 3
-    rectangle; the slice-lattice isomorphism L(3, 2k) = L_k = J(P_k) and exact rational generating
-    function; the admissible UM-word reflection involution; forced palindromy and small-width
-    obstructions; and classical Thurston Young-board grading with new worked rectangles and the
-    40-square staircase dip (49, 48, 49). Widths m, n >= 4 remain open. AI systems generated and
-    checked this work. No human mathematician has yet refereed the proof.
+    distributive lattice L(m, n); width 2 yields fence lattices, proved rank-unimodal by
+    Kantarci Oguz and Ravichandran (2023). This Lean 4 + Mathlib formalization proves all 5 of 5
+    main results of the companion paper unconditionally (zero sorry in the proved library, zero
+    native_decide, standard axioms only): width-3 rank symmetry, unimodality, and nonnegative
+    centered flat-row decomposition for every 3 x 2k rectangle, plus rank symmetry and
+    unimodality for every 2k x 3 rectangle; existence of slice-lattice and hexagon-poset
+    equivalences L(3, 2k) = L_k = J(P_k) and exact rational generating function; the admissible
+    UM-word model and event-free coefficient-difference identities (proved via reflection
+    involution); forced palindromy and small-width obstructions; and classical Thurston
+    Young-board grading with a formally verified rank-resolved rectangular census and 40-square
+    staircase dip (49, 48, 49). Widths m, n >= 4 remain open. AI systems generated and checked
+    this work. No human mathematician has yet refereed the proof.
     https://mathdiscoveries.org/results/domino-flips
   authors:
     - "Tyler B. Hughes"
@@ -224,11 +226,12 @@ review:
     assessment compared each of the 5 formal theorem statements, the 72
     definitions they use, and the definition tests and inner-clause
     hypothesis-satisfiability witnesses in DominoFlips/Sanity.lean against the informal
-    mathematical claims of the companion paper; the pinned
-    DominoFlips/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability
-    witness references, and domain/quantifier signoffs (internal auditor
-    session entries and raw verdicts are omitted from the public export). No
-    human mathematician has yet refereed the proof.
+    mathematical claims of the companion paper; the named witnesses live in
+    DominoFlips/Sanity.lean (with aggregate witness counts in DominoFlips/receipt.json),
+    while the pinned DominoFlips/fidelity.json records the claim-mapping ledger
+    and domain/quantifier signoffs (internal auditor session entries and raw
+    verdicts are omitted from the public export). No human mathematician has yet
+    refereed the proof.
 
 alignment:
   namespace: "DominoFlips"
@@ -242,12 +245,12 @@ alignment:
       lean: "DominoFlips.Challenge.paper_prop2_slice_lattice"
       module: "Solution"
       status: proved
-      note: "Isomorphism L(3, 2k) = L_k = J(P_k), exact rational generating function, Chebyshev increment D_k = u V_{k-1}(c), transfer matrix T and characteristic polynomial, OEIS A001835 recurrence, and hexagon poset covers."
-    - source: "Lemma 3 (Admissible UM-Word Model, Reflection Involution, and Strict Positivity)"
+      note: "Challenge.lean states existence of equivalences e, f establishing L(3, 2k) = L_k = J(P_k) (witnessed in ChallengeBridge.lean and PaperDraft2.lean via named tilingToVec and vecToHexIdeal), plus exact rational generating function, Chebyshev increment D_k = u V_{k-1}(c), transfer matrix T and characteristic polynomial, OEIS A001835 recurrence, and hexagon poset covers."
+    - source: "Lemma 3 (Admissible UM-Word Model, Event-Free Difference Identities, and Strict Positivity)"
       lean: "DominoFlips.Challenge.paper_lem3_um_involution"
       module: "Solution"
       status: proved
-      note: "Admissible UM-word formula for D_k, reflection involution proving a_j - a_{j+1} = f_{k,j} >= 0 and flat-row decomposition for k >= 2, explicit Conditions 1-4, monotonicity, and strict positivity for k = 4 and k >= 6."
+      note: "Challenge.lean states the admissible UM-word formula for D_k, coefficient-difference identity a_j - a_{j+1} = f_{k,j} >= 0, flat-row decomposition for k >= 2, explicit Conditions 1-4, monotonicity, and strict positivity for k = 4 and k >= 6; the reflection involution phi (involutivity, admissibility, height reflection) in DominoFlips/UMWords.lean is the verified proof method."
     - source: "Proposition 4 (Forced Palindromy and Structural Proof Obstructions)"
       lean: "DominoFlips.Challenge.paper_prop4_rect_sym_failures"
       module: "Solution"
@@ -257,6 +260,6 @@ alignment:
       lean: "DominoFlips.Challenge.paper_prop5_worked_and_staircase"
       module: "Solution"
       status: proved
-      note: "First conjunct formalizes the classical Thurston (1990) unique-minimal-tiling and height-function (psi) grading on all tileable Young diagrams (situated in the classical domino-flip distributive-lattice context of Propp 2002/2025, Desreux-Matamala-Rapaport-Remila 2003, and Remila 2004, without formalizing lattice meets, joins, or distributivity here); the companion paper's new contributions here are the exact counts and rank sequences for 7 worked rectangles (including asymmetric unimodal 4 x 6) and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49), alongside the new width-3 results in Theorem 1, Proposition 2, Lemma 3, and Proposition 4."
+      note: "First conjunct formalizes the classical Thurston (1990) unique-minimal-tiling and height-function (psi) grading on all tileable Young diagrams (situated in the classical domino-flip distributive-lattice context of Propp 2002/2025, Desreux-Matamala-Rapaport-Remila 2003, and Remila 2004, without formalizing lattice meets, joins, or distributivity here); unweighted rectangular tiling totals specialize the classical Kasteleyn-Temperley-Fisher rectangle enumeration, while the companion paper's new contributions here are the formally verified rank-resolved census on 7 worked rectangles (including asymmetric unimodal 4 x 6) and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49), alongside the new width-3 results in Theorem 1, Proposition 2, Lemma 3, and Proposition 4."
 
 acknowledgements: "Built on Lean 4 and Mathlib. A neighbouring result: Sergi Elizalde and Bruce E. Sagan, Partial Rank Symmetry of Distributive Lattices for Fences (2023), doi:10.1007/s00026-022-00600-8."

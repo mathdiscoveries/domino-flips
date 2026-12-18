@@ -906,7 +906,9 @@ theorem paper_thm1_width3_main :
     have he := h.2.2.2 k
     exact ⟨fun T => he.false (tilingEquiv _ T)⟩
 
-/-- **Proposition 2 (Slice Lattice `L_k`, Exact Generating Function, and Hexagon Poset `P_k`)**. -/
+/-- **Proposition 2 (Slice Lattice `L_k`, Exact Generating Function, and Hexagon Poset `P_k`)**:
+witnesses the existential equivalences `e, f` in `Challenge.lean` via the named maps
+`tilingToVec` and `vecToHexIdeal`. -/
 theorem paper_prop2_slice_lattice :
     (∀ k : ℕ, 1 ≤ k →
       ∃ e : Tiling (rectBoard 3 (2 * k)) ≃ Width3Vec k,
@@ -1042,7 +1044,8 @@ theorem paper_prop2_slice_lattice :
       rw [hexCovBy_iff]
       exact h3.2.2.2.2 (hexElemEquiv k x) (hexElemEquiv k y)
 
-/-- **Lemma 3 (Admissible UM-Word Model, Reflection Involution, and Strict Positivity)**. -/
+/-- **Lemma 3 (Admissible UM-Word Model, Event-Free Coefficient-Difference Identities, and Strict Positivity)**:
+proves the compared identities via the reflection involution `phi` in `DominoFlips/UMWords.lean`. -/
 theorem paper_lem3_um_involution :
     (∀ k : ℕ, 1 ≤ k →
       letI := Classical.decPred (StepWord.Admissible (m := 2 * k - 1))

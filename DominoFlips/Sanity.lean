@@ -167,10 +167,11 @@ theorem paper_prop4_rect_sym_failures_nonvacuous :
     ∃ (m n : ℕ) (_ : Even (m * n)) (_ : Odd m ∨ Odd n ∨ m = n), True :=
   ⟨3, 2, ⟨3, by norm_num⟩, Or.inl ⟨1, by norm_num⟩, trivial⟩
 
-/-- Proposition 4, obstruction clause (contradiction/nonexistence theorem whose combined trace
-and block-nonnegativity hypotheses are intentionally unsatisfiable): binder-inhabitation check
+/-- Proposition 4, obstruction clause (contradiction/nonexistence theorem whose combined trace,
+block-nonnegativity, and principal-minor hypotheses are intentionally unsatisfiable; trace and
+block-nonnegativity alone are satisfied by `diag(blockPoly 2, 0, 0)`): binder-inhabitation check
 showing only that the matrix binder type `Matrix (Fin 3) (Fin 3) LPoly` is inhabited (by `0`,
-which does not satisfy the incompatible obstruction hypotheses). -/
+which does not satisfy the combined obstruction hypotheses). -/
 theorem paper_prop4_obstruction_nonvacuous : ∃ _M : Matrix (Fin 3) (Fin 3) LPoly, True :=
   ⟨0, trivial⟩
 

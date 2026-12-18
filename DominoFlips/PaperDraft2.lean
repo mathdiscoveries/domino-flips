@@ -339,7 +339,9 @@ theorem paper_lem3_um_involution :
    then `L(m, n)` admits a flip-reversing anti-automorphism and its rank sequence is palindromic.
 2. For width `3`, the rank sequence of `3 × 2k` fails log-concavity for `k ∈ {2, 3, 4}` and its
    real rank generating polynomial fails real-rootedness (`Polynomial.Splits` over `ℝ`) for
-   `k ∈ {1, 2, 3, 4}`, via proved Rolle's theorem and Newton's inequality (`logConcave_of_splits_real`).
+   `k ∈ {1, 2, 3, 4}`: via proved Rolle's theorem and Newton's inequality (`logConcave_of_splits_real`)
+   for `k ∈ {2, 3, 4}`, and directly from the non-real-rooted quadratic `X^2 + X + 1` for `k = 1`
+   (whose rank list `[1, 1, 1]` is log-concave).
 3. No `3 × 3` matrix `M` over `LPoly` with block-nonnegative entries can have trace `[5]` and
    principal `2 × 2` minor sum `[5]` (in particular, characteristic polynomial
    `(t - 1)(t^2 - c t + 1)`). -/

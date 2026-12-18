@@ -23,8 +23,8 @@ Self-contained Mathlib-only challenge specification for all 5 of 5 proved main r
 (zero project imports and zero `by` tactic blocks inside definitions so Palomar Comparator
 matches kernel expressions identically):
 1. `paper_thm1_width3_main` (Theorem 1: width-3 rank symmetry, unimodality, and flat-row stack).
-2. `paper_prop2_slice_lattice` (Proposition 2: slice lattice `L_k`, GF/matrix, hexagon poset `P_k`).
-3. `paper_lem3_um_involution` (Lemma 3: admissible UM-word model, event-free count, strict positivity).
+2. `paper_prop2_slice_lattice` (Proposition 2: existence of slice-lattice and hexagon-poset equivalences `L(3, 2k) ≃ L_k ≃ J(P_k)`, witnessed by named `tilingToVec`/`vecToHexIdeal` in `DominoFlips/ChallengeBridge.lean`, plus GF/matrix).
+3. `paper_lem3_um_involution` (Lemma 3: admissible UM-word model, event-free coefficient-difference identities, and strict positivity; proved via the reflection involution `phi` in `DominoFlips/UMWords.lean`).
 4. `paper_prop4_rect_sym_failures` (Proposition 4: forced palindromy and structural obstructions).
 5. `paper_prop5_worked_and_staircase` (Proposition 5: Young-board grading, worked boards, 40-square dip).
 -/
@@ -383,7 +383,10 @@ theorem paper_thm1_width3_main :
     (∀ k : ℕ, IsEmpty (Tiling (rectBoard 3 (2 * k + 1)))) := by
   sorry
 
-/-- **Proposition 2 (Slice Lattice `L_k`, Exact Generating Function, and Hexagon Poset `P_k`)**. -/
+/-- **Proposition 2 (Slice Lattice `L_k`, Exact Generating Function, and Hexagon Poset `P_k`)**:
+Comparator checks existence of equivalences `e` and `f` with the stated flip, reachability, cover,
+and coordinate-sum properties; `DominoFlips/ChallengeBridge.lean` and `DominoFlips/PaperDraft2.lean`
+construct them from the named maps `tilingToVec` and `vecToHexIdeal`. -/
 theorem paper_prop2_slice_lattice :
     (∀ k : ℕ, 1 ≤ k →
       ∃ e : Tiling (rectBoard 3 (2 * k)) ≃ Width3Vec k,
@@ -432,7 +435,10 @@ theorem paper_prop2_slice_lattice :
           (x.idx.val + 1 = y.idx.val ∨ y.idx.val + 1 = x.idx.val)))) := by
   sorry
 
-/-- **Lemma 3 (Admissible UM-Word Model, Reflection Involution, and Strict Positivity)**. -/
+/-- **Lemma 3 (Admissible UM-Word Model, Event-Free Coefficient-Difference Identities, and Strict Positivity)**:
+Comparator checks the UM-word sum formula, coefficient-difference identities, Conditions 1–4,
+monotonicity, and strict positivity; `DominoFlips/UMWords.lean` proves the difference identity via
+the reflection involution `phi` (involutivity, admissibility preservation, and height reflection). -/
 theorem paper_lem3_um_involution :
     (∀ k : ℕ, 1 ≤ k →
       letI := Classical.decPred (StepWord.Admissible (m := 2 * k - 1))

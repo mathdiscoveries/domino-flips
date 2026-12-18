@@ -24,9 +24,10 @@ the mathematical definitions `Tiling B`, `Tiling.psi`, `UpFlip B`, and `tilingRa
    (including `4 × 4`, `4 × 6`, `5 × 6`, and the 40-square non-unimodal staircase counterexample
    `youngBoard [8, 7, 6, 6, 6, 6, 1]` with 580 tilings).
 2. **Verified Tiling Enumerator & Up-Flip Edge Counter (`enumTilings`, `upFlipCount`)**:
-   Exact bijection between `enumTilings cells` and `Tiling B`, plus exact bijection between
-   directed up-flip edges `UpFlip B T₁ T₂` and valid `2 × 2` flip sites `(r, c) ∈ B`, enabling
-   pure-kernel verification of exact flip-graph edge counts (e.g., `2`, `14`, `70`, `78`).
+   Exact bijection between `enumTilings cells` and `Tiling B`, plus for each source tiling `T₁`
+   an exact bijection between outgoing directed up-flip edges `UpFlip B T₁ T₂` and `2 × 2` flip
+   sites valid in `T₁`, summed over all source tilings `T₁` to verify exact flip-graph edge counts
+   (e.g., `2`, `14`, `70`, `78`).
 -/
 
 @[expose] public section

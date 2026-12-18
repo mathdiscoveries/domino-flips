@@ -15,11 +15,13 @@ import Mathlib.Tactic
 Literal-mode sanity checks targeting the definitions in `Challenge.lean`. Every proof in this
 `Sanity.lean` file compiles with zero `sorry`, zero `native_decide`, and standard axioms only
 (whereas `Challenge.lean` itself holds the five intentional Palomar Comparator `sorry`
-placeholders proved in `Solution.lean`). Contains affirmative and negative (mutant) tests for
-every specification definition in `DominoFlips.Challenge`, together with explicit hypothesis-satisfiability
-witnesses for every satisfiable quantified clause of the five compared theorems and a separate
-type-inhabitation check (`paper_prop4_obstruction_nonvacuous`) for the intentionally
-contradictory nonexistence clause of Proposition 4.
+placeholders proved in `Solution.lean`). Contains representative affirmative and negative (mutant)
+tests across the specification definitions in `DominoFlips.Challenge` (not a separate test of the
+`HexagonElem` `Fintype` instance), together with representative hypothesis-satisfiability
+witnesses for the satisfiable quantified clauses of the five compared theorems (not an explicit
+witness for Theorem 1's descending-half index bounds) and a separate type-inhabitation check
+(`paper_prop4_obstruction_nonvacuous`) for the intentionally contradictory nonexistence clause
+of Proposition 4.
 -/
 
 @[expose] public section
@@ -106,7 +108,7 @@ def hexIdealBot : HexOrderIdeal 1 where
     · rfl
     · unfold hexLe at hle; simp at hle
 
-/-! ## Hypothesis-satisfiability witnesses and binder-inhabitation checks (one per quantified clause of the compared theorems) -/
+/-! ## Representative hypothesis-satisfiability witnesses and binder-inhabitation checks for the compared theorems -/
 
 /-- Theorem 1 and Proposition 2: the hypothesis `1 ≤ k` holds for `k = 1`. -/
 theorem paper_thm1_width3_main_nonvacuous : ∃ (k : ℕ) (_ : 1 ≤ k), True :=

@@ -1045,7 +1045,9 @@ theorem paper_prop2_slice_lattice :
       exact h3.2.2.2.2 (hexElemEquiv k x) (hexElemEquiv k y)
 
 /-- **Lemma 3 (Admissible UM-Word Model, Event-Free Coefficient-Difference Identities, and Strict Positivity)**:
-proves the compared identities via the reflection involution `phi` in `DominoFlips/UMWords.lean`. -/
+proves the admissible-word sum formula (`k ≥ 1`) via signed path-matching cancellation and uses it with
+the reflection involution `phi` in `DominoFlips/UMWords.lean` to establish the coefficient-difference
+identity (`k ≥ 2`), together with Conditions 1–4, monotonicity, and strict positivity. -/
 theorem paper_lem3_um_involution :
     (∀ k : ℕ, 1 ≤ k →
       letI := Classical.decPred (StepWord.Admissible (m := 2 * k - 1))

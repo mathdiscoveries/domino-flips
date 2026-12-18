@@ -24,7 +24,7 @@ Self-contained Mathlib-only challenge specification for all 5 of 5 proved main r
 matches kernel expressions identically):
 1. `paper_thm1_width3_main` (Theorem 1: width-3 rank symmetry, unimodality, and flat-row stack).
 2. `paper_prop2_slice_lattice` (Proposition 2: existence of slice-lattice and hexagon-poset equivalences `L(3, 2k) ≃ L_k ≃ J(P_k)`, witnessed by named `tilingToVec`/`vecToHexIdeal` in `DominoFlips/ChallengeBridge.lean`, plus GF/matrix).
-3. `paper_lem3_um_involution` (Lemma 3: admissible UM-word model, event-free coefficient-difference identities, and strict positivity; proved via the reflection involution `phi` in `DominoFlips/UMWords.lean`).
+3. `paper_lem3_um_involution` (Lemma 3: admissible UM-word sum formula for `k ≥ 1` via signed path-matching cancellation, event-free coefficient-difference identities for `k ≥ 2` proved from that formula via the reflection involution `phi` in `DominoFlips/UMWords.lean`, Conditions 1–4, monotonicity, and strict positivity).
 4. `paper_prop4_rect_sym_failures` (Proposition 4: forced palindromy and structural obstructions).
 5. `paper_prop5_worked_and_staircase` (Proposition 5: Young-board grading, worked boards, 40-square dip).
 -/

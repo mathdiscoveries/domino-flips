@@ -1369,7 +1369,7 @@
       "word": "ten"
     },
     "k_pairs": {
-      "auxiliary": true,
+      "auxiliary": false,
       "key": "k_pairs",
       "note": "",
       "ratio": null,

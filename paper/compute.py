@@ -1,14 +1,16 @@
 """Exact finite checks for domino flips on rectangles and Young diagrams.
 
-Hermetic replay for Draft 4 of the domino-flips manuscript. The script
+Hermetic replay for Draft 5 of the domino-flips manuscript. The script
 reads no manuscript file and no network resource. It rebuilds every worked
 flip lattice by brute force and by a column-sweep transfer matrix, checks
 the width-3 slice bijection, the generating function and the hexagon poset,
 exhausts the signed-matching and reflection-involution arguments on small
 sizes, runs the event-free dynamic program, replays the companion
 rectangles, the Sylvester and Stanton benchmarks, the code in Box 1 and
-three negative-mutation controls, and emits every number the manuscript
-prints through `ouropen_emit.Emitter`.
+three negative-mutation controls. Through `ouropen_emit.Emitter` it writes
+the values that the manuscript prints with these checks, the rows of Table 1
+and the result of every check to `numbers.json`, and it prints one summary
+line. The archived census counts of the manuscript are not recomputed here.
 """
 
 from __future__ import annotations
@@ -50,7 +52,7 @@ TABLE_BOARDS = ((2, 3), (3, 4), (3, 6), (3, 8), (4, 4), (4, 5), (4, 6),
 # Values recorded in numbers.json for the replay log but not typeset in the
 # manuscript; the numbers audit treats them as auxiliary.
 AUXILIARY = frozenset({
-    'S3_blocks', 'S4_blocks', 'bulk_fail_boards', 'k_matrix', 'k_pairs',
+    'S3_blocks', 'S4_blocks', 'bulk_fail_boards', 'k_matrix',
     'idx_top_minus1_4x6', 'k_table', 'mid_3x4', 'square_tops',
     'st40_rows', 'st40_seq',
     'st76_bottom_row', 'st76_dip_low', 'st76_dip_mid', 'st76_dip_peak',

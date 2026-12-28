@@ -1,6 +1,6 @@
 """Exact finite checks for domino flips on rectangles and Young diagrams.
 
-Hermetic replay for Draft 5 of the domino-flips manuscript. The script
+Hermetic replay for the domino-flips manuscript. The script
 reads no manuscript file and no network resource. It rebuilds every worked
 flip lattice by brute force and by a column-sweep transfer matrix, checks
 the width-3 slice bijection, the generating function and the hexagon poset,
@@ -49,8 +49,8 @@ TABLE_BOARDS = ((2, 3), (3, 4), (3, 6), (3, 8), (4, 4), (4, 5), (4, 6),
                 (5, 6), (6, 6), (8, 8))
 
 
-# Values recorded in numbers.json for the replay log but not typeset in the
-# manuscript; the numbers audit treats them as auxiliary.
+# Auxiliary keys have no individual \val macro in the manuscript.
+# Table 1 still prints the increment rows, and Proposition 5 prints st40_seq.
 AUXILIARY = frozenset({
     'S3_blocks', 'S4_blocks', 'bulk_fail_boards', 'k_matrix',
     'idx_top_minus1_4x6', 'k_table', 'mid_3x4', 'square_tops',

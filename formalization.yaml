@@ -175,6 +175,51 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Cited via Google Scholar snippet and bibliographic record only (publisher full text paywalled and not read). Neighbouring result on partial rank symmetry of distributive lattices for general fences."
+  - title: "Chainlink Polytopes and Ehrhart-Equivalence (E. Kantarci Ogu (arxiv:2211.08382)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://arxiv.org/abs/2211.08382"
+    type: paper
+    location: "https://arxiv.org/abs/2211.08382"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Chainlink Polytopes and Ehrhart-Equivalence (E. Kantarci Ogu (arxiv:2211.08382))."
+  - title: "Dimer face polynomials in knot theory and cluster algebras ( (arxiv:2408.11156)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://arxiv.org/abs/2408.11156"
+    type: paper
+    location: "https://arxiv.org/abs/2408.11156"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Dimer face polynomials in knot theory and cluster algebras ( (arxiv:2408.11156))."
+  - title: "Unimodality and Cluster Algebras from Surfaces (W. Kang, K. (arxiv:2508.04396)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://arxiv.org/abs/2508.04396"
+    type: paper
+    location: "https://arxiv.org/abs/2508.04396"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Unimodality and Cluster Algebras from Surfaces (W. Kang, K. (arxiv:2508.04396))."
+  - title: "q-rationals and dimers (V. Ovsienko, 2025) (arxiv:2510.16270)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://arxiv.org/abs/2510.16270"
+    type: paper
+    location: "https://arxiv.org/abs/2510.16270"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (q-rationals and dimers (V. Ovsienko, 2025) (arxiv:2510.16270))."
+  - title: "Unimodality of q-Fibonomial coefficients for small cases (B. (arxiv:2605.12822)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://arxiv.org/abs/2605.12822"
+    type: paper
+    location: "https://arxiv.org/abs/2605.12822"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Unimodality of q-Fibonomial coefficients for small cases (B. (arxiv:2605.12822))."
 
 related_formalizations: []
 

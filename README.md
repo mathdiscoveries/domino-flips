@@ -42,6 +42,11 @@ Conjecture 6 (rank-unimodality for widths $m, n \ge 4$ with $mn$ even) remains o
 - **Robert A. Proctor**, *"A Dynkin diagram classification theorem arising from a combinatorial problem"* (`https://doi.org/10.1016/0001-8708(86)90095-2`, *Advances in Mathematics* 62 (1986), no. 2, 103–117) — Cited as background via zbMATH review Zbl 0639.06006 (the publisher article itself was paywalled and not read).
 - **Richard P. Stanley**, *"Log-concave and unimodal sequences in algebra, combinatorics, and geometry"* (`https://doi.org/10.1111/j.1749-6632.1989.tb16434.x`, *Annals of the New York Academy of Sciences* 576 (1989), no. 1, 500–535) — Full text read (author PDF scan); background survey on unimodality, log-concavity, and q-binomial coefficients cited in the companion paper.
 - **Sergi Elizalde and Bruce E. Sagan**, *"Partial Rank Symmetry of Distributive Lattices for Fences"* (`https://doi.org/10.1007/s00026-022-00600-8`, 2023) — a neighbouring result on partial rank symmetry of distributive lattices for general fences.
+- **Author(s) cited in companion paper**, *"Chainlink Polytopes and Ehrhart-Equivalence (E. Kantarci Ogu (arxiv:2211.08382)"* ([arXiv:2211.08382](https://arxiv.org/abs/2211.08382))
+- **Author(s) cited in companion paper**, *"Dimer face polynomials in knot theory and cluster algebras ( (arxiv:2408.11156)"* ([arXiv:2408.11156](https://arxiv.org/abs/2408.11156))
+- **Author(s) cited in companion paper**, *"Unimodality and Cluster Algebras from Surfaces (W. Kang, K.  (arxiv:2508.04396)"* ([arXiv:2508.04396](https://arxiv.org/abs/2508.04396))
+- **Author(s) cited in companion paper**, *"q-rationals and dimers (V. Ovsienko, 2025) (arxiv:2510.16270)"* ([arXiv:2510.16270](https://arxiv.org/abs/2510.16270))
+- **Author(s) cited in companion paper**, *"Unimodality of q-Fibonomial coefficients for small cases (B. (arxiv:2605.12822)"* ([arXiv:2605.12822](https://arxiv.org/abs/2605.12822))
 
 ## Provenance and Review Status
 

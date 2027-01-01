@@ -12,9 +12,14 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.List.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Ring.Parity
 
-import Mathlib.Tactic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Tauto
 
 /-!
 # Core Definitions for Domino Tilings and Chessboard-Oriented Flips
@@ -79,7 +84,7 @@ theorem mem_rectBoard {m n r c : ℕ} : (r, c) ∈ rectBoard m n ↔ r < m ∧ c
 theorem card_rectBoard (m n : ℕ) : (rectBoard m n).card = m * n := by
   simp [rectBoard]
 
-/-- A Young diagram (Ferrers / staircase board) with row `r` having `parts[r]` squares. -/
+/-- The left-justified board with `parts[r]` squares in row `r`. Weakly decreasing row lengths give a Young diagram. -/
 def youngBoard (parts : List ℕ) : Board :=
   (Finset.range parts.length).biUnion fun r =>
     (Finset.range (parts.getD r 0)).image fun c => (r, c)
@@ -204,7 +209,7 @@ theorem cells_transpose (d : Domino) :
 
 end Domino
 
-/-- Finite set of all candidate dominoes whose two squares both lie inside `B`. -/
+/-- Horizontal and vertical dominoes starting in `B`. Their second cells may lie outside `B`. -/
 def allDominoes (B : Board) : Finset Domino :=
   (B.image fun p => Domino.horiz p.1 p.2) ∪ (B.image fun p => Domino.vert p.1 p.2)
 
@@ -469,7 +474,7 @@ inductive UpFlipPath (B : Board) : ℕ → Tiling B → Tiling B → Prop
   | step {n : ℕ} {T₁ T₂ T₃ : Tiling B} :
       UpFlip B T₁ T₂ → UpFlipPath B n T₂ T₃ → UpFlipPath B (n + 1) T₁ T₃
 
-/-- A minimal (lowest) tiling has no downward flip into it. -/
+/-- A minimal tiling has no incoming up-flip. -/
 def IsMinimalTiling (B : Board) (T : Tiling B) : Prop :=
   ∀ T' : Tiling B, ¬ UpFlip B T' T
 
@@ -911,7 +916,7 @@ theorem isUnimodal_reverse {l : List ℕ} (h : IsUnimodal l) : IsUnimodal l.reve
 
 /-! ## Rank-Count Definitions via Up-Flip Distance -/
 
-/-- Number of tilings of `B` that lie exactly `r` up-flips above a fixed minimal tiling `T₀`. -/
+/-- Number of tilings reachable from `T₀` by exactly `r` up-flips. -/
 noncomputable def rankCountFrom (B : Board) (T₀ : Tiling B) (r : ℕ) : ℕ := by
   classical
   exact (Finset.univ.filter fun T : Tiling B => UpFlipPath B r T₀ T).card
@@ -939,7 +944,7 @@ theorem tilingRankCount_eq_rankCountFrom {B : Board} {T₀ : Tiling B}
   · intro hpath
     exact ⟨T₀, huniq, hpath⟩
 
-/-- The list of flip-rank counts `[r_0, r_1, ..., r_M]` up to top rank `M`. -/
+/-- The flip-rank counts `[r_0, r_1, ..., r_M]` through the supplied cutoff `M`. -/
 noncomputable def rankCountList (B : Board) (maxRank : ℕ) : List ℕ :=
   List.ofFn fun k : Fin (maxRank + 1) => tilingRankCount B k.val
 

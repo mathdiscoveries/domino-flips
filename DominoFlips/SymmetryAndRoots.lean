@@ -11,9 +11,12 @@ public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Forced Palindromy, Newton's Inequality & Non-Real-Rootedness, and Lattice / Characteristic Polynomial Completeness
@@ -27,7 +30,7 @@ the companion paper:
    transpose rank reversal, and flip-reversing involutions for `Odd m` (vertical reflection),
    `Odd n` (horizontal reflection), and `m = n` (diagonal transposition), yielding both
    self-duality of `L(m, n)` and palindromy `r_k = r_{R - k}`.
-2. **Proposition 4(2) — Newton's Inequality and Failure of Real-Rootedness (`width3_small_not_realRooted`)**:
+2. **Proposition 4(2) — Newton's Inequality and Failure of Real-Rootedness (`width3_small_failures`)**:
    Proves Rolle's theorem for splitting polynomials over `ℝ` (`splits_derivative_real`),
    splitting preservation under reversal (`splits_reverse_real`), Newton's inequality
    (`newton_ineq_of_splits_real`), log-concavity of real-rooted nonnegative polynomials
@@ -229,8 +232,7 @@ theorem tilingRankCount_rectBoard_transpose_uncond {m n : ℕ}
     omega
   exact ⟨R, htop_one, hzero_mn, hzero_nm, hrev⟩
 
-/-- Any flip-reversing bijection `σ` of `Tiling (rectBoard m n)` proves that the flip-rank
-sequence of `rectBoard m n` is palindromic (`r_k = r_{R - k}` and `IsSymmetric`). -/
+/-- On a tileable rectangle, any flip-reversing bijection of the tilings gives a palindromic rank sequence through the top rank `R`. -/
 theorem rectBoard_palindromic_of_antiAut {m n : ℕ}
     (hne : Nonempty (Tiling (rectBoard m n)))
     (σ : Tiling (rectBoard m n) ≃ Tiling (rectBoard m n))

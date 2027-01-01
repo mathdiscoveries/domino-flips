@@ -14,7 +14,6 @@ public import DominoFlips.TransferDP
 public import DominoFlips.Examples
 public import DominoFlips.SymmetryAndRoots
 
-import Mathlib.Tactic
 
 /-!
 # Companion-Paper Headline Alignment Bundles and Sanity Witnesses for `DominoFlips`
@@ -310,7 +309,7 @@ theorem paper_prop2_slice_lattice :
 /-- **Lemma 3 (Admissible UM-Word Model, Reflection Involution, and Strict Positivity)**:
 1. For every `k ≥ 1`, `D_k(q) = ∑_{y ∈ W_k} q^{H_{2k-1}(y)}` via signed path-matching cancellation.
 2. For every `k ≥ 2`, `D_k` is symmetric, event-free admissible words stay at nonnegative prefix
-   heights and coincide with Conditions 1–4, `(D k).coeff j - (D k).coeff (j + 1) = eventFreeCount k j`,
+   heights and are characterized by all five clauses of `SatisfiesCond14`, `(D k).coeff j - (D k).coeff (j + 1) = eventFreeCount k j`,
    and `D k = ∑_{j=0}^{2k-1} f_{k,j} [2j+1]`.
 3. Step monotonicity `f_{k,j} ≤ f_{k+1, j+2}` (`k ≥ 2`), strict positivity `f_{k,j} > 0`, and
    strict coefficient descent `(D k).coeff (j + 1) < (D k).coeff j` hold for `k = 4` and every

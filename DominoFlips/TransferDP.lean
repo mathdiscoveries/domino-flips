@@ -7,7 +7,6 @@ module
 
 public import DominoFlips.GeneratingFunction
 
-import Mathlib.Tactic
 
 /-!
 # Verified Pure-Kernel Cell-by-Cell Transfer-Matrix DP & Tiling Enumerator
@@ -19,10 +18,10 @@ the mathematical definitions `Tiling B`, `Tiling.psi`, `UpFlip B`, and `tilingRa
    Sweeps any finite board `B` given in strictly increasing column-major order `(c, r)`,
    maintaining a frontier of covered future cells paired with sparse `ℤ`-exponent polynomials.
    Proves `polyToLPoly (dpPoly cells) = ∑ T : Tiling B, qPow T.psi` unconditionally.
-   Combined with `Thurston.young_unique_minimal_and_graded`, `youngBoard_dp_rankCounts` extracts
-   exact tiling counts and exact flip-rank sequences `rankCountList B M` for any Young diagram
-   (including `4 × 4`, `4 × 6`, `5 × 6`, and the 40-square non-unimodal staircase counterexample
-   `youngBoard [8, 7, 6, 6, 6, 6, 1]` with 580 tilings).
+   For a Young board in this order, `youngBoard_dp_rankCounts` uses
+   `DominoFlips.young_unique_minimal_and_graded` to recover the tiling total and
+   `rankCountList B M` when the coefficient at `eMin` is positive and every entry
+   of `dpPoly cells` with nonzero coefficient has exponent at least `eMin`.
 2. **Verified Tiling Enumerator & Up-Flip Edge Counter (`enumTilings`, `upFlipCount`)**:
    Exact bijection between `enumTilings cells` and `Tiling B`, plus for each source tiling `T₁`
    an exact bijection between outgoing directed up-flip edges `UpFlip B T₁ T₂` and `2 × 2` flip
@@ -929,7 +928,7 @@ theorem youngBoard_dp_rankCounts
     have hpos : 0 < ((Finset.univ : Finset (Tiling B)).filter fun S : Tiling B => S.psi = T.psi).card :=
       Finset.card_pos.mpr ⟨T, Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩⟩
     omega
-  -- By Thurston's theorem (`young_unique_minimal_and_graded`), `B` has a unique minimal tiling `T₀`
+  -- Apply `young_unique_minimal_and_graded` to the tileable Young board `B`.
   obtain ⟨T₀, hminT₀, huniqT₀, _, hpathT₀⟩ := young_unique_minimal_and_graded hY hne
   have hT₀_psi : T₀.psi = eMin := by
     rcases hex_min with ⟨T₁, hT₁⟩
@@ -1094,7 +1093,7 @@ noncomputable def upFlipCount (B : Board) : ℕ := by
 def canUpFlipAt {B : Board} (T : Tiling B) (r c : ℕ) : Bool :=
   if isBlue r c then decide (hPair r c ⊆ T.doms) else decide (vPair r c ⊆ T.doms)
 
-/-- Exact up-flip count from a tiling `T` equals the number of valid `2 × 2` up-flip sites in `B`. -/
+/-- The total up-flip count of `B` is the sum, over all tilings `T`, of the numbers of valid up-flip sites in `T`. -/
 theorem upFlipCount_eq_sum_sites (B : Board) :
     upFlipCount B = ∑ T : Tiling B, (B.filter fun p => canUpFlipAt T p.1 p.2 = true).card := by
   classical
@@ -1243,7 +1242,7 @@ def enumTilingsAux : List (ℕ × ℕ) → List (ℕ × ℕ) → List (List Domi
 def enumTilings (cells : List (ℕ × ℕ)) : List (List Domino) :=
   enumTilingsAux cells []
 
-/-- Count up-flip sites on a raw `List Domino` representation of a tiling. -/
+/-- Test whether the domino list admits an up-flip at `(r, c)`. -/
 def listCanUpFlipAt (doms : List Domino) (r c : ℕ) : Bool :=
   if isBlue r c then
     doms.elem (Domino.horiz r c) && doms.elem (Domino.horiz (r + 1) c)

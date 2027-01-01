@@ -13,7 +13,9 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Exact Generating Function, Transfer Matrix, and Recurrences for `3 × 2k` (Phase 4 Theorem 2 & Checker A2)
@@ -33,7 +35,7 @@ Working in the Laurent polynomial ring `LPoly := LaurentPolynomial ℤ` (`ℤ[q,
   - Three-term recurrence `S (k + 3) = [5] * (S (k + 2) - S (k + 1)) + S k`.
   - Exact formal power series identity
     `(1 - X) * (1 - c X + X²) * S_series = (1 - q² X) * (1 - q⁻² X)`.
-  - Exact OEIS A001835 tiling-count recurrence `|Tiling (3 × 2(k+2))| + |Tiling (3 × 2k)| = 4 |Tiling (3 × 2(k+1))|`.
+  - Exact OEIS A001835 tiling-count recurrence for `k ≥ 1`, `|Tiling (3 × 2(k+2))| + |Tiling (3 × 2k)| = 4 |Tiling (3 × 2(k+1))|`.
 - Proves **Checker's Addition A2 (`no_blockNonneg_3x3_matrix`)**: no `3 × 3` matrix over `LPoly`
   with block-nonnegative entries has trace `[5]` and principal `2 × 2` minor sum `[5]`.
 -/
@@ -421,7 +423,7 @@ theorem S_symm (k : ℕ) : IsSymmLP (S k) := by
     simp only [Equiv.coe_fn_mk, Width3Vec.coordSum_negate, coeff_qPow]
     split_ifs <;> omega
 
-/-- Partial sum of `S_k` over vectors whose last coordinate equals `t ∈ {zero, pos, neg}`. -/
+/-- For positive `k`, sum the weights of vectors ending at `t`. At `k = 0` the zero state receives 1 and the other states receive 0. -/
 def Slast (t : Tri) : ℕ → LPoly
   | 0 => if t = .zero then 1 else 0
   | k + 1 =>

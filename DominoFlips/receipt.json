@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "DominoFlips/Verify.lean",
-  "print_axioms_statements": 336,
+  "declarations_verified": 336,
+  "axioms_stdout_sha256": "ace2954d17126b2eba2bca8b220bd15b891a37429ca8dec4916a9d0152838ffe",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -512,7 +513,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 444,
+      "line": 447,
       "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.paper_lem3_um_involution",
       "snippet": "letI := Classical.decPred (StepWord.Admissible (m := 2 * k - 1))",
@@ -571,7 +572,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 466,
+      "line": 469,
       "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.paper_prop4_rect_sym_failures",
       "snippet": "(∀ k ≤ R, tilingRankCount (rectBoard m n) k = tilingRankCount (rectBoard m n) (R - k)) ∧",
@@ -585,7 +586,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 489,
+      "line": 492,
       "kind": "junk_value_api",
       "declaration": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
       "api": "Nat.card",
@@ -600,7 +601,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 487,
+      "line": 490,
       "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
       "snippet": "(∀ T : Tiling B, UpFlipPath B (T.psi - T₀.psi).toNat T₀ T ∧ T₀.psi ≤ T.psi) ∧",
@@ -675,2289 +676,6 @@
     },
     "errors": []
   },
-  "target": "DominoFlips",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "DominoFlips/Sanity.lean",
-  "source_files": 14,
-  "sources_sha256": "41ab4d13ae5aff3d3b4a60b4bb7f972200c4585a0b9a6302c6cc2eda1304278b",
-  "per_file_sha256": {
-    "DominoFlips.lean": "e31785f2e71320bd50bc36842e1d9eac1b11386754829b2b9307c8461f048bb8",
-    "DominoFlips/Board.lean": "73741abb5770e289dc15ed33ab93356bc02d9fa569b674439780fc07e1f2dfb6",
-    "DominoFlips/ChallengeBridge.lean": "caac6e6aeddc0a166d09cbe9dadfcac482fd48ef1038c4726ca3b0915834d195",
-    "DominoFlips/Examples.lean": "621f93675674a626288edd3335bfc47fbaa3d6db382a52a8813c7dcc713cd8ee",
-    "DominoFlips/GeneratingFunction.lean": "e78c9840ca352fa7cbf9ece6c09ec24c867e38c0b286c5524be4f7943a3bd4dd",
-    "DominoFlips/PaperDraft2.lean": "f9ce643161968538f0b424bf0345c9b773eae14de838ffff59c531bd01bf7ce7",
-    "DominoFlips/Sanity.lean": "0080afa778baa7299918f6dadb75e96c6560c4f51bdf8d6827516bc97f51d181",
-    "DominoFlips/SymmetryAndRoots.lean": "5be4cd4c7f9d9db29496abb9be385a8fe1d3ae0b766844074f80e8acbde29f61",
-    "DominoFlips/Thurston.lean": "08e6314dad63f6ad56e6fe3e0149354e818cadd8675285c58a7c3b74d72de18e",
-    "DominoFlips/TransferDP.lean": "76447e1c5a62b32d2ad1e1269a0362e99f88d44ad8819f149874cad06a8e56c6",
-    "DominoFlips/UMWords.lean": "a72f92aeaeaeb489c5c07a3bb0a24f7cf839a990c691473887d45061577e4d8a",
-    "DominoFlips/Verify.lean": "28726ad76f58905409b3578b52ca32d3236a3350f49412b6e0cc209f78c51081",
-    "DominoFlips/VerifyDraft2.lean": "44343ae91d03c67608b68a7a890c1c5491a92ba28303108a411d1be72f9d3d66",
-    "DominoFlips/Width3Lattice.lean": "81c59141d4bd67c90b8768be0a0cb81802a37c51662b2c06161638654e0137d6"
-  },
-  "inputs_sha256": {
-    "DominoFlips/Verify.lean": "28726ad76f58905409b3578b52ca32d3236a3350f49412b6e0cc209f78c51081",
-    "DominoFlips.lean": "e31785f2e71320bd50bc36842e1d9eac1b11386754829b2b9307c8461f048bb8",
-    "DominoFlips/Board.lean": "73741abb5770e289dc15ed33ab93356bc02d9fa569b674439780fc07e1f2dfb6",
-    "DominoFlips/ChallengeBridge.lean": "caac6e6aeddc0a166d09cbe9dadfcac482fd48ef1038c4726ca3b0915834d195",
-    "DominoFlips/Examples.lean": "621f93675674a626288edd3335bfc47fbaa3d6db382a52a8813c7dcc713cd8ee",
-    "DominoFlips/GeneratingFunction.lean": "e78c9840ca352fa7cbf9ece6c09ec24c867e38c0b286c5524be4f7943a3bd4dd",
-    "DominoFlips/PaperDraft2.lean": "f9ce643161968538f0b424bf0345c9b773eae14de838ffff59c531bd01bf7ce7",
-    "DominoFlips/SymmetryAndRoots.lean": "5be4cd4c7f9d9db29496abb9be385a8fe1d3ae0b766844074f80e8acbde29f61",
-    "DominoFlips/Thurston.lean": "08e6314dad63f6ad56e6fe3e0149354e818cadd8675285c58a7c3b74d72de18e",
-    "DominoFlips/TransferDP.lean": "76447e1c5a62b32d2ad1e1269a0362e99f88d44ad8819f149874cad06a8e56c6",
-    "DominoFlips/UMWords.lean": "a72f92aeaeaeb489c5c07a3bb0a24f7cf839a990c691473887d45061577e4d8a",
-    "DominoFlips/Width3Lattice.lean": "81c59141d4bd67c90b8768be0a0cb81802a37c51662b2c06161638654e0137d6",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "4fba83934323a37f3e540e339755f0c74e4f286053477b86918f9100b569eb87"
-  },
-  "per_file_code_signatures": {
-    "DominoFlips.lean": {
-      "code_sha256": "ccd3a742b506f001a8fa7c5b8504b344a4e200f2e24f2bcc90abd62119662267",
-      "code_lines": 11,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/Board.lean": {
-      "code_sha256": "9309ba258a43482f9c5472939f86df41a8c057fc952efbfa800c69a3f7bae21d",
-      "code_lines": 770,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          208,
-          false,
-          "mod_doc"
-        ],
-        [
-          208,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          327,
-          false,
-          "decl_doc"
-        ],
-        [
-          330,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "decl_doc"
-        ],
-        [
-          340,
-          false,
-          "decl_doc"
-        ],
-        [
-          342,
-          false,
-          "decl_doc"
-        ],
-        [
-          346,
-          false,
-          "decl_doc"
-        ],
-        [
-          394,
-          false,
-          "decl_doc"
-        ],
-        [
-          431,
-          false,
-          "decl_doc"
-        ],
-        [
-          483,
-          false,
-          "decl_doc"
-        ],
-        [
-          488,
-          false,
-          "decl_doc"
-        ],
-        [
-          491,
-          false,
-          "decl_doc"
-        ],
-        [
-          550,
-          false,
-          "mod_doc"
-        ],
-        [
-          550,
-          false,
-          "decl_doc"
-        ],
-        [
-          601,
-          false,
-          "decl_doc"
-        ],
-        [
-          624,
-          false,
-          "decl_doc"
-        ],
-        [
-          681,
-          false,
-          "mod_doc"
-        ],
-        [
-          681,
-          false,
-          "decl_doc"
-        ],
-        [
-          685,
-          false,
-          "decl_doc"
-        ],
-        [
-          730,
-          false,
-          "decl_doc"
-        ],
-        [
-          732,
-          false,
-          "decl_doc"
-        ],
-        [
-          741,
-          false,
-          "mod_doc"
-        ],
-        [
-          741,
-          false,
-          "decl_doc"
-        ],
-        [
-          744,
-          false,
-          "decl_doc"
-        ],
-        [
-          763,
-          false,
-          "decl_doc"
-        ],
-        [
-          765,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/ChallengeBridge.lean": {
-      "code_sha256": "55ee729805ed945527a559ea210fe82d6d4c2b2b7365c752676e2816333e8ab2",
-      "code_lines": 1047,
-      "doc_slots": [
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          80,
-          false,
-          "mod_doc"
-        ],
-        [
-          170,
-          false,
-          "mod_doc"
-        ],
-        [
-          193,
-          false,
-          "mod_doc"
-        ],
-        [
-          255,
-          false,
-          "mod_doc"
-        ],
-        [
-          715,
-          false,
-          "mod_doc"
-        ],
-        [
-          715,
-          false,
-          "decl_doc"
-        ],
-        [
-          757,
-          false,
-          "decl_doc"
-        ],
-        [
-          891,
-          false,
-          "decl_doc"
-        ],
-        [
-          934,
-          false,
-          "decl_doc"
-        ],
-        [
-          966,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/Examples.lean": {
-      "code_sha256": "474caa7e1096e1baa7402fee6696c8b6f1c6c992983d12a91785e2348bce6b09",
-      "code_lines": 365,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "mod_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "mod_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "mod_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "mod_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          295,
-          false,
-          "mod_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "mod_doc"
-        ],
-        [
-          320,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "decl_doc"
-        ],
-        [
-          351,
-          false,
-          "decl_doc"
-        ],
-        [
-          355,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/GeneratingFunction.lean": {
-      "code_sha256": "d32082c52377ee673ded6f328e8dc8637b60df7d6419a3d5f94a10dbc7cd49a0",
-      "code_lines": 1052,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "mod_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "mod_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          134,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          246,
-          false,
-          "decl_doc"
-        ],
-        [
-          299,
-          false,
-          "mod_doc"
-        ],
-        [
-          299,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          313,
-          false,
-          "decl_doc"
-        ],
-        [
-          332,
-          false,
-          "decl_doc"
-        ],
-        [
-          367,
-          false,
-          "decl_doc"
-        ],
-        [
-          373,
-          false,
-          "decl_doc"
-        ],
-        [
-          435,
-          false,
-          "decl_doc"
-        ],
-        [
-          633,
-          false,
-          "decl_doc"
-        ],
-        [
-          637,
-          false,
-          "decl_doc"
-        ],
-        [
-          684,
-          false,
-          "decl_doc"
-        ],
-        [
-          700,
-          false,
-          "mod_doc"
-        ],
-        [
-          700,
-          false,
-          "decl_doc"
-        ],
-        [
-          703,
-          false,
-          "decl_doc"
-        ],
-        [
-          743,
-          false,
-          "decl_doc"
-        ],
-        [
-          774,
-          false,
-          "decl_doc"
-        ],
-        [
-          784,
-          false,
-          "decl_doc"
-        ],
-        [
-          811,
-          false,
-          "decl_doc"
-        ],
-        [
-          906,
-          false,
-          "mod_doc"
-        ],
-        [
-          906,
-          false,
-          "decl_doc"
-        ],
-        [
-          926,
-          false,
-          "decl_doc"
-        ],
-        [
-          943,
-          false,
-          "decl_doc"
-        ],
-        [
-          979,
-          false,
-          "mod_doc"
-        ],
-        [
-          979,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/PaperDraft2.lean": {
-      "code_sha256": "c53e521b3aaa91429186836e6681d9118482d9ffc25359547bbcb3c1793d2449",
-      "code_lines": 345,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "mod_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          278,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/Sanity.lean": {
-      "code_sha256": "b444d0f6c6acd05211c8e5288def8d1690d5a2db3db8b7e97ef15a301927066e",
-      "code_lines": 601,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "mod_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "mod_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "mod_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          277,
-          false,
-          "mod_doc"
-        ],
-        [
-          286,
-          false,
-          "decl_doc"
-        ],
-        [
-          304,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "mod_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          399,
-          false,
-          "mod_doc"
-        ],
-        [
-          441,
-          false,
-          "decl_doc"
-        ],
-        [
-          456,
-          false,
-          "decl_doc"
-        ],
-        [
-          483,
-          false,
-          "mod_doc"
-        ],
-        [
-          484,
-          false,
-          "decl_doc"
-        ],
-        [
-          503,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/SymmetryAndRoots.lean": {
-      "code_sha256": "76c29ef5a09d3d2f12cee38edbf35aa76ca380de9e258621e4dabdb47736b1d5",
-      "code_lines": 1070,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          176,
-          false,
-          "decl_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          273,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          384,
-          false,
-          "decl_doc"
-        ],
-        [
-          437,
-          false,
-          "decl_doc"
-        ],
-        [
-          439,
-          false,
-          "decl_doc"
-        ],
-        [
-          445,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "mod_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          483,
-          false,
-          "decl_doc"
-        ],
-        [
-          530,
-          false,
-          "decl_doc"
-        ],
-        [
-          669,
-          false,
-          "decl_doc"
-        ],
-        [
-          712,
-          false,
-          "decl_doc"
-        ],
-        [
-          839,
-          false,
-          "decl_doc"
-        ],
-        [
-          864,
-          false,
-          "decl_doc"
-        ],
-        [
-          878,
-          false,
-          "decl_doc"
-        ],
-        [
-          911,
-          false,
-          "decl_doc"
-        ],
-        [
-          930,
-          false,
-          "mod_doc"
-        ],
-        [
-          930,
-          false,
-          "decl_doc"
-        ],
-        [
-          948,
-          false,
-          "decl_doc"
-        ],
-        [
-          960,
-          false,
-          "decl_doc"
-        ],
-        [
-          983,
-          false,
-          "decl_doc"
-        ],
-        [
-          997,
-          false,
-          "decl_doc"
-        ],
-        [
-          1047,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/Thurston.lean": {
-      "code_sha256": "69d573e53426250413d46282eee22c6c1f6bdaa9a51277c65d66c320059ff8e1",
-      "code_lines": 656,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          342,
-          false,
-          "decl_doc"
-        ],
-        [
-          380,
-          false,
-          "decl_doc"
-        ],
-        [
-          522,
-          false,
-          "decl_doc"
-        ],
-        [
-          552,
-          false,
-          "decl_doc"
-        ],
-        [
-          572,
-          false,
-          "decl_doc"
-        ],
-        [
-          603,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/TransferDP.lean": {
-      "code_sha256": "5743a7f00e60dac89cfc71931686b9de1afe29c236c9f3fbd2720f2896e95a48",
-      "code_lines": 1376,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "mod_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "mod_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          227,
-          false,
-          "decl_doc"
-        ],
-        [
-          233,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          240,
-          false,
-          "decl_doc"
-        ],
-        [
-          243,
-          false,
-          "decl_doc"
-        ],
-        [
-          318,
-          false,
-          "mod_doc"
-        ],
-        [
-          318,
-          false,
-          "decl_doc"
-        ],
-        [
-          352,
-          false,
-          "decl_doc"
-        ],
-        [
-          426,
-          false,
-          "decl_doc"
-        ],
-        [
-          427,
-          false,
-          "decl_doc"
-        ],
-        [
-          434,
-          false,
-          "decl_doc"
-        ],
-        [
-          458,
-          false,
-          "decl_doc"
-        ],
-        [
-          461,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          467,
-          false,
-          "decl_doc"
-        ],
-        [
-          470,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          739,
-          false,
-          "decl_doc"
-        ],
-        [
-          748,
-          false,
-          "decl_doc"
-        ],
-        [
-          802,
-          false,
-          "mod_doc"
-        ],
-        [
-          802,
-          false,
-          "decl_doc"
-        ],
-        [
-          832,
-          false,
-          "decl_doc"
-        ],
-        [
-          910,
-          false,
-          "decl_doc"
-        ],
-        [
-          922,
-          false,
-          "mod_doc"
-        ],
-        [
-          922,
-          false,
-          "decl_doc"
-        ],
-        [
-          925,
-          false,
-          "decl_doc"
-        ],
-        [
-          927,
-          false,
-          "decl_doc"
-        ],
-        [
-          1039,
-          false,
-          "decl_doc"
-        ],
-        [
-          1069,
-          false,
-          "decl_doc"
-        ],
-        [
-          1074,
-          false,
-          "decl_doc"
-        ],
-        [
-          1080,
-          false,
-          "decl_doc"
-        ],
-        [
-          1309,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/UMWords.lean": {
-      "code_sha256": "891fcc1faa0761ed994805904b2e3216308b3906c744fa8b52dfdaf26d1059de",
-      "code_lines": 2739,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "mod_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          272,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          366,
-          false,
-          "decl_doc"
-        ],
-        [
-          581,
-          false,
-          "decl_doc"
-        ],
-        [
-          600,
-          false,
-          "mod_doc"
-        ],
-        [
-          600,
-          false,
-          "decl_doc"
-        ],
-        [
-          617,
-          false,
-          "decl_doc"
-        ],
-        [
-          619,
-          false,
-          "decl_doc"
-        ],
-        [
-          954,
-          false,
-          "decl_doc"
-        ],
-        [
-          975,
-          false,
-          "decl_doc"
-        ],
-        [
-          1117,
-          false,
-          "decl_doc"
-        ],
-        [
-          1123,
-          false,
-          "mod_doc"
-        ],
-        [
-          1123,
-          false,
-          "decl_doc"
-        ],
-        [
-          1127,
-          false,
-          "decl_doc"
-        ],
-        [
-          1135,
-          false,
-          "decl_doc"
-        ],
-        [
-          1137,
-          false,
-          "decl_doc"
-        ],
-        [
-          1139,
-          false,
-          "decl_doc"
-        ],
-        [
-          1143,
-          false,
-          "decl_doc"
-        ],
-        [
-          1175,
-          false,
-          "decl_doc"
-        ],
-        [
-          1179,
-          false,
-          "decl_doc"
-        ],
-        [
-          1181,
-          false,
-          "decl_doc"
-        ],
-        [
-          1198,
-          false,
-          "decl_doc"
-        ],
-        [
-          1248,
-          false,
-          "decl_doc"
-        ],
-        [
-          1274,
-          false,
-          "decl_doc"
-        ],
-        [
-          1320,
-          false,
-          "decl_doc"
-        ],
-        [
-          1334,
-          false,
-          "decl_doc"
-        ],
-        [
-          1433,
-          false,
-          "decl_doc"
-        ],
-        [
-          1658,
-          false,
-          "decl_doc"
-        ],
-        [
-          1829,
-          false,
-          "decl_doc"
-        ],
-        [
-          1932,
-          false,
-          "decl_doc"
-        ],
-        [
-          1940,
-          false,
-          "decl_doc"
-        ],
-        [
-          2001,
-          false,
-          "decl_doc"
-        ],
-        [
-          2034,
-          false,
-          "decl_doc"
-        ],
-        [
-          2037,
-          false,
-          "decl_doc"
-        ],
-        [
-          2121,
-          false,
-          "decl_doc"
-        ],
-        [
-          2147,
-          false,
-          "decl_doc"
-        ],
-        [
-          2152,
-          false,
-          "mod_doc"
-        ],
-        [
-          2152,
-          false,
-          "decl_doc"
-        ],
-        [
-          2154,
-          false,
-          "decl_doc"
-        ],
-        [
-          2198,
-          false,
-          "decl_doc"
-        ],
-        [
-          2233,
-          false,
-          "decl_doc"
-        ],
-        [
-          2243,
-          false,
-          "decl_doc"
-        ],
-        [
-          2255,
-          false,
-          "decl_doc"
-        ],
-        [
-          2267,
-          false,
-          "decl_doc"
-        ],
-        [
-          2289,
-          false,
-          "mod_doc"
-        ],
-        [
-          2289,
-          false,
-          "decl_doc"
-        ],
-        [
-          2358,
-          false,
-          "decl_doc"
-        ],
-        [
-          2371,
-          false,
-          "decl_doc"
-        ],
-        [
-          2402,
-          false,
-          "decl_doc"
-        ],
-        [
-          2406,
-          false,
-          "decl_doc"
-        ],
-        [
-          2461,
-          false,
-          "decl_doc"
-        ],
-        [
-          2470,
-          false,
-          "decl_doc"
-        ],
-        [
-          2542,
-          false,
-          "decl_doc"
-        ],
-        [
-          2697,
-          false,
-          "decl_doc"
-        ],
-        [
-          2733,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/Verify.lean": {
-      "code_sha256": "842ee2e1f953108f0240b35bc52af55cd29924fda9e3551e04ff62bfa6d66ffc",
-      "code_lines": 338,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/VerifyDraft2.lean": {
-      "code_sha256": "e10a6dae491367349fb59192a3e0a159f935bd09dfa2aa1a0ae92456ac1d28d2",
-      "code_lines": 328,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DominoFlips/Width3Lattice.lean": {
-      "code_sha256": "d24d8f9aa354351ce71415f6b6baaf4f4294d90a3053c48634b23d0e49c07cb1",
-      "code_lines": 2155,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "mod_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "mod_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          427,
-          false,
-          "decl_doc"
-        ],
-        [
-          456,
-          false,
-          "decl_doc"
-        ],
-        [
-          459,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "mod_doc"
-        ],
-        [
-          485,
-          false,
-          "decl_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          513,
-          false,
-          "decl_doc"
-        ],
-        [
-          571,
-          false,
-          "decl_doc"
-        ],
-        [
-          661,
-          false,
-          "decl_doc"
-        ],
-        [
-          736,
-          false,
-          "decl_doc"
-        ],
-        [
-          771,
-          false,
-          "decl_doc"
-        ],
-        [
-          776,
-          false,
-          "decl_doc"
-        ],
-        [
-          786,
-          false,
-          "decl_doc"
-        ],
-        [
-          852,
-          false,
-          "decl_doc"
-        ],
-        [
-          856,
-          false,
-          "decl_doc"
-        ],
-        [
-          870,
-          false,
-          "decl_doc"
-        ],
-        [
-          955,
-          false,
-          "decl_doc"
-        ],
-        [
-          1130,
-          false,
-          "decl_doc"
-        ],
-        [
-          1135,
-          false,
-          "decl_doc"
-        ],
-        [
-          1267,
-          false,
-          "decl_doc"
-        ],
-        [
-          1664,
-          false,
-          "decl_doc"
-        ],
-        [
-          1672,
-          false,
-          "decl_doc"
-        ],
-        [
-          1765,
-          false,
-          "decl_doc"
-        ],
-        [
-          1812,
-          false,
-          "decl_doc"
-        ],
-        [
-          1837,
-          false,
-          "decl_doc"
-        ],
-        [
-          1843,
-          false,
-          "decl_doc"
-        ],
-        [
-          1869,
-          false,
-          "mod_doc"
-        ],
-        [
-          1869,
-          false,
-          "decl_doc"
-        ],
-        [
-          1879,
-          false,
-          "decl_doc"
-        ],
-        [
-          1962,
-          false,
-          "decl_doc"
-        ],
-        [
-          1971,
-          false,
-          "decl_doc"
-        ],
-        [
-          2047,
-          false,
-          "decl_doc"
-        ],
-        [
-          2078,
-          false,
-          "decl_doc"
-        ],
-        [
-          2127,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "4fba83934323a37f3e540e339755f0c74e4f286053477b86918f9100b569eb87",
-    "lakefile.toml": "e28aa5bb2a1e4229f2320a759d63acf7bc28edd27a18da9f6986a04e3314f50b"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "DominoFlipsSanity.paper_thm1_width3_main_nonvacuous",
-      "DominoFlipsSanity.paper_thm1_flat_row_nonvacuous",
-      "DominoFlipsSanity.paper_thm1_transposed_nonvacuous",
-      "DominoFlipsSanity.paper_prop2_slice_lattice_nonvacuous",
-      "DominoFlipsSanity.paper_lem3_um_involution_nonvacuous",
-      "DominoFlipsSanity.paper_lem3_cond14_nonvacuous",
-      "DominoFlipsSanity.paper_prop4_rect_sym_failures_nonvacuous",
-      "DominoFlipsSanity.paper_prop4_obstruction_nonvacuous",
-      "DominoFlipsSanity.isYoungBoard_rectBoard_2_2",
-      "DominoFlipsSanity.paper_prop5_worked_and_staircase_nonvacuous",
-      "DominoFlipsSanity.sanity_isBlue_pos",
-      "DominoFlipsSanity.sanity_isBlue_neg",
-      "DominoFlipsSanity.sanity_cells_pos",
-      "DominoFlipsSanity.sanity_cells_neg",
-      "DominoFlipsSanity.sanity_vertWeight_pos",
-      "DominoFlipsSanity.sanity_vertWeight_neg",
-      "DominoFlipsSanity.sanity_decEqDomino_pos",
-      "DominoFlipsSanity.sanity_decEqDomino_neg",
-      "DominoFlipsSanity.sanity_hPair_pos",
-      "DominoFlipsSanity.sanity_hPair_neg",
-      "DominoFlipsSanity.sanity_vPair_pos",
-      "DominoFlipsSanity.sanity_vPair_neg",
-      "DominoFlipsSanity.sanity_rectBoard_pos",
-      "DominoFlipsSanity.sanity_rectBoard_neg",
-      "DominoFlipsSanity.sanity_youngBoard_pos",
-      "DominoFlipsSanity.sanity_youngBoard_neg",
-      "DominoFlipsSanity.sanity_IsYoungBoard_pos",
-      "DominoFlipsSanity.sanity_IsYoungBoard_neg",
-      "DominoFlipsSanity.sanity_staircase40_pos",
-      "DominoFlipsSanity.sanity_staircase40_neg",
-      "DominoFlipsSanity.sanity_Tiling_pos",
-      "DominoFlipsSanity.sanity_Tiling_neg",
-      "DominoFlipsSanity.sanity_psi_pos",
-      "DominoFlipsSanity.sanity_psi_neg",
-      "DominoFlipsSanity.sanity_UpFlipAt_pos",
-      "DominoFlipsSanity.sanity_UpFlipAt_neg",
-      "DominoFlipsSanity.sanity_UpFlip_pos",
-      "DominoFlipsSanity.sanity_UpFlip_neg",
-      "DominoFlipsSanity.sanity_UpFlipPath_pos",
-      "DominoFlipsSanity.sanity_UpFlipPath_neg",
-      "DominoFlipsSanity.sanity_IsMinimalTiling_pos",
-      "DominoFlipsSanity.sanity_IsMinimalTiling_neg",
-      "DominoFlipsSanity.sanity_tilingRankCount_pos",
-      "DominoFlipsSanity.sanity_tilingRankCount_neg",
-      "DominoFlipsSanity.sanity_rankCountList_pos",
-      "DominoFlipsSanity.sanity_rankCountList_neg",
-      "DominoFlipsSanity.sanity_upFlipCount_pos",
-      "DominoFlipsSanity.sanity_upFlipCount_neg",
-      "DominoFlipsSanity.sanity_rankPolyReal_pos",
-      "DominoFlipsSanity.sanity_rankPolyReal_neg",
-      "DominoFlipsSanity.isUnimodal_of_peak",
-      "DominoFlipsSanity.sanity_IsUnimodal_pos",
-      "DominoFlipsSanity.sanity_IsUnimodal_neg",
-      "DominoFlipsSanity.sanity_IsSymmetric_pos",
-      "DominoFlipsSanity.sanity_IsSymmetric_neg",
-      "DominoFlipsSanity.sanity_IsLogConcave_pos",
-      "DominoFlipsSanity.sanity_IsLogConcave_neg",
-      "DominoFlipsSanity.sanity_Tri_toInt_pos",
-      "DominoFlipsSanity.sanity_Tri_toInt_neg",
-      "DominoFlipsSanity.sanity_Tri_toNat_pos",
-      "DominoFlipsSanity.sanity_Tri_toNat_neg",
-      "DominoFlipsSanity.sanity_Tri_ofFin3_pos",
-      "DominoFlipsSanity.sanity_Tri_ofFin3_neg",
-      "DominoFlipsSanity.sanity_Tri_toFin3_pos",
-      "DominoFlipsSanity.sanity_Tri_toFin3_neg",
-      "DominoFlipsSanity.sanity_Tri_equivFin3_pos",
-      "DominoFlipsSanity.sanity_Tri_equivFin3_neg",
-      "DominoFlipsSanity.sanity_IsWidth3Vec_pos",
-      "DominoFlipsSanity.sanity_IsWidth3Vec_neg",
-      "DominoFlipsSanity.sanity_Width3Vec_pos",
-      "DominoFlipsSanity.sanity_Width3Vec_neg",
-      "DominoFlipsSanity.sanity_botVec_pos",
-      "DominoFlipsSanity.sanity_botVec_neg",
-      "DominoFlipsSanity.sanity_coordSum_pos",
-      "DominoFlipsSanity.sanity_coordSum_neg",
-      "DominoFlipsSanity.sanity_le_pos",
-      "DominoFlipsSanity.sanity_le_neg",
-      "DominoFlipsSanity.sanity_UnitStepUp_pos",
-      "DominoFlipsSanity.sanity_UnitStepUp_neg",
-      "DominoFlipsSanity.sanity_covBy_pos",
-      "DominoFlipsSanity.sanity_covBy_neg",
-      "DominoFlipsSanity.sanity_HexagonElem_pos",
-      "DominoFlipsSanity.sanity_HexagonElem_neg",
-      "DominoFlipsSanity.sanity_hexLe_pos",
-      "DominoFlipsSanity.sanity_hexLe_neg",
-      "DominoFlipsSanity.sanity_hexCovBy_pos",
-      "DominoFlipsSanity.sanity_hexCovBy_neg",
-      "DominoFlipsSanity.sanity_HexOrderIdeal_pos",
-      "DominoFlipsSanity.sanity_HexOrderIdeal_neg",
-      "DominoFlipsSanity.sanity_qPow_pos",
-      "DominoFlipsSanity.sanity_qPow_neg",
-      "DominoFlipsSanity.sanity_uPoly_pos",
-      "DominoFlipsSanity.sanity_uPoly_neg",
-      "DominoFlipsSanity.sanity_cPoly_pos",
-      "DominoFlipsSanity.sanity_cPoly_neg",
-      "DominoFlipsSanity.sanity_blockPoly_pos",
-      "DominoFlipsSanity.sanity_blockPoly_neg",
-      "DominoFlipsSanity.sanity_IsSymmLP_pos",
-      "DominoFlipsSanity.sanity_IsSymmLP_neg",
-      "DominoFlipsSanity.sanity_IsBlockNonneg_pos",
-      "DominoFlipsSanity.sanity_IsBlockNonneg_neg",
-      "DominoFlipsSanity.sanity_S_pos",
-      "DominoFlipsSanity.sanity_S_neg",
-      "DominoFlipsSanity.sanity_D_pos",
-      "DominoFlipsSanity.sanity_D_neg",
-      "DominoFlipsSanity.sanity_V_pos",
-      "DominoFlipsSanity.sanity_V_neg",
-      "DominoFlipsSanity.sanity_Tmat_pos",
-      "DominoFlipsSanity.sanity_Tmat_neg",
-      "DominoFlipsSanity.sanity_StepWord_pos",
-      "DominoFlipsSanity.sanity_StepWord_neg",
-      "DominoFlipsSanity.sanity_UMWord_pos",
-      "DominoFlipsSanity.sanity_UMWord_neg",
-      "DominoFlipsSanity.sanity_prefixHeight_pos",
-      "DominoFlipsSanity.sanity_prefixHeight_neg",
-      "DominoFlipsSanity.sanity_endHeight_pos",
-      "DominoFlipsSanity.sanity_endHeight_neg",
-      "DominoFlipsSanity.sanity_Admissible_pos",
-      "DominoFlipsSanity.sanity_Admissible_neg",
-      "DominoFlipsSanity.sanity_EventA_pos",
-      "DominoFlipsSanity.sanity_EventA_neg",
-      "DominoFlipsSanity.sanity_EventB_pos",
-      "DominoFlipsSanity.sanity_EventB_neg",
-      "DominoFlipsSanity.sanity_EventT_pos",
-      "DominoFlipsSanity.sanity_EventT_neg",
-      "DominoFlipsSanity.sanity_EventT'_pos",
-      "DominoFlipsSanity.sanity_EventT'_neg",
-      "DominoFlipsSanity.sanity_HasEvent_pos",
-      "DominoFlipsSanity.sanity_HasEvent_neg",
-      "DominoFlipsSanity.sanity_EventFree_pos",
-      "DominoFlipsSanity.sanity_EventFree_neg",
-      "DominoFlipsSanity.sanity_SatisfiesCond14_pos",
-      "DominoFlipsSanity.sanity_SatisfiesCond14_neg",
-      "DominoFlipsSanity.sanity_eventFreeCount_pos",
-      "DominoFlipsSanity.sanity_eventFreeCount_neg",
-      "DominoFlipsSanity.sanity_width3BlockMult_pos",
-      "DominoFlipsSanity.sanity_width3BlockMult_neg"
-    ],
-    "nonvacuous_witnesses": 9,
-    "positive_tests": 71,
-    "negative_tests": 57,
-    "errors": []
-  },
-  "declarations_verified": 336,
-  "axioms_stdout_sha256": "ace2954d17126b2eba2bca8b220bd15b891a37429ca8dec4916a9d0152838ffe",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3298,6 +1016,7 @@
       "DominoFlips.Challenge.paper_prop4_rect_sym_failures": "And   (∀ (m n : Nat),     Even (instHMul.hMul m n) →       Or (Odd m) (Or (Odd n) (Eq m n)) →         And           (Exists fun σ =>             ∀ (T₁ T₂ : DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard m n)),               Iff                 (DominoFlips.Challenge.UpFlip (DominoFlips.Challenge.rectBoard m n) (EquivLike.toFunLike.coe σ T₂)                   (EquivLike.toFunLike.coe σ T₁))                 (DominoFlips.Challenge.UpFlip (DominoFlips.Challenge.rectBoard m n) T₁ T₂))           (Exists fun R =>             And               (∀ (k : Nat),                 GT.gt k R → Eq (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard m n) k) 0)               (And (Eq (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard m n) R) 1)                 (And                   (∀ (k : Nat),                     instLENat.le k R →                       Eq (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard m n) k)                         (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard m n)                           (instHSub.hSub R k)))                   (DominoFlips.Challenge.IsSymmetric                     (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard m n) R))))))   (And     (And       (∀ (k : Nat),         SetLike.instMembership.mem             (Finset.instInsert.insert 2 (Finset.instInsert.insert 3 (Finset.instSingleton.singleton 4))) k →           Not             (DominoFlips.Challenge.IsLogConcave               (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 3 (instHMul.hMul 2 k))                 (instHSub.hSub (instHMul.hMul 4 k) 2))))       (∀ (k : Nat),         SetLike.instMembership.mem             (Finset.instInsert.insert 1               (Finset.instInsert.insert 2 (Finset.instInsert.insert 3 (Finset.instSingleton.singleton 4))))             k →           Not             (DominoFlips.Challenge.rankPolyReal (DominoFlips.Challenge.rectBoard 3 (instHMul.hMul 2 k))                 (instHSub.hSub (instHMul.hMul 4 k) 2)).Splits))     (∀ (M : Matrix (Fin 3) (Fin 3) DominoFlips.Challenge.LPoly),       (∀ (i j : Fin 3), DominoFlips.Challenge.IsBlockNonneg (M i j)) →         Eq M.trace (DominoFlips.Challenge.blockPoly 2) →           Eq               (instHAdd.hAdd                 (instHAdd.hAdd (instHSub.hSub (instHMul.hMul (M 0 0) (M 1 1)) (instHMul.hMul (M 0 1) (M 1 0)))                   (instHSub.hSub (instHMul.hMul (M 0 0) (M 2 2)) (instHMul.hMul (M 0 2) (M 2 0))))                 (instHSub.hSub (instHMul.hMul (M 1 1) (M 2 2)) (instHMul.hMul (M 1 2) (M 2 1))))               (DominoFlips.Challenge.blockPoly 2) →             False))",
       "DominoFlips.Challenge.paper_prop5_worked_and_staircase": "And   (∀ (B : DominoFlips.Challenge.Board),     DominoFlips.Challenge.IsYoungBoard B →       Nonempty (DominoFlips.Challenge.Tiling B) →         Exists fun T₀ =>           And (DominoFlips.Challenge.IsMinimalTiling B T₀)             (And (∀ (T : DominoFlips.Challenge.Tiling B), Iff (DominoFlips.Challenge.IsMinimalTiling B T) (Eq T T₀))               (And                 (∀ (T : DominoFlips.Challenge.Tiling B),                   ExistsUnique fun n => DominoFlips.Challenge.UpFlipPath B n T₀ T)                 (And                   (∀ (T : DominoFlips.Challenge.Tiling B),                     And (DominoFlips.Challenge.UpFlipPath B (instHSub.hSub T.psi T₀.psi).toNat T₀ T)                       (Int.instLEInt.le T₀.psi T.psi))                   (∀ (k : Nat),                     Eq (DominoFlips.Challenge.tilingRankCount B k)                       (Nat.card (Subtype fun T => Eq T.psi (instHAdd.hAdd T₀.psi k.cast))))))))   (And     (And (Eq (Nat.card (DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard 2 3))) 3)       (And (Eq (DominoFlips.Challenge.upFlipCount (DominoFlips.Challenge.rectBoard 2 3)) 2)         (And           (Eq (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 2 3) 2)             (List.cons 1 (List.cons 1 (List.cons 1 List.nil))))           (And             (DominoFlips.Challenge.IsUnimodal               (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 2 3) 2))             (And (Eq (Nat.card (DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard 3 2))) 3)               (And (Eq (DominoFlips.Challenge.upFlipCount (DominoFlips.Challenge.rectBoard 3 2)) 2)                 (And                   (Eq (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 3 2) 2)                     (List.cons 1 (List.cons 1 (List.cons 1 List.nil))))                   (And (Eq (Nat.card (DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard 3 4))) 11)                     (And (Eq (DominoFlips.Challenge.upFlipCount (DominoFlips.Challenge.rectBoard 3 4)) 14)                       (And                         (Eq (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 3 4) 6)                           (List.cons 1                             (List.cons 1                               (List.cons 2 (List.cons 3 (List.cons 2 (List.cons 1 (List.cons 1 List.nil))))))))                         (And (Eq (Nat.card (DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard 4 4))) 36)                           (And (Eq (DominoFlips.Challenge.upFlipCount (DominoFlips.Challenge.rectBoard 4 4)) 70)                             (And                               (Eq (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 4 4) 10)                                 (List.cons 1                                   (List.cons 1                                     (List.cons 2                                       (List.cons 5                                         (List.cons 6                                           (List.cons 6                                             (List.cons 6                                               (List.cons 5 (List.cons 2 (List.cons 1 (List.cons 1 List.nil))))))))))))                               (And                                 (DominoFlips.Challenge.IsSymmetric                                   (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 4 4) 10))                                 (And                                   (DominoFlips.Challenge.IsUnimodal                                     (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 4 4) 10))                                   (And                                     (And                                       (Eq                                         (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard 4 4) 4)                                         6)                                       (And                                         (Eq                                           (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard 4 4)                                             5)                                           6)                                         (Eq                                           (DominoFlips.Challenge.tilingRankCount (DominoFlips.Challenge.rectBoard 4 4)                                             6)                                           6)))                                     (And                                       (Eq                                         (Nat.card (DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard 3 6)))                                         41)                                       (And                                         (Eq (DominoFlips.Challenge.upFlipCount (DominoFlips.Challenge.rectBoard 3 6))                                           78)                                         (And                                           (Eq                                             (DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 3 6)                                               10)                                             (List.cons 1                                               (List.cons 2                                                 (List.cons 3                                                   (List.cons 5                                                     (List.cons 6                                                       (List.cons 7                                                         (List.cons 6                                                           (List.cons 5                                                             (List.cons 3 (List.cons 2 (List.cons 1 List.nil))))))))))))                                           (And                                             (Eq (DominoFlips.Challenge.S 3)                                               (instHAdd.hAdd                                                 (instHAdd.hAdd                                                   (instHAdd.hAdd                                                     (instHAdd.hAdd                                                       (instHAdd.hAdd (DominoFlips.Challenge.blockPoly 5)                                                         (DominoFlips.Challenge.blockPoly 4))                                                       (DominoFlips.Challenge.blockPoly 3))                                                     (instHMul.hMul 2 (DominoFlips.Challenge.blockPoly 2)))                                                   (DominoFlips.Challenge.blockPoly 1))                                                 (DominoFlips.Challenge.blockPoly 0)))                                             (And                                               (Eq                                                 (Nat.card                                                   (DominoFlips.Challenge.Tiling (DominoFlips.Challenge.rectBoard 3 8)))                                                 153)                                               (And                                                 (Eq                                                   (DominoFlips.Challenge.rankCountList                                                     (DominoFlips.Challenge.rectBoard 3 8) 14)                                                   (List.cons 1                                                     (List.cons 3                                                       (List.cons 5                                                         (List.cons 9                                                           (List.cons 13                                                             (List.cons 16                                                               (List.cons 19                                                                 (List.cons 21                                                                   (List.cons 19                                                                     (List.cons 16                                                                       (List.cons 13                                                                         (List.cons 9                                                                           (List.cons 5                                                                             (List.cons 3                                                                               (List.cons 1 List.nil))))))))))))))))                                                 (And                                                   (Eq (DominoFlips.Challenge.S 4)                                                     (instHAdd.hAdd                                                       (instHAdd.hAdd                                                         (instHAdd.hAdd                                                           (instHAdd.hAdd                                                             (instHAdd.hAdd                                                               (instHAdd.hAdd                                                                 (instHAdd.hAdd (DominoFlips.Challenge.blockPoly 7)                                                                   (instHMul.hMul 2 (DominoFlips.Challenge.blockPoly 6)))                                                                 (instHMul.hMul 2 (DominoFlips.Challenge.blockPoly 5)))                                                               (instHMul.hMul 4 (DominoFlips.Challenge.blockPoly 4)))                                                             (instHMul.hMul 4 (DominoFlips.Challenge.blockPoly 3)))                                                           (instHMul.hMul 3 (DominoFlips.Challenge.blockPoly 2)))                                                         (instHMul.hMul 3 (DominoFlips.Challenge.blockPoly 1)))                                                       (instHMul.hMul 2 (DominoFlips.Challenge.blockPoly 0))))                                                   (And                                                     (Eq                                                       (Nat.card                                                         (DominoFlips.Challenge.Tiling                                                           (DominoFlips.Challenge.rectBoard 4 6)))                                                       281)                                                     (And                                                       (Eq                                                         (DominoFlips.Challenge.rankCountList                                                           (DominoFlips.Challenge.rectBoard 4 6) 18)                                                         (List.cons 1                                                           (List.cons 2                                                             (List.cons 3                                                               (List.cons 7                                                                 (List.cons 11                                                                   (List.cons 16                                                                     (List.cons 24                                                                       (List.cons 31                                                                         (List.cons 35                                                                           (List.cons 35                                                                             (List.cons 34                                                                               (List.cons 29                                                                                 (List.cons 20                                                                                   (List.cons 14                                                                                     (List.cons 10                                                                                       (List.cons 5                                                                                         (List.cons 2                                                                                           (List.cons 1                                                                                             (List.cons 1                                                                                               List.nil))))))))))))))))))))                                                       (And                                                         (DominoFlips.Challenge.IsUnimodal                                                           (DominoFlips.Challenge.rankCountList                                                             (DominoFlips.Challenge.rectBoard 4 6) 18))                                                         (Not                                                           (DominoFlips.Challenge.IsSymmetric                                                             (DominoFlips.Challenge.rankCountList                                                               (DominoFlips.Challenge.rectBoard 4 6)                                                               18)))))))))))))))))))))))))))))     (And (DominoFlips.Challenge.IsYoungBoard DominoFlips.Challenge.staircase40)       (And (Eq (Finset.card DominoFlips.Challenge.staircase40) 40)         (And (Eq (Nat.card (DominoFlips.Challenge.Tiling DominoFlips.Challenge.staircase40)) 580)           (And             (Eq (DominoFlips.Challenge.rankCountList DominoFlips.Challenge.staircase40 26)               (List.cons 1                 (List.cons 1                   (List.cons 2                     (List.cons 5                       (List.cons 8                         (List.cons 11                           (List.cons 16                             (List.cons 23                               (List.cons 29                                 (List.cons 34                                   (List.cons 40                                     (List.cons 47                                       (List.cons 49                                         (List.cons 48                                           (List.cons 49                                             (List.cons 47                                               (List.cons 40                                                 (List.cons 34                                                   (List.cons 29                                                     (List.cons 23                                                       (List.cons 16                                                         (List.cons 11                                                           (List.cons 8                                                             (List.cons 5                                                               (List.cons 2                                                                 (List.cons 1                                                                   (List.cons 1 List.nil))))))))))))))))))))))))))))             (And               (And (Eq (DominoFlips.Challenge.tilingRankCount DominoFlips.Challenge.staircase40 11) 47)                 (And (Eq (DominoFlips.Challenge.tilingRankCount DominoFlips.Challenge.staircase40 12) 49)                   (And (Eq (DominoFlips.Challenge.tilingRankCount DominoFlips.Challenge.staircase40 13) 48)                     (And (Eq (DominoFlips.Challenge.tilingRankCount DominoFlips.Challenge.staircase40 14) 49)                       (Eq (DominoFlips.Challenge.tilingRankCount DominoFlips.Challenge.staircase40 15) 47)))))               (Not                 (DominoFlips.Challenge.IsUnimodal                   (DominoFlips.Challenge.rankCountList DominoFlips.Challenge.staircase40 26)))))))))"
     },
+    "verify_axiom_queries_count": 336,
     "trusted_definition_surface": [
       "DominoFlips.Board (DominoFlips.Board)",
       "DominoFlips.Challenge.Board (DominoFlips.ChallengeBridge)",
@@ -3770,7 +1489,13 @@
       "DominoFlips.youngBoardCells (DominoFlips.TransferDP)"
     ],
     "custom_definition_count": 469,
-    "spec_comparator_checked": 146,
+    "spec_comparator_checked": 156,
+    "spec_comparator_theorems_checked": 5,
+    "spec_comparator_definitions_checked": 151,
+    "spec_helpers_compared": [
+      "DominoFlips.Challenge.StepWord.even_nonzero",
+      "DominoFlips.Challenge.Width3Vec.bond"
+    ],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -3797,6 +1522,13 @@
       "DominoFlips.Challenge.paper_lem3_um_involution": 0,
       "DominoFlips.Challenge.paper_prop4_rect_sym_failures": 0,
       "DominoFlips.Challenge.paper_prop5_worked_and_staircase": 0
+    },
+    "witness_coverage": {
+      "DominoFlips.Challenge.paper_thm1_width3_main": "inapplicable",
+      "DominoFlips.Challenge.paper_prop2_slice_lattice": "inapplicable",
+      "DominoFlips.Challenge.paper_lem3_um_involution": "inapplicable",
+      "DominoFlips.Challenge.paper_prop4_rect_sym_failures": "inapplicable",
+      "DominoFlips.Challenge.paper_prop5_worked_and_staircase": "inapplicable"
     },
     "nonvacuity": {
       "DominoFlips.Challenge.paper_thm1_width3_main": "True",
@@ -3878,6 +1610,75 @@
       "DominoFlips.Challenge.HexOrderIdeal",
       "DominoFlips.Challenge.HexOrderIdeal.mk",
       "DominoFlips.Challenge.instFintypeHexagonElem",
+      "DominoFlips.Challenge.Tmat",
+      "DominoFlips.Challenge.V",
+      "DominoFlips.Challenge.cPoly",
+      "DominoFlips.Challenge.uPoly",
+      "DominoFlips.Challenge.D",
+      "DominoFlips.Challenge.Tiling.psi",
+      "DominoFlips.Challenge.Domino.vertWeight",
+      "DominoFlips.Challenge.Width3Vec.botVec",
+      "DominoFlips.Challenge.Width3Vec.covBy",
+      "DominoFlips.Challenge.Width3Vec.le",
+      "DominoFlips.Challenge.Tri.toNat",
+      "DominoFlips.Challenge.Width3Vec.UnitStepUp",
+      "DominoFlips.Challenge.StepWord.SatisfiesCond14",
+      "DominoFlips.Challenge.IsSymmLP",
+      "DominoFlips.Challenge.IsBlockNonneg",
+      "DominoFlips.Challenge.rankPolyReal",
+      "DominoFlips.Challenge.IsLogConcave",
+      "DominoFlips.Challenge.staircase40",
+      "DominoFlips.Challenge.youngBoard",
+      "DominoFlips.Challenge.upFlipCount",
+      "DominoFlips.Challenge.IsYoungBoard"
+    ],
+    "domain_model_surface": [
+      "DominoFlips.Challenge.Tiling",
+      "DominoFlips.Challenge.Domino.cells",
+      "DominoFlips.Challenge.Domino",
+      "DominoFlips.Challenge.Board",
+      "DominoFlips.Challenge.blockPoly",
+      "DominoFlips.Challenge.qPow",
+      "DominoFlips.Challenge.LPoly",
+      "DominoFlips.Challenge.width3BlockMult",
+      "DominoFlips.Challenge.eventFreeCount",
+      "DominoFlips.Challenge.StepWord",
+      "DominoFlips.Challenge.Tri",
+      "DominoFlips.Challenge.Tri.equivFin3",
+      "DominoFlips.Challenge.Tri.toFin3",
+      "DominoFlips.Challenge.Tri.ofFin3",
+      "DominoFlips.Challenge.StepWord.endHeight",
+      "DominoFlips.Challenge.StepWord.prefixHeight",
+      "DominoFlips.Challenge.Tri.toInt",
+      "DominoFlips.Challenge.StepWord.EventFree",
+      "DominoFlips.Challenge.HasEvent",
+      "DominoFlips.Challenge.EventT'",
+      "DominoFlips.Challenge.EventT",
+      "DominoFlips.Challenge.EventB",
+      "DominoFlips.Challenge.EventA",
+      "DominoFlips.Challenge.StepWord.Admissible",
+      "DominoFlips.Challenge.UMWord",
+      "DominoFlips.Challenge.S",
+      "DominoFlips.Challenge.Width3Vec.coordSum",
+      "DominoFlips.Challenge.Width3Vec",
+      "DominoFlips.Challenge.IsWidth3Vec",
+      "DominoFlips.Challenge.IsUnimodal",
+      "DominoFlips.Challenge.rankCountList",
+      "DominoFlips.Challenge.tilingRankCount",
+      "DominoFlips.Challenge.UpFlipPath",
+      "DominoFlips.Challenge.UpFlip",
+      "DominoFlips.Challenge.UpFlipAt",
+      "DominoFlips.Challenge.vPair",
+      "DominoFlips.Challenge.instDecidableEqDomino.decEq",
+      "DominoFlips.Challenge.hPair",
+      "DominoFlips.Challenge.isBlue",
+      "DominoFlips.Challenge.IsMinimalTiling",
+      "DominoFlips.Challenge.IsSymmetric",
+      "DominoFlips.Challenge.rectBoard",
+      "DominoFlips.Challenge.HexagonElem",
+      "DominoFlips.Challenge.hexCovBy",
+      "DominoFlips.Challenge.hexLe",
+      "DominoFlips.Challenge.HexOrderIdeal",
       "DominoFlips.Challenge.Tmat",
       "DominoFlips.Challenge.V",
       "DominoFlips.Challenge.cPoly",
@@ -4362,22 +2163,6 @@
     "orphan_instances": [],
     "sanity_theorems": [
       {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Domino",
-          "DominoFlips.Challenge.hPair",
-          "DominoFlips.Challenge.instDecidableEqDomino",
-          "DominoFlips.Challenge.Domino.horiz"
-        ],
-        "name": "DominoFlips.Challenge.hPair.eq_1",
-        "statement": "∀ (r c : ℕ), DominoFlips.Challenge.hPair r c = {DominoFlips.Challenge.Domino.horiz r c, DominoFlips.Challenge.Domino.horiz (r + 1) c}"
-      },
-      {
         "axioms": [],
         "bad_axioms": [],
         "class": "affirmative",
@@ -4402,41 +2187,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_Width3Vec_pos",
         "statement": "(DominoFlips.Challenge.Width3Vec.botVec 2).val ⟨0, DominoFlipsSanity.sanity_Width3Vec_pos._proof_1⟩ = DominoFlips.Challenge.Tri.neg"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.S",
-          "DominoFlips.Challenge.Width3Vec",
-          "DominoFlips.Challenge.Width3Vec.instFintype",
-          "DominoFlips.Challenge.qPow",
-          "DominoFlips.Challenge.Width3Vec.coordSum"
-        ],
-        "name": "DominoFlips.Challenge.S.eq_2",
-        "statement": "∀ (k : ℕ), DominoFlips.Challenge.S k.succ = ∑ v : DominoFlips.Challenge.Width3Vec (k + 1), DominoFlips.Challenge.qPow v.coordSum"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Domino",
-          "DominoFlips.Challenge.vPair",
-          "DominoFlips.Challenge.instDecidableEqDomino",
-          "DominoFlips.Challenge.Domino.vert"
-        ],
-        "name": "DominoFlips.Challenge.vPair.eq_1",
-        "statement": "∀ (r c : ℕ), DominoFlips.Challenge.vPair r c = {DominoFlips.Challenge.Domino.vert r c, DominoFlips.Challenge.Domino.vert r (c + 1)}"
       },
       {
         "axioms": [
@@ -4516,18 +2266,6 @@
         "statement": "DominoFlips.Challenge.IsSymmLP DominoFlips.Challenge.uPoly"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Domino.vertWeight",
-          "DominoFlips.Challenge.Domino.vert",
-          "DominoFlips.Challenge.isBlue"
-        ],
-        "name": "DominoFlips.Challenge.Domino.vertWeight.eq_2",
-        "statement": "∀ (r c : ℕ), (DominoFlips.Challenge.Domino.vert r c).vertWeight = if DominoFlips.Challenge.isBlue r c = true then -↑c else ↑c"
-      },
-      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -4544,21 +2282,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_SatisfiesCond14_pos",
         "statement": "{ val := ![DominoFlips.Challenge.Tri.pos, DominoFlips.Challenge.Tri.pos, DominoFlips.Challenge.Tri.pos], even_nonzero := DominoFlipsSanity.sanity_SatisfiesCond14_pos._proof_1 }.SatisfiesCond14"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Board",
-          "DominoFlips.Challenge.rectBoard"
-        ],
-        "name": "DominoFlips.Challenge.rectBoard.eq_1",
-        "statement": "∀ (m n : ℕ), DominoFlips.Challenge.rectBoard m n = Finset.range m ×ˢ Finset.range n"
       },
       {
         "axioms": [
@@ -4645,22 +2368,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.Tmat",
-          "DominoFlips.Challenge.qPow"
-        ],
-        "name": "DominoFlips.Challenge.Tmat.eq_1",
-        "statement": "DominoFlips.Challenge.Tmat = !![1, 1, 1; DominoFlips.Challenge.qPow 1, DominoFlips.Challenge.qPow 1 + DominoFlips.Challenge.qPow 2, DominoFlips.Challenge.qPow 1; DominoFlips.Challenge.qPow (-1), DominoFlips.Challenge.qPow (-1), DominoFlips.Challenge.qPow (-1) + DominoFlips.Challenge.qPow (-2)]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "DominoFlips.Challenge.tilingRankCount",
           "DominoFlips.Challenge.rectBoard"
         ],
@@ -4697,17 +2404,6 @@
         "statement": "DominoFlips.Challenge.IsMinimalTiling (DominoFlips.Challenge.rectBoard 0 0) DominoFlipsSanity.tilingEmpty"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Domino.vertWeight",
-          "DominoFlips.Challenge.Domino.horiz"
-        ],
-        "name": "DominoFlips.Challenge.Domino.vertWeight.eq_1",
-        "statement": "∀ (r c : ℕ), (DominoFlips.Challenge.Domino.horiz r c).vertWeight = 0"
-      },
-      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -4737,27 +2433,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_rankPolyReal_pos",
         "statement": "DominoFlips.Challenge.rankPolyReal (DominoFlips.Challenge.rectBoard 0 0) 0 = 1"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.isBlue"
-        ],
-        "name": "DominoFlips.Challenge.isBlue.eq_1",
-        "statement": "∀ (r c : ℕ), DominoFlips.Challenge.isBlue r c = ((r + c) % 2 == 0)"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tri.toInt",
-          "DominoFlips.Challenge.Tri.pos"
-        ],
-        "name": "DominoFlips.Challenge.Tri.toInt.eq_3",
-        "statement": "DominoFlips.Challenge.Tri.pos.toInt = 1"
       },
       {
         "axioms": [
@@ -4890,23 +2565,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.V",
-          "DominoFlips.Challenge.V.match_1",
-          "DominoFlips.Challenge.cPoly"
-        ],
-        "name": "DominoFlips.Challenge.V.eq_def",
-        "statement": "∀ (x : ℕ),\n  DominoFlips.Challenge.V x =\n    match x with\n    | 0 => 1\n    | 1 => DominoFlips.Challenge.cPoly\n    | n.succ.succ => DominoFlips.Challenge.cPoly * DominoFlips.Challenge.V (n + 1) - DominoFlips.Challenge.V n"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "DominoFlips.Challenge.StepWord.prefixHeight",
           "DominoFlips.Challenge.StepWord.mk",
           "DominoFlips.Challenge.Tri",
@@ -4931,43 +2589,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_IsYoungBoard_neg",
         "statement": "¬DominoFlips.Challenge.IsYoungBoard {(0, 1)}"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.blockPoly",
-          "DominoFlips.Challenge.qPow"
-        ],
-        "name": "DominoFlips.Challenge.blockPoly.eq_1",
-        "statement": "∀ (j : ℕ), DominoFlips.Challenge.blockPoly j = ∑ s ∈ Finset.Icc (-↑j) ↑j, DominoFlips.Challenge.qPow s"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tiling",
-          "DominoFlips.Challenge.rectBoard",
-          "DominoFlipsSanity.tiling2x2H",
-          "DominoFlips.Challenge.Tiling.mk",
-          "DominoFlips.Challenge.hPair",
-          "DominoFlipsSanity.tiling2x2H._proof_1",
-          "DominoFlipsSanity.tiling2x2H._proof_6",
-          "DominoFlipsSanity.tiling2x2H._proof_7"
-        ],
-        "name": "DominoFlipsSanity.tiling2x2H.eq_1",
-        "statement": "DominoFlipsSanity.tiling2x2H = { doms := DominoFlips.Challenge.hPair 0 0, subset_board := DominoFlipsSanity.tiling2x2H._proof_1, pairwise_disjoint := DominoFlipsSanity.tiling2x2H._proof_6, biUnion_eq := DominoFlipsSanity.tiling2x2H._proof_7 }"
       },
       {
         "axioms": [],
@@ -5008,22 +2629,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_D_neg",
         "statement": "(DominoFlips.Challenge.D 0).coeff 1 ≠ 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.D",
-          "DominoFlips.Challenge.S"
-        ],
-        "name": "DominoFlips.Challenge.D.eq_2",
-        "statement": "∀ (k : ℕ), DominoFlips.Challenge.D k.succ = DominoFlips.Challenge.S (k + 1) - DominoFlips.Challenge.S k"
       },
       {
         "axioms": [
@@ -5094,21 +2699,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "DominoFlips.Challenge.rankPolyReal",
-          "DominoFlips.Challenge.tilingRankCount"
-        ],
-        "name": "DominoFlips.Challenge.rankPolyReal.eq_1",
-        "statement": "∀ (B : DominoFlips.Challenge.Board) (maxRank : ℕ), DominoFlips.Challenge.rankPolyReal B maxRank = ∑ i ∈ Finset.range (maxRank + 1), Polynomial.C ↑(DominoFlips.Challenge.tilingRankCount B i) * Polynomial.X ^ i"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "DominoFlips.Challenge.IsYoungBoard",
           "DominoFlips.Challenge.rectBoard"
         ],
@@ -5140,26 +2730,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_IsSymmetric_neg",
         "statement": "¬DominoFlips.Challenge.IsSymmetric [1, 2]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.UpFlipAt",
-          "DominoFlips.Challenge.isBlue",
-          "DominoFlips.Challenge.Domino",
-          "DominoFlips.Challenge.hPair",
-          "DominoFlips.Challenge.Tiling.doms",
-          "DominoFlips.Challenge.instDecidableEqDomino",
-          "DominoFlips.Challenge.vPair"
-        ],
-        "name": "DominoFlips.Challenge.UpFlipAt.eq_1",
-        "statement": "∀ (B : DominoFlips.Challenge.Board) (r c : ℕ) (T₁ T₂ : DominoFlips.Challenge.Tiling B), DominoFlips.Challenge.UpFlipAt B r c T₁ T₂ = if DominoFlips.Challenge.isBlue r c = true then DominoFlips.Challenge.hPair r c ⊆ T₁.doms ∧ T₂.doms = T₁.doms \\ DominoFlips.Challenge.hPair r c ∪ DominoFlips.Challenge.vPair r c else DominoFlips.Challenge.vPair r c ⊆ T₁.doms ∧ T₂.doms = T₁.doms \\ DominoFlips.Challenge.vPair r c ∪ DominoFlips.Challenge.hPair r c"
       },
       {
         "axioms": [
@@ -5229,22 +2799,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_qPow_pos",
         "statement": "(DominoFlips.Challenge.qPow 2).coeff 2 = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.V",
-          "DominoFlips.Challenge.cPoly"
-        ],
-        "name": "DominoFlips.Challenge.V.eq_3",
-        "statement": "∀ (n : ℕ), DominoFlips.Challenge.V n.succ.succ = DominoFlips.Challenge.cPoly * DominoFlips.Challenge.V (n + 1) - DominoFlips.Challenge.V n"
       },
       {
         "axioms": [
@@ -5330,49 +2884,12 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.uPoly",
-          "DominoFlips.Challenge.qPow"
-        ],
-        "name": "DominoFlips.Challenge.uPoly.eq_1",
-        "statement": "DominoFlips.Challenge.uPoly = DominoFlips.Challenge.qPow 1 + DominoFlips.Challenge.qPow (-1)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "DominoFlips.Challenge.qPow"
         ],
         "name": "DominoFlipsSanity.sanity_qPow_neg",
         "statement": "(DominoFlips.Challenge.qPow 2).coeff 0 ≠ 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tiling",
-          "DominoFlips.Challenge.rectBoard",
-          "DominoFlipsSanity.tiling2x2V",
-          "DominoFlips.Challenge.Tiling.mk",
-          "DominoFlips.Challenge.vPair",
-          "DominoFlipsSanity.tiling2x2V._proof_1",
-          "DominoFlipsSanity.tiling2x2V._proof_3",
-          "DominoFlipsSanity.tiling2x2V._proof_4"
-        ],
-        "name": "DominoFlipsSanity.tiling2x2V.eq_1",
-        "statement": "DominoFlipsSanity.tiling2x2V = { doms := DominoFlips.Challenge.vPair 0 0, subset_board := DominoFlipsSanity.tiling2x2V._proof_1, pairwise_disjoint := DominoFlipsSanity.tiling2x2V._proof_3, biUnion_eq := DominoFlipsSanity.tiling2x2V._proof_4 }"
       },
       {
         "axioms": [
@@ -5453,42 +2970,11 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "DominoFlips.Challenge.width3BlockMult",
-          "DominoFlips.Challenge.eventFreeCount"
-        ],
-        "name": "DominoFlips.Challenge.width3BlockMult.eq_1",
-        "statement": "∀ (k j : ℕ), DominoFlips.Challenge.width3BlockMult k j = (if j = 1 then 1 else 0) + ∑ i ∈ Finset.Icc 2 k, DominoFlips.Challenge.eventFreeCount i j"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "DominoFlips.Challenge.upFlipCount",
           "DominoFlips.Challenge.rectBoard"
         ],
         "name": "DominoFlipsSanity.sanity_upFlipCount_pos",
         "statement": "DominoFlips.Challenge.upFlipCount (DominoFlips.Challenge.rectBoard 0 0) = 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.V",
-          "DominoFlips.Challenge.cPoly"
-        ],
-        "name": "DominoFlips.Challenge.V.eq_2",
-        "statement": "DominoFlips.Challenge.V 1 = DominoFlips.Challenge.cPoly"
       },
       {
         "axioms": [
@@ -5537,36 +3023,6 @@
         "statement": "DominoFlips.Challenge.rankCountList (DominoFlips.Challenge.rectBoard 0 0) 0 ≠ [0]"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.StepWord",
-          "DominoFlips.Challenge.StepWord.mk",
-          "DominoFlips.Challenge.Tri",
-          "DominoFlips.Challenge.Tri.zero"
-        ],
-        "name": "DominoFlips.Challenge.StepWord.mk.congr_simp",
-        "statement": "∀ {m : ℕ} (val val_1 : Fin m → DominoFlips.Challenge.Tri) (e_val : val = val_1) (even_nonzero : ∀ (p : Fin m), ↑p % 2 = 0 → val p ≠ DominoFlips.Challenge.Tri.zero), { val := val, even_nonzero := even_nonzero } = { val := val_1, even_nonzero := ⋯ }"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tiling.psi",
-          "DominoFlips.Challenge.Domino",
-          "DominoFlips.Challenge.Tiling.doms",
-          "DominoFlips.Challenge.Domino.vertWeight"
-        ],
-        "name": "DominoFlips.Challenge.Tiling.psi.eq_1",
-        "statement": "∀ {B : DominoFlips.Challenge.Board} (T : DominoFlips.Challenge.Tiling B), T.psi = ∑ d ∈ T.doms, d.vertWeight"
-      },
-      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -5598,21 +3054,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.V"
-        ],
-        "name": "DominoFlips.Challenge.V.eq_1",
-        "statement": "DominoFlips.Challenge.V 0 = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "DominoFlips.Challenge.StepWord.EventFree",
@@ -5624,22 +3065,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_EventFree_neg",
         "statement": "¬{ val := ![DominoFlips.Challenge.Tri.neg, DominoFlips.Challenge.Tri.zero], even_nonzero := DominoFlipsSanity.sanity_EventB_pos._proof_1 }.EventFree"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.cPoly",
-          "DominoFlips.Challenge.qPow"
-        ],
-        "name": "DominoFlips.Challenge.cPoly.eq_1",
-        "statement": "DominoFlips.Challenge.cPoly = DominoFlips.Challenge.qPow 2 + DominoFlips.Challenge.qPow 1 + DominoFlips.Challenge.qPow (-1) + DominoFlips.Challenge.qPow (-2)"
       },
       {
         "axioms": [
@@ -5794,17 +3219,6 @@
         "statement": "DominoFlips.Challenge.V 0 = 1 ∧ DominoFlips.Challenge.V 1 = DominoFlips.Challenge.cPoly"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tri.toInt",
-          "DominoFlips.Challenge.Tri.zero"
-        ],
-        "name": "DominoFlips.Challenge.Tri.toInt.eq_2",
-        "statement": "DominoFlips.Challenge.Tri.zero.toInt = 0"
-      },
-      {
         "axioms": [
           "propext"
         ],
@@ -5855,21 +3269,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_covBy_pos",
         "statement": "(DominoFlips.Challenge.Width3Vec.botVec 1).covBy DominoFlipsSanity.vec1Zero"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.S"
-        ],
-        "name": "DominoFlips.Challenge.S.eq_1",
-        "statement": "DominoFlips.Challenge.S 0 = 1"
       },
       {
         "axioms": [
@@ -5944,17 +3343,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_IsUnimodal_neg",
         "statement": "¬DominoFlips.Challenge.IsUnimodal [2, 1, 2]"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tri.toInt",
-          "DominoFlips.Challenge.Tri.neg"
-        ],
-        "name": "DominoFlips.Challenge.Tri.toInt.eq_1",
-        "statement": "DominoFlips.Challenge.Tri.neg.toInt = -1"
       },
       {
         "axioms": [
@@ -6125,21 +3513,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "DominoFlips.Challenge.LPoly",
-          "DominoFlips.Challenge.D"
-        ],
-        "name": "DominoFlips.Challenge.D.eq_1",
-        "statement": "DominoFlips.Challenge.D 0 = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "DominoFlips.Challenge.EventB",
           "DominoFlips.Challenge.StepWord.mk",
           "DominoFlips.Challenge.Tri",
@@ -6180,19 +3553,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_IsBlockNonneg_pos",
         "statement": "DominoFlips.Challenge.IsBlockNonneg (DominoFlips.Challenge.blockPoly 0)"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Width3Vec",
-          "DominoFlips.Challenge.Width3Vec.mk",
-          "DominoFlips.Challenge.Tri",
-          "DominoFlips.Challenge.IsWidth3Vec"
-        ],
-        "name": "DominoFlips.Challenge.Width3Vec.mk.congr_simp",
-        "statement": "∀ {k : ℕ} (val val_1 : Fin (2 * k - 1) → DominoFlips.Challenge.Tri) (e_val : val = val_1) (bond : DominoFlips.Challenge.IsWidth3Vec k val), { val := val, bond := bond } = { val := val_1, bond := ⋯ }"
       },
       {
         "axioms": [
@@ -6617,35 +3977,6 @@
       {
         "axioms": [
           "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Domino.cells",
-          "DominoFlips.Challenge.Domino.horiz"
-        ],
-        "name": "DominoFlips.Challenge.Domino.cells.eq_1",
-        "statement": "∀ (r c : ℕ), (DominoFlips.Challenge.Domino.horiz r c).cells = {(r, c), (r, c + 1)}"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.rankCountList",
-          "DominoFlips.Challenge.tilingRankCount"
-        ],
-        "name": "DominoFlips.Challenge.rankCountList.eq_1",
-        "statement": "∀ (B : DominoFlips.Challenge.Board) (maxRank : ℕ), DominoFlips.Challenge.rankCountList B maxRank = List.ofFn fun (k : Fin (maxRank + 1)) => DominoFlips.Challenge.tilingRankCount B ↑k"
-      },
-      {
-        "axioms": [
-          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -6789,23 +4120,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Tiling",
-          "DominoFlips.Challenge.Tiling.mk",
-          "DominoFlips.Challenge.Domino",
-          "DominoFlips.Challenge.Domino.cells"
-        ],
-        "name": "DominoFlips.Challenge.Tiling.mk.congr_simp",
-        "statement": "∀ {B : DominoFlips.Challenge.Board} (doms doms_1 : Finset DominoFlips.Challenge.Domino) (e_doms : doms = doms_1) (subset_board : ∀ d ∈ doms, d.cells ⊆ B) (pairwise_disjoint : (↑doms).PairwiseDisjoint DominoFlips.Challenge.Domino.cells) (biUnion_eq : doms.biUnion DominoFlips.Challenge.Domino.cells = B), { doms := doms, subset_board := subset_board, pairwise_disjoint := pairwise_disjoint, biUnion_eq := biUnion_eq } = { doms := doms_1, subset_board := ⋯, pairwise_disjoint := ⋯, biUnion_eq := ⋯ }"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "DominoFlips.Challenge.HasEvent",
@@ -6816,20 +4130,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_HasEvent_neg",
         "statement": "¬DominoFlips.Challenge.HasEvent { val := ![DominoFlips.Challenge.Tri.pos], even_nonzero := DominoFlipsSanity.sanity_StepWord_pos._proof_1 } 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Domino.cells",
-          "DominoFlips.Challenge.Domino.vert"
-        ],
-        "name": "DominoFlips.Challenge.Domino.cells.eq_2",
-        "statement": "∀ (r c : ℕ), (DominoFlips.Challenge.Domino.vert r c).cells = {(r, c), (r + 1, c)}"
       },
       {
         "axioms": [
@@ -6866,20 +4166,6 @@
         ],
         "name": "DominoFlipsSanity.sanity_EventT'_neg",
         "statement": "¬DominoFlips.Challenge.EventT' { val := ![DominoFlips.Challenge.Tri.pos], even_nonzero := DominoFlipsSanity.sanity_StepWord_pos._proof_1 } 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "DominoFlips.Challenge.Width3Vec",
-          "DominoFlips.Challenge.Width3Vec.botVec",
-          "DominoFlips.Challenge.Width3Vec.mk",
-          "DominoFlips.Challenge.Tri.neg",
-          "DominoFlips.Challenge.Width3Vec.botVec._proof_1"
-        ],
-        "name": "DominoFlips.Challenge.Width3Vec.botVec.eq_1",
-        "statement": "∀ (k : ℕ), DominoFlips.Challenge.Width3Vec.botVec k = { val := fun (x : Fin (2 * k - 1)) => DominoFlips.Challenge.Tri.neg, bond := ⋯ }"
       },
       {
         "axioms": [
@@ -6925,6 +4211,2423 @@
         "name": "DominoFlipsSanity.sanity_uPoly_neg",
         "statement": "DominoFlips.Challenge.uPoly.coeff 0 ≠ 1"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "DominoFlipsSanity.isUnimodal_of_peak",
+        "DominoFlipsSanity.isYoungBoard_rectBoard_2_2",
+        "DominoFlipsSanity.paper_lem3_cond14_nonvacuous",
+        "DominoFlipsSanity.paper_prop5_worked_and_staircase_nonvacuous",
+        "DominoFlipsSanity.sanity_Admissible_pos",
+        "DominoFlipsSanity.sanity_D_pos",
+        "DominoFlipsSanity.sanity_EventA_pos",
+        "DominoFlipsSanity.sanity_EventB_pos",
+        "DominoFlipsSanity.sanity_EventFree_pos",
+        "DominoFlipsSanity.sanity_EventT'_pos",
+        "DominoFlipsSanity.sanity_EventT_pos",
+        "DominoFlipsSanity.sanity_HasEvent_pos",
+        "DominoFlipsSanity.sanity_HexOrderIdeal_pos",
+        "DominoFlipsSanity.sanity_HexagonElem_pos",
+        "DominoFlipsSanity.sanity_IsBlockNonneg_pos",
+        "DominoFlipsSanity.sanity_IsLogConcave_pos",
+        "DominoFlipsSanity.sanity_IsMinimalTiling_pos",
+        "DominoFlipsSanity.sanity_IsSymmLP_pos",
+        "DominoFlipsSanity.sanity_IsSymmetric_pos",
+        "DominoFlipsSanity.sanity_IsUnimodal_pos",
+        "DominoFlipsSanity.sanity_IsWidth3Vec_pos",
+        "DominoFlipsSanity.sanity_IsYoungBoard_pos",
+        "DominoFlipsSanity.sanity_S_pos",
+        "DominoFlipsSanity.sanity_SatisfiesCond14_pos",
+        "DominoFlipsSanity.sanity_StepWord_pos",
+        "DominoFlipsSanity.sanity_Tiling_pos",
+        "DominoFlipsSanity.sanity_Tmat_pos",
+        "DominoFlipsSanity.sanity_Tri_equivFin3_pos",
+        "DominoFlipsSanity.sanity_Tri_ofFin3_pos",
+        "DominoFlipsSanity.sanity_Tri_toFin3_pos",
+        "DominoFlipsSanity.sanity_Tri_toInt_pos",
+        "DominoFlipsSanity.sanity_Tri_toNat_pos",
+        "DominoFlipsSanity.sanity_UMWord_pos",
+        "DominoFlipsSanity.sanity_UnitStepUp_pos",
+        "DominoFlipsSanity.sanity_UpFlipAt_pos",
+        "DominoFlipsSanity.sanity_UpFlipPath_pos",
+        "DominoFlipsSanity.sanity_UpFlip_pos",
+        "DominoFlipsSanity.sanity_V_pos",
+        "DominoFlipsSanity.sanity_Width3Vec_pos",
+        "DominoFlipsSanity.sanity_blockPoly_pos",
+        "DominoFlipsSanity.sanity_botVec_pos",
+        "DominoFlipsSanity.sanity_cPoly_pos",
+        "DominoFlipsSanity.sanity_cells_pos",
+        "DominoFlipsSanity.sanity_coordSum_pos",
+        "DominoFlipsSanity.sanity_covBy_pos",
+        "DominoFlipsSanity.sanity_decEqDomino_pos",
+        "DominoFlipsSanity.sanity_endHeight_pos",
+        "DominoFlipsSanity.sanity_eventFreeCount_pos",
+        "DominoFlipsSanity.sanity_hPair_pos",
+        "DominoFlipsSanity.sanity_hexCovBy_pos",
+        "DominoFlipsSanity.sanity_hexLe_pos",
+        "DominoFlipsSanity.sanity_isBlue_pos",
+        "DominoFlipsSanity.sanity_le_pos",
+        "DominoFlipsSanity.sanity_prefixHeight_pos",
+        "DominoFlipsSanity.sanity_psi_pos",
+        "DominoFlipsSanity.sanity_qPow_pos",
+        "DominoFlipsSanity.sanity_rankCountList_pos",
+        "DominoFlipsSanity.sanity_rankPolyReal_pos",
+        "DominoFlipsSanity.sanity_rectBoard_pos",
+        "DominoFlipsSanity.sanity_staircase40_pos",
+        "DominoFlipsSanity.sanity_tilingRankCount_pos",
+        "DominoFlipsSanity.sanity_uPoly_pos",
+        "DominoFlipsSanity.sanity_upFlipCount_pos",
+        "DominoFlipsSanity.sanity_vPair_pos",
+        "DominoFlipsSanity.sanity_vertWeight_pos",
+        "DominoFlipsSanity.sanity_width3BlockMult_pos",
+        "DominoFlipsSanity.sanity_youngBoard_pos"
+      ],
+      "negative": [
+        "DominoFlipsSanity.sanity_Admissible_neg",
+        "DominoFlipsSanity.sanity_D_neg",
+        "DominoFlipsSanity.sanity_EventA_neg",
+        "DominoFlipsSanity.sanity_EventB_neg",
+        "DominoFlipsSanity.sanity_EventFree_neg",
+        "DominoFlipsSanity.sanity_EventT'_neg",
+        "DominoFlipsSanity.sanity_EventT_neg",
+        "DominoFlipsSanity.sanity_HasEvent_neg",
+        "DominoFlipsSanity.sanity_HexOrderIdeal_neg",
+        "DominoFlipsSanity.sanity_HexagonElem_neg",
+        "DominoFlipsSanity.sanity_IsBlockNonneg_neg",
+        "DominoFlipsSanity.sanity_IsLogConcave_neg",
+        "DominoFlipsSanity.sanity_IsMinimalTiling_neg",
+        "DominoFlipsSanity.sanity_IsSymmLP_neg",
+        "DominoFlipsSanity.sanity_IsSymmetric_neg",
+        "DominoFlipsSanity.sanity_IsUnimodal_neg",
+        "DominoFlipsSanity.sanity_IsWidth3Vec_neg",
+        "DominoFlipsSanity.sanity_IsYoungBoard_neg",
+        "DominoFlipsSanity.sanity_S_neg",
+        "DominoFlipsSanity.sanity_SatisfiesCond14_neg",
+        "DominoFlipsSanity.sanity_StepWord_neg",
+        "DominoFlipsSanity.sanity_Tiling_neg",
+        "DominoFlipsSanity.sanity_Tmat_neg",
+        "DominoFlipsSanity.sanity_Tri_equivFin3_neg",
+        "DominoFlipsSanity.sanity_Tri_ofFin3_neg",
+        "DominoFlipsSanity.sanity_Tri_toFin3_neg",
+        "DominoFlipsSanity.sanity_Tri_toInt_neg",
+        "DominoFlipsSanity.sanity_Tri_toNat_neg",
+        "DominoFlipsSanity.sanity_UMWord_neg",
+        "DominoFlipsSanity.sanity_UnitStepUp_neg",
+        "DominoFlipsSanity.sanity_UpFlipAt_neg",
+        "DominoFlipsSanity.sanity_UpFlipPath_neg",
+        "DominoFlipsSanity.sanity_UpFlip_neg",
+        "DominoFlipsSanity.sanity_V_neg",
+        "DominoFlipsSanity.sanity_Width3Vec_neg",
+        "DominoFlipsSanity.sanity_blockPoly_neg",
+        "DominoFlipsSanity.sanity_botVec_neg",
+        "DominoFlipsSanity.sanity_cPoly_neg",
+        "DominoFlipsSanity.sanity_cells_neg",
+        "DominoFlipsSanity.sanity_coordSum_neg",
+        "DominoFlipsSanity.sanity_covBy_neg",
+        "DominoFlipsSanity.sanity_decEqDomino_neg",
+        "DominoFlipsSanity.sanity_endHeight_neg",
+        "DominoFlipsSanity.sanity_eventFreeCount_neg",
+        "DominoFlipsSanity.sanity_hPair_neg",
+        "DominoFlipsSanity.sanity_hexCovBy_neg",
+        "DominoFlipsSanity.sanity_hexLe_neg",
+        "DominoFlipsSanity.sanity_isBlue_neg",
+        "DominoFlipsSanity.sanity_le_neg",
+        "DominoFlipsSanity.sanity_prefixHeight_neg",
+        "DominoFlipsSanity.sanity_psi_neg",
+        "DominoFlipsSanity.sanity_qPow_neg",
+        "DominoFlipsSanity.sanity_rankCountList_neg",
+        "DominoFlipsSanity.sanity_rankPolyReal_neg",
+        "DominoFlipsSanity.sanity_rectBoard_neg",
+        "DominoFlipsSanity.sanity_staircase40_neg",
+        "DominoFlipsSanity.sanity_tilingRankCount_neg",
+        "DominoFlipsSanity.sanity_uPoly_neg",
+        "DominoFlipsSanity.sanity_upFlipCount_neg",
+        "DominoFlipsSanity.sanity_vPair_neg",
+        "DominoFlipsSanity.sanity_vertWeight_neg",
+        "DominoFlipsSanity.sanity_width3BlockMult_neg",
+        "DominoFlipsSanity.sanity_youngBoard_neg"
+      ]
+    }
+  },
+  "target": "DominoFlips",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "DominoFlips/Sanity.lean",
+  "source_files": 14,
+  "sources_sha256": "d7d50ef58d0c8079488dffafbcf91f9da25d07e2c2ca404c6e5b1f78f06e4415",
+  "per_file_sha256": {
+    "DominoFlips.lean": "e31785f2e71320bd50bc36842e1d9eac1b11386754829b2b9307c8461f048bb8",
+    "DominoFlips/Board.lean": "22c5474856fed37b7e1d9a7b26006fc7dc1290120487b567f54014740a11cdca",
+    "DominoFlips/ChallengeBridge.lean": "0979205f4a8bac293e3cbd6a6d2898bbccd252ee4c1c0e2a76e6fbb7b446438a",
+    "DominoFlips/Examples.lean": "a34a1c290cc796b42a790a758b04911af4c14caa165cdb50b5ccbed0bb0b210b",
+    "DominoFlips/GeneratingFunction.lean": "2498beaea9e9a4494b159b9e0450775e35992e1fa3b54efe580d4696dd09b39d",
+    "DominoFlips/PaperDraft2.lean": "fee4d2a7096831c8c1cdc79c659fa7b91c14381c5796c0d9f05c81563dc53ef5",
+    "DominoFlips/Sanity.lean": "0a0127f804377409f4278b9853575f6b804bcecac71e40fc4b87c86a0e614f8c",
+    "DominoFlips/SymmetryAndRoots.lean": "05ce0e3786c57f4b00ecf7a192818351090cab8d837382c10347d614bcec31bb",
+    "DominoFlips/Thurston.lean": "f39a3da58a002a75914e7937aee12c61750d24f26de6253c9be1d0918d5a9cfb",
+    "DominoFlips/TransferDP.lean": "ec75e4020862e243b5121aa82c262f14a1199e03db20eef2548b38fff5aa2060",
+    "DominoFlips/UMWords.lean": "40ab98f6056dddd7bfedf5f08d5d02ddfaa77c05dc19014c27a9cb9960c81e0a",
+    "DominoFlips/Verify.lean": "28726ad76f58905409b3578b52ca32d3236a3350f49412b6e0cc209f78c51081",
+    "DominoFlips/VerifyDraft2.lean": "44343ae91d03c67608b68a7a890c1c5491a92ba28303108a411d1be72f9d3d66",
+    "DominoFlips/Width3Lattice.lean": "296dfb11c6254032dbb28836a99cc67befdbf39451b050d25602ba6b41628fa9"
+  },
+  "inputs_sha256": {
+    "DominoFlips/Verify.lean": "28726ad76f58905409b3578b52ca32d3236a3350f49412b6e0cc209f78c51081",
+    "DominoFlips.lean": "e31785f2e71320bd50bc36842e1d9eac1b11386754829b2b9307c8461f048bb8",
+    "DominoFlips/Board.lean": "22c5474856fed37b7e1d9a7b26006fc7dc1290120487b567f54014740a11cdca",
+    "DominoFlips/ChallengeBridge.lean": "0979205f4a8bac293e3cbd6a6d2898bbccd252ee4c1c0e2a76e6fbb7b446438a",
+    "DominoFlips/Examples.lean": "a34a1c290cc796b42a790a758b04911af4c14caa165cdb50b5ccbed0bb0b210b",
+    "DominoFlips/GeneratingFunction.lean": "2498beaea9e9a4494b159b9e0450775e35992e1fa3b54efe580d4696dd09b39d",
+    "DominoFlips/PaperDraft2.lean": "fee4d2a7096831c8c1cdc79c659fa7b91c14381c5796c0d9f05c81563dc53ef5",
+    "DominoFlips/SymmetryAndRoots.lean": "05ce0e3786c57f4b00ecf7a192818351090cab8d837382c10347d614bcec31bb",
+    "DominoFlips/Thurston.lean": "f39a3da58a002a75914e7937aee12c61750d24f26de6253c9be1d0918d5a9cfb",
+    "DominoFlips/TransferDP.lean": "ec75e4020862e243b5121aa82c262f14a1199e03db20eef2548b38fff5aa2060",
+    "DominoFlips/UMWords.lean": "40ab98f6056dddd7bfedf5f08d5d02ddfaa77c05dc19014c27a9cb9960c81e0a",
+    "DominoFlips/Width3Lattice.lean": "296dfb11c6254032dbb28836a99cc67befdbf39451b050d25602ba6b41628fa9",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "4fba83934323a37f3e540e339755f0c74e4f286053477b86918f9100b569eb87"
+  },
+  "per_file_code_signatures": {
+    "DominoFlips.lean": {
+      "code_sha256": "ccd3a742b506f001a8fa7c5b8504b344a4e200f2e24f2bcc90abd62119662267",
+      "code_lines": 11,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/Board.lean": {
+      "code_sha256": "0335174d60becf2fbca78939e4d25847ea2e4a3ec50f7a66f55857b47de3f4da",
+      "code_lines": 775,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          496,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "mod_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "mod_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          690,
+          false,
+          "decl_doc"
+        ],
+        [
+          735,
+          false,
+          "decl_doc"
+        ],
+        [
+          737,
+          false,
+          "decl_doc"
+        ],
+        [
+          746,
+          false,
+          "mod_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          749,
+          false,
+          "decl_doc"
+        ],
+        [
+          768,
+          false,
+          "decl_doc"
+        ],
+        [
+          770,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/ChallengeBridge.lean": {
+      "code_sha256": "aa02742e1173c4ba1b1de999b036a0a6021cce07a4ba7f4a76c39406495d3ff4",
+      "code_lines": 1046,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          169,
+          false,
+          "mod_doc"
+        ],
+        [
+          192,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ],
+        [
+          714,
+          false,
+          "mod_doc"
+        ],
+        [
+          714,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          890,
+          false,
+          "decl_doc"
+        ],
+        [
+          933,
+          false,
+          "decl_doc"
+        ],
+        [
+          965,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/Examples.lean": {
+      "code_sha256": "19bf618271186d7f32317a09a5a23b781546e4a709ea5c1a952ec1d294a41bfc",
+      "code_lines": 364,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "mod_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "mod_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "mod_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "mod_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/GeneratingFunction.lean": {
+      "code_sha256": "c5658c91759a6bc9b12d7090a9ddbcd5a9a3a49ef8b38b8f1432e632c232093b",
+      "code_lines": 1054,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "mod_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          639,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          702,
+          false,
+          "mod_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          705,
+          false,
+          "decl_doc"
+        ],
+        [
+          745,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          786,
+          false,
+          "decl_doc"
+        ],
+        [
+          813,
+          false,
+          "decl_doc"
+        ],
+        [
+          908,
+          false,
+          "mod_doc"
+        ],
+        [
+          908,
+          false,
+          "decl_doc"
+        ],
+        [
+          928,
+          false,
+          "decl_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          981,
+          false,
+          "mod_doc"
+        ],
+        [
+          981,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/PaperDraft2.lean": {
+      "code_sha256": "026083bd39669ad6230faeaf07106775ea2156f3e674e411ab9b5ee23490ca29",
+      "code_lines": 344,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/Sanity.lean": {
+      "code_sha256": "564344924d8927befb77a01f80639212e670f61df40979e04b93113c2ed80ff3",
+      "code_lines": 604,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "mod_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "mod_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "mod_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "mod_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/SymmetryAndRoots.lean": {
+      "code_sha256": "d2b0f20627d9ca74305b6d3652b5a69061b89f93290cbb3ff90ecbc6ff4c4306",
+      "code_lines": 1073,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "mod_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          715,
+          false,
+          "decl_doc"
+        ],
+        [
+          842,
+          false,
+          "decl_doc"
+        ],
+        [
+          867,
+          false,
+          "decl_doc"
+        ],
+        [
+          881,
+          false,
+          "decl_doc"
+        ],
+        [
+          914,
+          false,
+          "decl_doc"
+        ],
+        [
+          933,
+          false,
+          "mod_doc"
+        ],
+        [
+          933,
+          false,
+          "decl_doc"
+        ],
+        [
+          951,
+          false,
+          "decl_doc"
+        ],
+        [
+          963,
+          false,
+          "decl_doc"
+        ],
+        [
+          986,
+          false,
+          "decl_doc"
+        ],
+        [
+          1000,
+          false,
+          "decl_doc"
+        ],
+        [
+          1050,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/Thurston.lean": {
+      "code_sha256": "52a2e328fb8d413c714c2a419be090f8669845a11cace8bfecd1ce928d6e2866",
+      "code_lines": 658,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/TransferDP.lean": {
+      "code_sha256": "aef3e378f7f6adf76f85470133167c185b7c6722458ea1fe6a78623878e2836b",
+      "code_lines": 1375,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "mod_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "mod_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          738,
+          false,
+          "decl_doc"
+        ],
+        [
+          747,
+          false,
+          "decl_doc"
+        ],
+        [
+          801,
+          false,
+          "mod_doc"
+        ],
+        [
+          801,
+          false,
+          "decl_doc"
+        ],
+        [
+          831,
+          false,
+          "decl_doc"
+        ],
+        [
+          909,
+          false,
+          "decl_doc"
+        ],
+        [
+          921,
+          false,
+          "mod_doc"
+        ],
+        [
+          921,
+          false,
+          "decl_doc"
+        ],
+        [
+          924,
+          false,
+          "decl_doc"
+        ],
+        [
+          926,
+          false,
+          "decl_doc"
+        ],
+        [
+          1038,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "decl_doc"
+        ],
+        [
+          1073,
+          false,
+          "decl_doc"
+        ],
+        [
+          1079,
+          false,
+          "decl_doc"
+        ],
+        [
+          1308,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/UMWords.lean": {
+      "code_sha256": "efc9bcacff57f2c271f8a8802816e4a10ff62a288e83d1a5131c3ca67cf82390",
+      "code_lines": 2742,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "mod_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          584,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "mod_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          957,
+          false,
+          "decl_doc"
+        ],
+        [
+          978,
+          false,
+          "decl_doc"
+        ],
+        [
+          1120,
+          false,
+          "decl_doc"
+        ],
+        [
+          1126,
+          false,
+          "mod_doc"
+        ],
+        [
+          1126,
+          false,
+          "decl_doc"
+        ],
+        [
+          1130,
+          false,
+          "decl_doc"
+        ],
+        [
+          1138,
+          false,
+          "decl_doc"
+        ],
+        [
+          1140,
+          false,
+          "decl_doc"
+        ],
+        [
+          1142,
+          false,
+          "decl_doc"
+        ],
+        [
+          1146,
+          false,
+          "decl_doc"
+        ],
+        [
+          1178,
+          false,
+          "decl_doc"
+        ],
+        [
+          1182,
+          false,
+          "decl_doc"
+        ],
+        [
+          1184,
+          false,
+          "decl_doc"
+        ],
+        [
+          1201,
+          false,
+          "decl_doc"
+        ],
+        [
+          1251,
+          false,
+          "decl_doc"
+        ],
+        [
+          1277,
+          false,
+          "decl_doc"
+        ],
+        [
+          1323,
+          false,
+          "decl_doc"
+        ],
+        [
+          1337,
+          false,
+          "decl_doc"
+        ],
+        [
+          1436,
+          false,
+          "decl_doc"
+        ],
+        [
+          1661,
+          false,
+          "decl_doc"
+        ],
+        [
+          1832,
+          false,
+          "decl_doc"
+        ],
+        [
+          1935,
+          false,
+          "decl_doc"
+        ],
+        [
+          1943,
+          false,
+          "decl_doc"
+        ],
+        [
+          2004,
+          false,
+          "decl_doc"
+        ],
+        [
+          2037,
+          false,
+          "decl_doc"
+        ],
+        [
+          2040,
+          false,
+          "decl_doc"
+        ],
+        [
+          2124,
+          false,
+          "decl_doc"
+        ],
+        [
+          2150,
+          false,
+          "decl_doc"
+        ],
+        [
+          2155,
+          false,
+          "mod_doc"
+        ],
+        [
+          2155,
+          false,
+          "decl_doc"
+        ],
+        [
+          2157,
+          false,
+          "decl_doc"
+        ],
+        [
+          2201,
+          false,
+          "decl_doc"
+        ],
+        [
+          2236,
+          false,
+          "decl_doc"
+        ],
+        [
+          2246,
+          false,
+          "decl_doc"
+        ],
+        [
+          2258,
+          false,
+          "decl_doc"
+        ],
+        [
+          2270,
+          false,
+          "decl_doc"
+        ],
+        [
+          2292,
+          false,
+          "mod_doc"
+        ],
+        [
+          2292,
+          false,
+          "decl_doc"
+        ],
+        [
+          2361,
+          false,
+          "decl_doc"
+        ],
+        [
+          2374,
+          false,
+          "decl_doc"
+        ],
+        [
+          2405,
+          false,
+          "decl_doc"
+        ],
+        [
+          2409,
+          false,
+          "decl_doc"
+        ],
+        [
+          2464,
+          false,
+          "decl_doc"
+        ],
+        [
+          2473,
+          false,
+          "decl_doc"
+        ],
+        [
+          2545,
+          false,
+          "decl_doc"
+        ],
+        [
+          2700,
+          false,
+          "decl_doc"
+        ],
+        [
+          2736,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/Verify.lean": {
+      "code_sha256": "842ee2e1f953108f0240b35bc52af55cd29924fda9e3551e04ff62bfa6d66ffc",
+      "code_lines": 338,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/VerifyDraft2.lean": {
+      "code_sha256": "e10a6dae491367349fb59192a3e0a159f935bd09dfa2aa1a0ae92456ac1d28d2",
+      "code_lines": 328,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DominoFlips/Width3Lattice.lean": {
+      "code_sha256": "107ae9280cd64230d3aa3b5db92934f345f34336d5f74ff6d23bca1f04972d6a",
+      "code_lines": 2155,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "mod_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "mod_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          571,
+          false,
+          "decl_doc"
+        ],
+        [
+          661,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ],
+        [
+          771,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          786,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          856,
+          false,
+          "decl_doc"
+        ],
+        [
+          870,
+          false,
+          "decl_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ],
+        [
+          1130,
+          false,
+          "decl_doc"
+        ],
+        [
+          1135,
+          false,
+          "decl_doc"
+        ],
+        [
+          1267,
+          false,
+          "decl_doc"
+        ],
+        [
+          1664,
+          false,
+          "decl_doc"
+        ],
+        [
+          1672,
+          false,
+          "decl_doc"
+        ],
+        [
+          1765,
+          false,
+          "decl_doc"
+        ],
+        [
+          1812,
+          false,
+          "decl_doc"
+        ],
+        [
+          1837,
+          false,
+          "decl_doc"
+        ],
+        [
+          1843,
+          false,
+          "decl_doc"
+        ],
+        [
+          1869,
+          false,
+          "mod_doc"
+        ],
+        [
+          1869,
+          false,
+          "decl_doc"
+        ],
+        [
+          1879,
+          false,
+          "decl_doc"
+        ],
+        [
+          1962,
+          false,
+          "decl_doc"
+        ],
+        [
+          1971,
+          false,
+          "decl_doc"
+        ],
+        [
+          2047,
+          false,
+          "decl_doc"
+        ],
+        [
+          2078,
+          false,
+          "decl_doc"
+        ],
+        [
+          2127,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "4fba83934323a37f3e540e339755f0c74e4f286053477b86918f9100b569eb87",
+    "lakefile.toml": "e28aa5bb2a1e4229f2320a759d63acf7bc28edd27a18da9f6986a04e3314f50b"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "DominoFlipsSanity.sanity_HexagonElem_pos",
+      "DominoFlipsSanity.sanity_Width3Vec_pos",
+      "DominoFlipsSanity.sanity_cPoly_neg",
+      "DominoFlipsSanity.sanity_EventT_neg",
+      "DominoFlipsSanity.sanity_vPair_pos",
+      "DominoFlipsSanity.sanity_eventFreeCount_neg",
+      "DominoFlipsSanity.sanity_IsSymmLP_pos",
+      "DominoFlipsSanity.sanity_SatisfiesCond14_pos",
+      "DominoFlipsSanity.paper_thm1_flat_row_nonvacuous",
+      "DominoFlipsSanity.sanity_youngBoard_neg",
+      "DominoFlipsSanity.sanity_UMWord_pos",
+      "DominoFlipsSanity.sanity_Tiling_pos",
+      "DominoFlipsSanity.sanity_staircase40_neg",
+      "DominoFlipsSanity.sanity_tilingRankCount_pos",
+      "DominoFlipsSanity.sanity_Tri_toInt_pos",
+      "DominoFlipsSanity.sanity_IsMinimalTiling_pos",
+      "DominoFlipsSanity.sanity_hPair_pos",
+      "DominoFlipsSanity.sanity_rankPolyReal_pos",
+      "DominoFlipsSanity.sanity_IsWidth3Vec_neg",
+      "DominoFlipsSanity.sanity_S_pos",
+      "DominoFlipsSanity.sanity_IsLogConcave_pos",
+      "DominoFlipsSanity.sanity_tilingRankCount_neg",
+      "DominoFlipsSanity.sanity_EventA_neg",
+      "DominoFlipsSanity.sanity_prefixHeight_neg",
+      "DominoFlipsSanity.sanity_isBlue_pos",
+      "DominoFlipsSanity.sanity_Tmat_pos",
+      "DominoFlipsSanity.sanity_prefixHeight_pos",
+      "DominoFlipsSanity.sanity_IsYoungBoard_neg",
+      "DominoFlipsSanity.sanity_IsSymmetric_pos",
+      "DominoFlipsSanity.sanity_HexOrderIdeal_neg",
+      "DominoFlipsSanity.sanity_D_neg",
+      "DominoFlipsSanity.sanity_IsUnimodal_pos",
+      "DominoFlipsSanity.sanity_EventB_neg",
+      "DominoFlipsSanity.sanity_width3BlockMult_pos",
+      "DominoFlipsSanity.sanity_StepWord_neg",
+      "DominoFlipsSanity.isYoungBoard_rectBoard_2_2",
+      "DominoFlipsSanity.sanity_UpFlip_neg",
+      "DominoFlipsSanity.sanity_IsSymmetric_neg",
+      "DominoFlipsSanity.sanity_Tri_equivFin3_neg",
+      "DominoFlipsSanity.sanity_endHeight_neg",
+      "DominoFlipsSanity.sanity_EventT'_pos",
+      "DominoFlipsSanity.sanity_qPow_pos",
+      "DominoFlipsSanity.sanity_cPoly_pos",
+      "DominoFlipsSanity.sanity_UpFlipAt_neg",
+      "DominoFlipsSanity.sanity_le_neg",
+      "DominoFlipsSanity.sanity_IsBlockNonneg_neg",
+      "DominoFlipsSanity.sanity_Tri_ofFin3_neg",
+      "DominoFlipsSanity.sanity_qPow_neg",
+      "DominoFlipsSanity.sanity_S_neg",
+      "DominoFlipsSanity.paper_prop2_slice_lattice_nonvacuous",
+      "DominoFlipsSanity.sanity_eventFreeCount_pos",
+      "DominoFlipsSanity.sanity_Tiling_neg",
+      "DominoFlipsSanity.sanity_rectBoard_pos",
+      "DominoFlipsSanity.sanity_upFlipCount_pos",
+      "DominoFlipsSanity.sanity_UpFlipPath_pos",
+      "DominoFlipsSanity.sanity_UMWord_neg",
+      "DominoFlipsSanity.sanity_rankCountList_neg",
+      "DominoFlipsSanity.paper_prop4_obstruction_nonvacuous",
+      "DominoFlipsSanity.sanity_Tri_toInt_neg",
+      "DominoFlipsSanity.sanity_EventFree_neg",
+      "DominoFlipsSanity.sanity_youngBoard_pos",
+      "DominoFlipsSanity.sanity_width3BlockMult_neg",
+      "DominoFlipsSanity.sanity_HexOrderIdeal_pos",
+      "DominoFlipsSanity.sanity_rectBoard_neg",
+      "DominoFlipsSanity.sanity_Width3Vec_neg",
+      "DominoFlipsSanity.sanity_cells_pos",
+      "DominoFlipsSanity.sanity_hPair_neg",
+      "DominoFlipsSanity.isUnimodal_of_peak",
+      "DominoFlipsSanity.sanity_IsYoungBoard_pos",
+      "DominoFlipsSanity.sanity_V_pos",
+      "DominoFlipsSanity.sanity_Tri_toFin3_neg",
+      "DominoFlipsSanity.sanity_vPair_neg",
+      "DominoFlipsSanity.paper_thm1_width3_main_nonvacuous",
+      "DominoFlipsSanity.sanity_covBy_pos",
+      "DominoFlipsSanity.sanity_psi_neg",
+      "DominoFlipsSanity.sanity_V_neg",
+      "DominoFlipsSanity.sanity_hexCovBy_neg",
+      "DominoFlipsSanity.sanity_Admissible_pos",
+      "DominoFlipsSanity.sanity_IsUnimodal_neg",
+      "DominoFlipsSanity.sanity_rankPolyReal_neg",
+      "DominoFlipsSanity.sanity_blockPoly_neg",
+      "DominoFlipsSanity.sanity_UpFlipAt_pos",
+      "DominoFlipsSanity.sanity_Tri_toNat_neg",
+      "DominoFlipsSanity.sanity_UpFlip_pos",
+      "DominoFlipsSanity.sanity_cells_neg",
+      "DominoFlipsSanity.sanity_EventA_pos",
+      "DominoFlipsSanity.sanity_isBlue_neg",
+      "DominoFlipsSanity.sanity_IsLogConcave_neg",
+      "DominoFlipsSanity.sanity_UnitStepUp_neg",
+      "DominoFlipsSanity.sanity_IsWidth3Vec_pos",
+      "DominoFlipsSanity.sanity_EventB_pos",
+      "DominoFlipsSanity.paper_lem3_cond14_nonvacuous",
+      "DominoFlipsSanity.sanity_IsBlockNonneg_pos",
+      "DominoFlipsSanity.sanity_D_pos",
+      "DominoFlipsSanity.sanity_decEqDomino_neg",
+      "DominoFlipsSanity.sanity_IsMinimalTiling_neg",
+      "DominoFlipsSanity.sanity_botVec_neg",
+      "DominoFlipsSanity.sanity_StepWord_pos",
+      "DominoFlipsSanity.sanity_vertWeight_pos",
+      "DominoFlipsSanity.paper_prop5_worked_and_staircase_nonvacuous",
+      "DominoFlipsSanity.sanity_Tri_toFin3_pos",
+      "DominoFlipsSanity.sanity_UnitStepUp_pos",
+      "DominoFlipsSanity.sanity_Tri_toNat_pos",
+      "DominoFlipsSanity.sanity_uPoly_pos",
+      "DominoFlipsSanity.sanity_vertWeight_neg",
+      "DominoFlipsSanity.sanity_hexLe_pos",
+      "DominoFlipsSanity.sanity_EventFree_pos",
+      "DominoFlipsSanity.sanity_botVec_pos",
+      "DominoFlipsSanity.sanity_UpFlipPath_neg",
+      "DominoFlipsSanity.sanity_SatisfiesCond14_neg",
+      "DominoFlipsSanity.sanity_HexagonElem_neg",
+      "DominoFlipsSanity.sanity_le_pos",
+      "DominoFlipsSanity.sanity_Tri_equivFin3_pos",
+      "DominoFlipsSanity.paper_lem3_um_involution_nonvacuous",
+      "DominoFlipsSanity.sanity_coordSum_pos",
+      "DominoFlipsSanity.sanity_upFlipCount_neg",
+      "DominoFlipsSanity.sanity_HasEvent_pos",
+      "DominoFlipsSanity.sanity_decEqDomino_pos",
+      "DominoFlipsSanity.sanity_Tri_ofFin3_pos",
+      "DominoFlipsSanity.paper_prop4_rect_sym_failures_nonvacuous",
+      "DominoFlipsSanity.sanity_hexLe_neg",
+      "DominoFlipsSanity.sanity_staircase40_pos",
+      "DominoFlipsSanity.sanity_psi_pos",
+      "DominoFlipsSanity.sanity_covBy_neg",
+      "DominoFlipsSanity.paper_thm1_transposed_nonvacuous",
+      "DominoFlipsSanity.sanity_endHeight_pos",
+      "DominoFlipsSanity.sanity_rankCountList_pos",
+      "DominoFlipsSanity.sanity_blockPoly_pos",
+      "DominoFlipsSanity.sanity_Admissible_neg",
+      "DominoFlipsSanity.sanity_coordSum_neg",
+      "DominoFlipsSanity.sanity_Tmat_neg",
+      "DominoFlipsSanity.sanity_HasEvent_neg",
+      "DominoFlipsSanity.sanity_EventT_pos",
+      "DominoFlipsSanity.sanity_EventT'_neg",
+      "DominoFlipsSanity.sanity_IsSymmLP_neg",
+      "DominoFlipsSanity.sanity_hexCovBy_pos",
+      "DominoFlipsSanity.sanity_uPoly_neg"
+    ],
+    "nonvacuous_witnesses": 0,
+    "positive_tests": 67,
+    "negative_tests": 63,
+    "errors": []
   }
 }

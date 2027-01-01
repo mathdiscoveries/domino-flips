@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census",
-  "description": "Lean 4 + Mathlib formalization proving new width-3 domino-flip rank symmetry and unimodality on every 3 x 2k rectangle, the slice-lattice isomorphism L(3, 2k) = L_k = J(P_k) and exact rational generating function, the admissible UM-word reflection involution, forced palindromy and 3 x 3 transfer-matrix obstruction, and classical Thurston Young-board grading alongside new worked rectangles and the 40-square staircase dip (zero sorry in Solution.lean and the audited proof library, zero native_decide, standard axioms only). Generated and checked by AI systems; the human author defined the scope, operated the workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/domino-flips",
+  "title": "Domino Flips Rank-Unimodality (Width 3x2k Lean 4; 5,097 Boards)",
+  "description": "Lean 4 + Mathlib formalization proving new width-3 domino-flip rank symmetry and unimodality on every 3 x 2k rectangle with k >= 1, the slice-lattice isomorphism L(3, 2k) = L_k = J(P_k) and exact rational generating function, the admissible UM-word reflection involution, forced palindromy and 3 x 3 transfer-matrix obstruction, and grading of tileable Young boards by adapting Thurston’s height-function method alongside new worked rectangles and the 40-square staircase dip (zero sorry in Solution.lean and the audited proof library, zero native_decide, standard axioms only). Generated and checked by AI systems; the human author defined the scope, operated the workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/domino-flips",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -82,6 +82,56 @@
       "identifier": "10.1007/s00026-022-00600-8",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0012-365x(82)90134-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/s0012-365x(02)00378-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/conm/178/01893",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.24726",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0302344",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2211.08382",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2408.11156",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2508.04396",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2510.16270",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.12822",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems; the human author defined the scope, operated the workflow, and curated the release. No human mathematician has yet refereed the proof."

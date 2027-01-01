@@ -2,19 +2,20 @@
 version: "v0.4"
 
 project:
-  name: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
+  name: "Domino Flips Rank-Unimodality (Width 3x2k Lean 4; 5,097 Boards)"
   description: >-
-    Chessboard-oriented 2 x 2 domino flips on an m x n rectangle (mn even) form a graded
-    distributive lattice L(m, n); width 2 yields fence lattices, proved rank-unimodal by
-    Kantarci Oguz and Ravichandran (2023). This Lean 4 + Mathlib formalization proves all 5 of 5
+    Chessboard-oriented flips on even-area rectangles form graded distributive lattices.
+    Kantarcı Oğuz and Ravichandran proved rank unimodality for all fences. For zigzag
+    fences (width two), McConville, Sagan, and Smyth cite earlier proofs by Gansner
+    and by Munarini and Zagaglia Salvi. This Lean 4 + Mathlib formalization proves all 5 of 5
     main results of the companion paper unconditionally (zero sorry in the proved library, zero
     native_decide, standard axioms only): width-3 rank symmetry, unimodality, and nonnegative
-    centered flat-row decomposition for every 3 x 2k rectangle, plus rank symmetry and
-    unimodality for every 2k x 3 rectangle; existence of slice-lattice and hexagon-poset
+    centered flat-row decomposition for every 3 x 2k rectangle with k >= 1, plus rank symmetry and
+    unimodality for every 2k x 3 rectangle with k >= 1; existence of slice-lattice and hexagon-poset
     equivalences L(3, 2k) = L_k = J(P_k) and exact rational generating function; the admissible
     UM-word model and event-free coefficient-difference identities (proved via reflection
-    involution); forced palindromy and small-width obstructions; and classical Thurston
-    Young-board grading with a formally verified rank-resolved rectangular census and 40-square
+    involution); forced palindromy and small-width obstructions; and grading of tileable
+    Young boards with a formally verified rank-resolved rectangular census and 40-square
     staircase dip (49, 48, 49). Widths m, n >= 4 remain open. AI systems generated and checked
     this work. No human mathematician has yet refereed the proof.
     https://mathdiscoveries.org/results/domino-flips
@@ -29,7 +30,7 @@ classification:
   msc2020: ["05B45", "05A15", "06D05"]
 
 sources:
-  - title: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
+  - title: "Domino Flips Rank-Unimodality (Width 3x2k Lean 4; 5,097 Boards)"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25330464"
@@ -53,7 +54,7 @@ sources:
     location: "Discrete Mathematics 346 (2023), no. 2, 113218; arXiv:2112.00518"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv PDF). Proves rank-unimodality of fence posets, settling the width m = 2 case of rectangular domino flip lattices."
+    note: "Read in full (arXiv PDF). Proves rank unimodality for all fence posets."
   - title: "On a rank-unimodality conjecture of Morier-Genoud and Ovsienko"
     authors:
       - "Thomas McConville"
@@ -64,7 +65,7 @@ sources:
     location: "Discrete Mathematics 344 (2021), no. 8, 112483; arXiv:2008.13232"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv PDF). Prior work on the Morier-Genoud-Ovsienko rank-unimodality conjecture for fence posets."
+    note: "Read in full (arXiv PDF). Prior work on the Morier-Genoud-Ovsienko rank-unimodality conjecture for fence posets. Section 1 (arXiv PDF, p. 3) cites Gansner [9] and Munarini and Zagaglia Salvi [13] for the zigzag fence case."
   - title: "Unimodality and Young's lattice"
     authors:
       - "Dennis Stanton"
@@ -102,9 +103,9 @@ sources:
     id: "https://doi.org/10.1080/00029890.1990.11995660"
     type: paper
     location: "The American Mathematical Monthly 97 (1990), no. 8, 757-773"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Cited via Desreux, Matamala, Rapaport, and Rémila (arXiv:math/0302344, p. 1) and zbMATH review Zbl 0714.52007 only; the publisher article was paywalled and not read. Introduces height functions for domino tilings of simply connected planar regions and the resulting flip-distance grading."
+    note: "Proposition 5 (paper_prop5_worked_and_staircase) adapts Thurston’s height-function method. The proof of young_unique_minimal_and_graded uses the local-maximum down-flip lemma to establish a unique minimum and grading by differences of ψ on tileable Young boards. Desreux, Matamala, Rapaport, and Rémila (arXiv:math/0302344, p. 1) credit Thurston with the method. The zbMATH review Zbl 0714.52007 was also consulted. The original article was not read."
   - title: "Spaces of domino tilings"
     authors:
       - "N. C. Saldanha"
@@ -175,51 +176,90 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Cited via Google Scholar snippet and bibliographic record only (publisher full text paywalled and not read). Neighbouring result on partial rank symmetry of distributive lattices for general fences."
-  - title: "Chainlink Polytopes and Ehrhart-Equivalence (E. Kantarci Ogu (arxiv:2211.08382)"
+  - title: "Chainlink Polytopes and Ehrhart-Equivalence"
     authors:
-      - "Author(s) cited in companion paper"
-    id: "https://arxiv.org/abs/2211.08382"
+      - "Ezgi Kantarcı Oğuz"
+      - "Cem Yalım Özel"
+      - "Mohan Ravichandran"
+    id: "arXiv:2211.08382"
     type: paper
     location: "https://arxiv.org/abs/2211.08382"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (Chainlink Polytopes and Ehrhart-Equivalence (E. Kantarci Ogu (arxiv:2211.08382))."
-  - title: "Dimer face polynomials in knot theory and cluster algebras ( (arxiv:2408.11156)"
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Dimer face polynomials in knot theory and cluster algebras"
     authors:
-      - "Author(s) cited in companion paper"
-    id: "https://arxiv.org/abs/2408.11156"
+      - "Karola Mészáros"
+      - "Gregg Musiker"
+      - "Melissa Sherman-Bennett"
+      - "Alexander Vidinas"
+    id: "arXiv:2408.11156"
     type: paper
     location: "https://arxiv.org/abs/2408.11156"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (Dimer face polynomials in knot theory and cluster algebras ( (arxiv:2408.11156))."
-  - title: "Unimodality and Cluster Algebras from Surfaces (W. Kang, K. (arxiv:2508.04396)"
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Unimodality and Cluster Algebras from Surfaces"
     authors:
-      - "Author(s) cited in companion paper"
-    id: "https://arxiv.org/abs/2508.04396"
+      - "Wonwoo Kang"
+      - "Kyeongjun Lee"
+      - "Eunsung Lim"
+    id: "arXiv:2508.04396"
     type: paper
     location: "https://arxiv.org/abs/2508.04396"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (Unimodality and Cluster Algebras from Surfaces (W. Kang, K. (arxiv:2508.04396))."
-  - title: "q-rationals and dimers (V. Ovsienko, 2025) (arxiv:2510.16270)"
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "$q$-rationals and dimers"
     authors:
-      - "Author(s) cited in companion paper"
-    id: "https://arxiv.org/abs/2510.16270"
+      - "Valentin Ovsienko"
+    id: "arXiv:2510.16270"
     type: paper
     location: "https://arxiv.org/abs/2510.16270"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (q-rationals and dimers (V. Ovsienko, 2025) (arxiv:2510.16270))."
-  - title: "Unimodality of q-Fibonomial coefficients for small cases (B. (arxiv:2605.12822)"
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Unimodality of $q$-Fibonomial coefficients for small cases"
     authors:
-      - "Author(s) cited in companion paper"
-    id: "https://arxiv.org/abs/2605.12822"
+      - "Brendan B. Connelly"
+      - "Ezekiel Ito"
+      - "Thomas C. Martinez"
+      - "Olha Shevchenko"
+      - "Kacey Yang"
+    id: "arXiv:2605.12822"
     type: paper
     location: "https://arxiv.org/abs/2605.12822"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (Unimodality of q-Fibonomial coefficients for small cases (B. (arxiv:2605.12822))."
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the lattice of order ideals of an up-down poset"
+    authors:
+      - "Emden R. Gansner"
+    id: "https://doi.org/10.1016/0012-365X(82)90134-0"
+    type: paper
+    location: "Discrete Mathematics 39 (1982), 113–122"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Earlier proof of rank unimodality for zigzag fences, known here through McConville, Sagan, and Smyth (§1, reference [9]). The original was not read."
+  - title: "On the rank polynomial of the lattice of order ideals of fences and crowns"
+    authors:
+      - "Emanuele Munarini"
+      - "Norma Zagaglia Salvi"
+    id: "https://doi.org/10.1016/S0012-365X(02)00378-3"
+    type: paper
+    location: "Discrete Mathematics 259 (2002), 163–177"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Earlier proof of rank unimodality for zigzag fences, known here through McConville, Sagan, and Smyth (§1, reference [13]). The original was not read."
+  - title: "Log-concave and unimodal sequences in algebra, combinatorics, and geometry: an update"
+    authors:
+      - "Francesco Brenti"
+    id: "doi:10.1090/conm/178/01893"
+    type: paper
+    location: "https://doi.org/10.1090/conm/178/01893"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1994) surfaced in bib."
 
 related_formalizations: []
 
@@ -241,14 +281,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and DominoFlips/Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Boards are finite subsets of N x N (Finset (Nat x Nat)), dominoes are tagged horizontal or vertical cells on N x N, and tilings are finite sets of pairwise disjoint dominoes covering the board. In Challenge.lean, tiling cardinalities and rank counts use Nat.card and the slice-lattice and order-ideal isomorphisms in Proposition 2 are stated via explicit equivalences preserving up-flips, reachability, cover relations, subset order, and coordinate sum."
@@ -285,26 +325,26 @@ alignment:
       lean: "DominoFlips.Challenge.paper_thm1_width3_main"
       module: "Solution"
       status: proved
-      note: "Unconditional rank symmetry, rank unimodality, and nonnegative centered flat-row decomposition for every 3 x 2k rectangle (k >= 1), unconditional rank symmetry and unimodality for every 2k x 3 rectangle (and every m x 3 with Even (m * 3)), plus non-tileability of 3 x (2k + 1)."
+      note: "Unconditional rank symmetry, rank unimodality, and nonnegative centered flat-row decomposition for every 3 x 2k rectangle (k >= 1), unconditional rank symmetry and unimodality for every 2k x 3 rectangle with k >= 1 (and every m x 3 with m >= 1 and Even (m * 3)), plus non-tileability of 3 x (2k + 1)."
     - source: "Proposition 2 (Slice Lattice L_k, Exact Generating Function, and Hexagon Poset P_k)"
       lean: "DominoFlips.Challenge.paper_prop2_slice_lattice"
       module: "Solution"
       status: proved
-      note: "Challenge.lean states existence of equivalences e, f establishing L(3, 2k) = L_k = J(P_k) (witnessed in ChallengeBridge.lean and PaperDraft2.lean via named tilingToVec and vecToHexIdeal), plus exact rational generating function, Chebyshev increment D_k = u V_{k-1}(c), transfer matrix T and characteristic polynomial, OEIS A001835 recurrence, and hexagon poset covers."
+      note: "Challenge.lean states existence of equivalences e, f establishing L(3, 2k) = L_k = J(P_k) (witnessed in ChallengeBridge.lean and PaperDraft2.lean via named tilingToVec and vecToHexIdeal), plus exact rational generating function, Chebyshev increment D_{k+1} = u V_k(c) for k >= 0, transfer matrix T and characteristic polynomial, OEIS A001835 tiling-count recurrence for k >= 1, and hexagon poset covers."
     - source: "Lemma 3 (Admissible UM-Word Model, Event-Free Difference Identities, and Strict Positivity)"
       lean: "DominoFlips.Challenge.paper_lem3_um_involution"
       module: "Solution"
       status: proved
-      note: "Challenge.lean states the admissible UM-word formula for D_k, coefficient-difference identity a_j - a_{j+1} = f_{k,j} >= 0, flat-row decomposition for k >= 2, explicit Conditions 1-4, monotonicity, and strict positivity for k = 4 and k >= 6; the reflection involution phi (involutivity, admissibility, height reflection) in DominoFlips/UMWords.lean is the verified proof method."
+      note: "For k >= 1 Lemma 3 gives the admissible-word sum for D_k. For k >= 2 it gives symmetry, the block expansion, the characterization of admissible event-free words by the five clauses of SatisfiesCond14 and, for every natural j, a_j - a_{j+1} = f_{k,j} >= 0 and f_{k,j} <= f_{k+1,j+2}, where a_j is the coefficient of q^j in D_k. For 0 <= j < 2k, f_{k,j} > 0 whenever k = 4 or k >= 6. For k >= 2 the involution phi in DominoFlips/UMWords.lean fixes event-free words and pairs admissible words having an event, sending final height h to -1-h."
     - source: "Proposition 4 (Forced Palindromy and Structural Proof Obstructions)"
       lean: "DominoFlips.Challenge.paper_prop4_rect_sym_failures"
       module: "Solution"
       status: proved
-      note: "Flip-reversing anti-automorphisms and palindromy when m is odd, n is odd, or m = n; log-concavity failures for k in {2, 3, 4} and non-real-rootedness for k in {1, 2, 3, 4}; nonexistence of a block-nonnegative 3 x 3 matrix matching T's trace and principal-minor sum."
+      note: "Even-area rectangles with an odd side or equal sides admit flip-reversing bijections and have palindromic ranks. For 3 x 2k rectangles, log-concavity fails for k in {2, 3, 4} and real-rootedness fails for k in {1, 2, 3, 4}. There is no block-nonnegative 3 x 3 matrix matching T's trace and principal-minor sum."
     - source: "Proposition 5 (Universal Young-Board Grading, Worked Boards, and 40-Square Staircase Dip)"
       lean: "DominoFlips.Challenge.paper_prop5_worked_and_staircase"
       module: "Solution"
       status: proved
-      note: "First conjunct formalizes the classical Thurston (1990) unique-minimal-tiling and height-function (psi) grading on all tileable Young diagrams (situated in the classical domino-flip distributive-lattice context of Propp 2002/2025, Desreux-Matamala-Rapaport-Remila 2003, and Remila 2004, without formalizing lattice meets, joins, or distributivity here); unweighted rectangular tiling totals specialize the classical Kasteleyn-Temperley-Fisher rectangle enumeration, while the companion paper's new contributions here are the formally verified rank-resolved census on 7 worked rectangles (including asymmetric unimodal 4 x 6) and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49), alongside the new width-3 results in Theorem 1, Proposition 2, Lemma 3, and Proposition 4."
+      note: "The first conjunct adapts Thurston’s height-function method to prove uniqueness of the minimum and grading by differences of psi on all tileable Young diagrams (situated in the classical domino-flip distributive-lattice context of Propp 2002/2025, Desreux-Matamala-Rapaport-Remila 2003, and Remila 2004, without formalizing lattice meets, joins, or distributivity here); unweighted rectangular tiling totals specialize the classical Kasteleyn-Temperley-Fisher rectangle enumeration, while the companion paper's new contributions here are the formally verified rank-resolved census on 7 worked rectangles (including asymmetric unimodal 4 x 6) and the non-unimodal 40-square staircase (580 tilings, dip 49, 48, 49), alongside the new width-3 results in Theorem 1, Proposition 2, Lemma 3, and Proposition 4."
 
 acknowledgements: "Built on Lean 4 and Mathlib. A neighbouring result: Sergi Elizalde and Bruce E. Sagan, Partial Rank Symmetry of Distributive Lattices for Fences (2023), doi:10.1007/s00026-022-00600-8."

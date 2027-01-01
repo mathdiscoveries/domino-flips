@@ -7,7 +7,10 @@ module
 
 public import Challenge
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Sanity Checks for the `DominoFlips` Challenge
@@ -114,7 +117,7 @@ def hexIdealBot : HexOrderIdeal 1 where
 theorem paper_thm1_width3_main_nonvacuous : ∃ (k : ℕ) (_ : 1 ≤ k), True :=
   ⟨1, le_rfl, trivial⟩
 
-/-- Theorem 1, flat-row stack clause: `n = 2` satisfies `1 ≤ n` and `Even (3 * n)`. -/
+/-- For the `3 × n` clause of Theorem 1, `n = 2` satisfies `1 ≤ n` and `Even (3 * n)`. -/
 theorem paper_thm1_flat_row_nonvacuous : ∃ (n : ℕ) (_ : 1 ≤ n) (_ : Even (3 * n)), True :=
   ⟨2, by norm_num, ⟨3, by norm_num⟩, trivial⟩
 
@@ -679,7 +682,7 @@ theorem sanity_Tmat_pos : Tmat 0 0 = 1 ∧ Tmat 1 0 = qPow 1 := ⟨rfl, rfl⟩
 theorem sanity_Tmat_neg : (Tmat 1 0).coeff 0 ≠ 1 := by
   simp [Tmat, lp_coeff_qPow]
 
-/-! ## Step words, UM-words, events, Conditions 1–4, and block multiplicities -/
+/-! ## Step words, UM-words, events, the five conditions in `SatisfiesCond14`, and block multiplicities -/
 
 theorem sanity_StepWord_pos : (⟨![Tri.pos], by decide⟩ : StepWord 1).val 0 = Tri.pos := rfl
 

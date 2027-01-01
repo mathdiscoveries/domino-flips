@@ -1,347 +1,314 @@
 {
   "schema_version": 2,
-  "target": "DominoFlips",
-  "sources_sha256": "41ab4d13ae5aff3d3b4a60b4bb7f972200c4585a0b9a6302c6cc2eda1304278b",
-  "external_hypotheses": [],
-  "open_problems": [],
+  "discipline": "pure-math",
+  "sources_sha256": "d7d50ef58d0c8079488dffafbcf91f9da25d07e2c2ca404c6e5b1f78f06e4415",
   "verdict": "PASS",
   "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 336,
+    "compared_theorems": 5,
+    "supporting": 331,
+    "note": "DominoFlips/Verify.lean runs #print axioms on 336 declarations: the 5 library theorems that prove the statements compared in Challenge.lean and 331 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
-      "claim_id": "thm1_width3_main",
+      "id": "thm1_width3_main",
       "is_main": true,
-      "lean_theorem": "DominoFlips.Challenge.paper_thm1_width3_main",
       "informal_statement": "First, for every natural number k ≥ 1: the 3 × 2k rectangle has tilingRankCount(rectBoard 3 (2k), r) = 0 for all r > 4k - 2; its rank counts are symmetric, tilingRankCount(rectBoard 3 (2k), i) = tilingRankCount(rectBoard 3 (2k), 4k - 2 - i) for all i ≤ 4k - 2; they are weakly increasing for i ≤ j ≤ 2k - 1 and weakly decreasing for 2k - 1 ≤ i ≤ j ≤ 4k - 2; rankCountList(rectBoard 3 (2k), 4k - 2) is both symmetric (IsSymmetric) and unimodal (IsUnimodal); S k equals q^{-(2k - 1)} * ∑_{i=0}^{4k - 2} tilingRankCount(rectBoard 3 (2k), i) * q^i; S k equals the nonnegative centered flat-row sum ∑_{j=0}^{2k - 1} width3BlockMult(k, j) * blockPoly(j); and the transposed rectangle 2k × 3 also has symmetric and unimodal rankCountList(rectBoard (2k) 3, 4k - 2). Second, for every n ≥ 1 with Even (3 * n), there exists M : ℕ such that tilingRankCount(rectBoard 3 n, r) = 0 for all r > M and rankCountList(rectBoard 3 n, M) is symmetric and unimodal. Third, for every m ≥ 1 with Even (m * 3), there exists M : ℕ such that tilingRankCount(rectBoard m 3, r) = 0 for all r > M and rankCountList(rectBoard m 3, M) is symmetric and unimodal. Fourth, for every k : ℕ, Tiling (rectBoard 3 (2k + 1)) is empty (IsEmpty).",
+      "lean_theorem": "DominoFlips.Challenge.paper_thm1_width3_main",
       "lean_statement_sha256": "2d78c23646112d74564214164fdbcabf0a0bca630f98f1ee8ab6e9347226b1f0",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "automated statement-to-Lean assessment and source inspection match all four parts of the claim verbatim. For every k >= 1, the theorem proves vanishing above 4k - 2, rank symmetry, weak increase through 2k - 1 and weak decrease from 2k - 1 through 4k - 2, list symmetry and unimodality on 3 x 2k, the centered Laurent polynomial identity S k = q^{-(2k-1)} * sum_{i=0}^{4k-2} r_i q^i (Finset.range (4 * k - 1)), the nonnegative flat-row expansion S k = sum_{j=0}^{2k-1} width3BlockMult k j * blockPoly j (Finset.range (2 * k)), and symmetry and unimodality of the transposed 2k x 3 rank list through 4k - 2. Parts 2 and 3 match the existentially quantified bound M for 3 x n (1 <= n, Even (3 * n)) and m x 3 (1 <= m, Even (m * 3)), and Part 4 proves IsEmpty (Tiling (rectBoard 3 (2 * k + 1))) for all k: N. All natural-number subtractions are guarded by 1 <= k or i <= 4k - 2, and DominoFlips/Sanity.lean proves nonvacuity witnesses for the internal quantified clauses."
     },
     {
-      "claim_id": "prop2_slice_lattice",
+      "id": "prop2_slice_lattice",
       "is_main": true,
-      "lean_theorem": "DominoFlips.Challenge.paper_prop2_slice_lattice",
       "informal_statement": "First, for every k ≥ 1, there is a bijection e : Tiling (rectBoard 3 (2k)) ≃ Width3Vec k such that: UpFlip holds between T₁ and T₂ if and only if UnitStepUp holds between e T₁ and e T₂; reachability by some UpFlipPath from T₁ to T₂ is equivalent to (e T₁).le (e T₂); covering v.covBy w in Width3Vec k is equivalent to UnitStepUp v w; for every tiling T, e.symm (botVec k) is a minimal tiling, there is an UpFlipPath of length ((2k - 1 : ℤ) + (e T).coordSum).toNat from e.symm (botVec k) to T, and T.psi = (e T).coordSum; and for every r : ℕ, tilingRankCount(rectBoard 3 (2k), r) equals the number of v : Width3Vec k with v.coordSum = (r : ℤ) - (2k - 1 : ℤ). Second: S 0 = 1; D (k + 1) = S (k + 1) - S k for all k; the formal power series PowerSeries.mk S satisfies (1 - X)(1 - cPoly · X + X²) · (PowerSeries.mk S) = (1 - q² X)(1 - q⁻² X); D (k + 1) = uPoly * V k for all k; S (k + 3) = blockPoly 2 * (S (k + 2) - S (k + 1)) + S k for all k; D 1 = uPoly and D 2 = uPoly * cPoly; D (k + 2) = cPoly * D (k + 1) - D k for all k ≥ 1; S k = ∑_{i : Fin 3} ((Tmat ^ k).mulVec ![1, 0, 0]) i for all k; Tmat.charpoly = (X - 1)(X² - cPoly · X + 1); and for every k ≥ 1, Nat.card (Tiling (rectBoard 3 (2(k + 2)))) + Nat.card (Tiling (rectBoard 3 (2k))) = 4 * Nat.card (Tiling (rectBoard 3 (2(k + 1)))). Third, for every k ≥ 1: Fintype.card (HexagonElem k) = 4k - 2; there is a bijection f : Width3Vec k ≃ HexOrderIdeal k such that (f v).elems ⊆ (f w).elems ↔ v.le w for all v, w and ((f v).elems.card : ℤ) = (2k - 1 : ℤ) + v.coordSum for all v; and hexCovBy x y holds if and only if (x.top = false, y.top = true, x.idx = y.idx, x.idx.val % 2 = 0) or (x.top = false, y.top = false, x.idx.val % 2 = 1, y.idx.val + 1 = x.idx.val ∨ x.idx.val + 1 = y.idx.val) or (x.top = true, y.top = true, y.idx.val % 2 = 1, x.idx.val + 1 = y.idx.val ∨ y.idx.val + 1 = x.idx.val).",
+      "lean_theorem": "DominoFlips.Challenge.paper_prop2_slice_lattice",
       "lean_statement_sha256": "c0817dd92cd9fef86f903a9313907a83a33fc15c42930c561670634a64b97c54",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "automated statement-to-Lean assessment and source inspection match all three parts of the claim verbatim. Part 1 (k >= 1) establishes the bijection e: Tiling (rectBoard 3 (2 * k)) ≃ Width3Vec k (explicitly witnessed via tilingToVec in DominoFlips/ChallengeBridge.lean), matching UpFlip with UnitStepUp, upward-flip reachability with coordinatewise order Width3Vec.le, covering with UnitStepUp, minimality of e.symm (botVec k), path length ((2k - 1: Z) + (e T).coordSum).toNat (nonnegative by coordSum bounds), T.psi = (e T).coordSum, and rank counts via coordSum = r - (2k - 1). Part 2 proves S 0 = 1, D (k + 1) = S (k + 1) - S k, the cleared-denominator formal power series identity in LPoly[[X]], D (k + 1) = uPoly * V k, S (k + 3) = blockPoly 2 * (S (k + 2) - S (k + 1)) + S k, D 1 = uPoly, D 2 = uPoly * cPoly, D (k + 2) = cPoly * D (k + 1) - D k (k >= 1), the 3 x 3 transfer-matrix formula S k = sum_i ((Tmat^k).mulVec ![1, 0, 0]) i, Tmat.charpoly = (X - 1)(X^2 - cPoly * X + 1), and the OEIS A001835 recurrence (k >= 1). Part 3 (k >= 1) proves Fintype.card (HexagonElem k) = 4k - 2, existence of the order-preserving bijection f: Width3Vec k ≃ HexOrderIdeal k with |(f v).elems| = (2k - 1) + v.coordSum, and the exact three-clause Hasse cover characterization of hexCovBy."
     },
     {
-      "claim_id": "lem3_um_involution",
+      "id": "lem3_um_involution",
       "is_main": true,
-      "lean_theorem": "DominoFlips.Challenge.paper_lem3_um_involution",
       "informal_statement": "First, for every k ≥ 1, D k equals the sum of q^{y.endHeight} over all admissible y : UMWord k. Second, for every k ≥ 2, D k is symmetric (IsSymmLP (D k)), satisfies (D k).coeff (j : ℤ) - (D k).coeff ((j + 1 : ℕ) : ℤ) = (eventFreeCount k j : ℤ) for every j : ℕ, and equals ∑_{j=0}^{2k - 1} (eventFreeCount k j : LPoly) * blockPoly j. Third, for every k' : ℕ and every y : StepWord (2k' + 3), if y is admissible and event-free then 0 ≤ y.prefixHeight r for all r ≤ 2k' + 3, and y is admissible and event-free if and only if y.SatisfiesCond14. Fourth, for every k ≥ 2 and every j : ℕ, eventFreeCount k j ≤ eventFreeCount (k + 1) (j + 2). Fifth, for every k with k = 4 or k ≥ 6 and every j < 2k, 0 < eventFreeCount k j and (D k).coeff ((j + 1 : ℕ) : ℤ) < (D k).coeff (j : ℤ).",
+      "lean_theorem": "DominoFlips.Challenge.paper_lem3_um_involution",
       "lean_statement_sha256": "9f3dc714767f7163b34fbee1e6489e7a7b82d983e84160cb29c3a4f94fd5d15e",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "automated statement-to-Lean assessment and source inspection match all five parts of the claim verbatim. Part 1 (k >= 1) proves D k equals the sum of qPow y.endHeight over all admissible UMWord k = StepWord (2 * k - 1). Part 2 (k >= 2) proves IsSymmLP (D k), (D k).coeff j - (D k).coeff (j + 1) = eventFreeCount k j for all j: N, and D k = sum_{j=0}^{2k-1} eventFreeCount k j * blockPoly j. Part 3 (k': N, odd length 2k' + 3 corresponding to all k >= 2) proves nonnegative prefix heights for admissible event-free words and the biconditional with all five clauses of StepWord.SatisfiesCond14. Part 4 (k >= 2) proves eventFreeCount k j <= eventFreeCount (k + 1) (j + 2) for all j: N. Part 5 (k = 4 or k >= 6, j < 2k) proves both 0 < eventFreeCount k j and (D k).coeff (j + 1) < (D k).coeff j. 0-indexed even/odd step-word positions align exactly with 1-indexed odd/even positions in the manuscript."
     },
     {
-      "claim_id": "prop4_rect_sym_failures",
+      "id": "prop4_rect_sym_failures",
       "is_main": true,
-      "lean_theorem": "DominoFlips.Challenge.paper_prop4_rect_sym_failures",
       "informal_statement": "First, for all natural numbers m, n with Even (m * n) and (Odd m ∨ Odd n ∨ m = n): there exists a bijection σ : Tiling (rectBoard m n) ≃ Tiling (rectBoard m n) such that UpFlip (rectBoard m n) (σ T₂) (σ T₁) ↔ UpFlip (rectBoard m n) T₁ T₂ for all T₁, T₂; and there exists R : ℕ such that tilingRankCount(rectBoard m n, k) = 0 for all k > R, tilingRankCount(rectBoard m n, R) = 1, tilingRankCount(rectBoard m n, k) = tilingRankCount(rectBoard m n, R - k) for all k ≤ R, and IsSymmetric (rankCountList (rectBoard m n) R). Second, for every k ∈ {2, 3, 4}, rankCountList (rectBoard 3 (2k)) (4k - 2) is not log-concave (¬ IsLogConcave), and for every k ∈ {1, 2, 3, 4}, the real rank polynomial rankPolyReal (rectBoard 3 (2k)) (4k - 2) does not split over ℝ (¬ .Splits). Third, there is no 3 × 3 matrix M over LPoly all of whose entries satisfy IsBlockNonneg (M i j), with Matrix.trace M = blockPoly 2 and sum of 2 × 2 principal minors (M 0 0 * M 1 1 - M 0 1 * M 1 0) + (M 0 0 * M 2 2 - M 0 2 * M 2 0) + (M 1 1 * M 2 2 - M 1 2 * M 2 1) = blockPoly 2.",
+      "lean_theorem": "DominoFlips.Challenge.paper_prop4_rect_sym_failures",
       "lean_statement_sha256": "74819622fca1a289c84b576d1c46c6c59c317f662b794b856b7108e7b248d020",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "automated statement-to-Lean assessment and source inspection match all three parts of the claim verbatim. Part 1 proves for all m, n: N with Even (m * n) and (Odd m or Odd n or m = n) that there exists a flip-reversing bijection sigma on Tiling (rectBoard m n) and a top rank R: N with vanishing above R, tilingRankCount = 1 at R, palindromy tilingRankCount k = tilingRankCount (R - k) for k <= R, and IsSymmetric (rankCountList (rectBoard m n) R). Part 2 proves failure of IsLogConcave on 3 x 2k (maxRank 4k - 2) for k in {2, 3, 4} and failure of Polynomial.Splits over R on rankPolyReal (rectBoard 3 (2 * k)) (4 * k - 2) for k in {1, 2, 3, 4}. Part 3 proves that no 3 x 3 matrix M over LPoly with IsBlockNonneg entries can have Matrix.trace M = blockPoly 2 and sum of 2 x 2 principal minors equal to blockPoly 2."
     },
     {
-      "claim_id": "prop5_worked_and_staircase",
+      "id": "prop5_worked_and_staircase",
       "is_main": true,
-      "lean_theorem": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
       "informal_statement": "First, for every board B with IsYoungBoard B and Nonempty (Tiling B), there exists T₀ : Tiling B such that T₀ is minimal (IsMinimalTiling B T₀), T₀ is the unique minimal tiling of B (∀ T, IsMinimalTiling B T ↔ T = T₀), every tiling T admits a unique n : ℕ with UpFlipPath B n T₀ T, every tiling T satisfies UpFlipPath B (T.psi - T₀.psi).toNat T₀ T and T₀.psi ≤ T.psi, and for every k : ℕ, tilingRankCount B k = Nat.card {T : Tiling B // T.psi = T₀.psi + (k : ℤ)}. Second, for the seven worked rectangles: 2 × 3 has 3 tilings, 2 up-flips, and unimodal rankCountList (maxRank 2) = [1, 1, 1]; 3 × 2 has 3 tilings, 2 up-flips, and rankCountList (maxRank 2) = [1, 1, 1]; 3 × 4 has 11 tilings, 14 up-flips, and rankCountList (maxRank 6) = [1, 1, 2, 3, 2, 1, 1]; 4 × 4 has 36 tilings, 70 up-flips, symmetric and unimodal rankCountList (maxRank 10) = [1, 1, 2, 5, 6, 6, 6, 5, 2, 1, 1] with rank counts 6 at ranks 4, 5, 6; 3 × 6 has 41 tilings, 78 up-flips, rankCountList (maxRank 10) = [1, 2, 3, 5, 6, 7, 6, 5, 3, 2, 1], and S 3 = blockPoly 5 + blockPoly 4 + blockPoly 3 + 2 * blockPoly 2 + blockPoly 1 + blockPoly 0; 3 × 8 has 153 tilings, rankCountList (maxRank 14) = [1, 3, 5, 9, 13, 16, 19, 21, 19, 16, 13, 9, 5, 3, 1], and S 4 = blockPoly 7 + 2 * blockPoly 6 + 2 * blockPoly 5 + 4 * blockPoly 4 + 4 * blockPoly 3 + 3 * blockPoly 2 + 3 * blockPoly 1 + 2 * blockPoly 0; and 4 × 6 has 281 tilings and rankCountList (maxRank 18) = [1, 2, 3, 7, 11, 16, 24, 31, 35, 35, 34, 29, 20, 14, 10, 5, 2, 1, 1], which is unimodal and not symmetric. Third, staircase40 is a Young board of cardinality 40 with 580 tilings, rankCountList (maxRank 26) = [1, 1, 2, 5, 8, 11, 16, 23, 29, 34, 40, 47, 49, 48, 49, 47, 40, 34, 29, 23, 16, 11, 8, 5, 2, 1, 1], rank counts 47, 49, 48, 49, 47 at ranks 11, 12, 13, 14, 15, and its rankCountList is not unimodal.",
+      "lean_theorem": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
       "lean_statement_sha256": "e629c92e69f7677b7223bb2763bdcf6b787f21b0a08f842f8faa0f8ea0d2a8f9",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "automated statement-to-Lean assessment and source inspection match all three parts of the claim verbatim. Part 1 proves for every Young board B with Nonempty (Tiling B) the existence and uniqueness of a minimal tiling T0, unique upward-flip path length from T0 to every T, UpFlipPath B (T.psi - T0.psi).toNat T0 T together with T0.psi <= T.psi (so Int.toNat never clamps), and tilingRankCount B k = Nat.card {T: Tiling B // T.psi = T0.psi + k}. Part 2 verifies every tiling count, up-flip count, exact rankCountList (whose entries sum to the total tiling count in every case), symmetry/asymmetry, unimodality, flat-top count on 4 x 4, and explicit blockPoly expansions of S 3 and S 4 across the seven worked rectangles 2 x 3, 3 x 2, 3 x 4, 4 x 4, 3 x 6, 3 x 8, and 4 x 6. Part 3 verifies that staircase40 = youngBoard [8, 7, 6, 6, 6, 6, 1] is a 40-cell Young board with 580 tilings, the exact rank list through rank 26 (sum 580), counts 47, 49, 48, 49, 47 at ranks 11 through 15, and failure of IsUnimodal."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.D",
-      "justification": "Static false positive. S has values in LaurentPolynomial ℤ, so D(k+1) forms a ring difference even at k=0. D(0)=1 is separate.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive: the subtraction `S (k + 1) - S k` is ring subtraction in `LPoly = LaurentPolynomial ℤ`, not natural-number truncating subtraction."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.EventA",
-      "justification": "The odd-position test is on natural p, with p<m, height 0, and letter zero or neg. No default lookup is possible.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Uses `p % 2 = 1` on `p : ℕ` strictly to test odd index parity; unsigned `ℕ` modulo has no negative-sign ambiguity."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.EventB",
-      "justification": "Natural p%2=1 is required with p<m, height −1, and letter zero or pos.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Uses `p % 2 = 1` on `p : ℕ` strictly to test odd index parity; unsigned `ℕ` modulo has no negative-sign ambiguity."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.EventT",
-      "justification": "Natural p%2=0 selects even starts, including 0. The proof p+2<m validates all three letters.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Uses `p % 2 = 0` on `p : ℕ` strictly to test even index parity; unsigned `ℕ` modulo has no negative-sign ambiguity."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.EventT'",
-      "justification": "The second-to-last position must be odd. The three Fin witnesses satisfy exact successor equations, impossible for m<3.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Uses `p % 2 = 1` on `p : ℕ` strictly to test odd index parity; unsigned `ℕ` modulo has no negative-sign ambiguity."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.HexagonElem",
-      "justification": "The field is an index strictly below 2k−1 in ℕ. This gives no elements at k=0 and ordinary positive length in the poset claim.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Indexes `idx : Fin (2 * k - 1)`; every theorem referencing `HexagonElem k` (`paper_prop2_slice_lattice`) guards `1 ≤ k`, so `2 * k - 1 ≥ 1` never truncates."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.HexagonElem.mk",
-      "justification": "The constructor needs an actual Fin(2k−1). It has no input index at zero, and both layers exist at each index for positive k.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Structure constructor inheriting `Fin (2 * k - 1)` from `HexagonElem k`; used exclusively under `1 ≤ k` where `2 * k - 1 ≥ 1`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.HexagonElem.mk.inj",
-      "justification": "Constructor injectivity compares fields of existing elements. At k=0 the index domain is empty.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Compiler-generated injectivity lemma inheriting `Fin (2 * k - 1)` from `HexagonElem k`; used exclusively under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.HexagonElem.mk.injEq",
-      "justification": "The generated constructor equality iff compares the index and layer. Truncated length only sets the index domain, empty at zero.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Compiler-generated injectivity-iff lemma inheriting `Fin (2 * k - 1)` from `HexagonElem k`; used exclusively under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.HexagonElem.rec",
-      "justification": "The recursor eliminates existing elements with their bounded index and Bool. There is no constructor case to apply at k=0.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Compiler-generated recursor inheriting `Fin (2 * k - 1)` from `HexagonElem k`; used exclusively under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.IsWidth3Vec",
-      "justification": "At k=0 the function has empty domain and the triple guard is false. At k=1 the length is one and there is still no triple. Otherwise the guard checks both neighbors.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Defines the width-3 bond condition on `Fin (2 * k - 1) → Tri`; invoked only inside `Width3Vec (k + 1)` (in `S`) or under `1 ≤ k` (in `paper_prop2_slice_lattice`), so `2 * k - 1 ≥ 1` never underflows."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.StepWord.SatisfiesCond14",
-      "justification": "Condition (14) uses odd positions for the mandatory pos and even starts for the forbidden triple. Both tests have bounds and use natural indices.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Uses `p % 2 = 1` and `p % 2 = 0` on `p : ℕ` strictly for index parity; unsigned `ℕ` modulo has no signed ambiguity."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.StepWord.mk",
-      "justification": "The word constructor requires the letter to be nonzero exactly as a constraint at even positions. At length zero the constraint is empty.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Structure constructor inheriting `p.val % 2 = 0` on `ℕ` from `StepWord.even_nonzero` strictly for even-index parity."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.StepWord.mk.inj",
-      "justification": "Constructor injectivity applies to functions satisfying the parity constraint. The proof carries no independent word data.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Compiler-generated injectivity lemma inheriting `p.val % 2 = 0` on `ℕ` from `StepWord`; benign unsigned parity check."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.StepWord.mk.injEq",
-      "justification": "Equality of valid word records is determined by the letter functions, with proof irrelevance for the even-position constraint.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Compiler-generated injectivity-iff lemma inheriting `p.val % 2 = 0` on `ℕ` from `StepWord`; benign unsigned parity check."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.StepWord.rec",
-      "justification": "The constructor case receives the even-position proof. The length-zero case has the empty function and a vacuous constraint.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Compiler-generated recursor inheriting `p.val % 2 = 0` on `ℕ` from `StepWord`; benign unsigned parity check."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.UMWord",
-      "justification": "At k=0 the natural length is zero, yielding one empty word. The admissible word sum starts at k=1 and uses ordinary length there.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Abbreviation `StepWord (2 * k - 1)`; invoked only under `1 ≤ k` or `2 ≤ k` (in `paper_lem3_um_involution` and `width3BlockMult`), where `2 * k - 1 ≥ 1` never truncates."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.V",
-      "justification": "Static false positive. V(n+2) subtracts V(n) in the Laurent ring, including V(2)=cPoly²−1. The index n+2 uses addition.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive: the subtraction `cPoly * V (n + 1) - V n` is ring subtraction in `LPoly = LaurentPolynomial ℤ`, not natural-number truncating subtraction."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec",
-      "justification": "The structure carries a function on Fin(2k−1) and a bond proof. At zero there is one empty vector and the positive-width claims have k≥1.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Structure packaging `val : Fin (2 * k - 1) → Tri` and `IsWidth3Vec k val`; invoked only at `k + 1` (in `S`) or under `1 ≤ k` (in `paper_prop2_slice_lattice`), so `2 * k - 1 ≥ 1` never underflows."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.UnitStepUp",
-      "justification": "The step requires an actual coordinate and signed increment by one. Fin 0 supplies none. For k≥1 ordinary length applies.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Quantifies over `Fin (2 * k - 1)` for `Width3Vec k`; used exclusively under `1 ≤ k` in `paper_prop2_slice_lattice`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.botVec",
-      "justification": "The all-neg function on Fin(2k−1) is the unique empty vector at zero and the stated bottom at positive k.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Constant `.neg` vector on `Fin (2 * k - 1)`; used exclusively under `1 ≤ k` in `paper_prop2_slice_lattice`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.coordSum",
-      "justification": "The sum uses exactly the indicated finite index domain. It is the integer zero at k=0 and is bounded below by minus its length for every k.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Sums `(v.val p).toInt` over `Fin (2 * k - 1)`; invoked only at `k + 1` (in `S`) or under `1 ≤ k` (in `paper_prop2_slice_lattice`), where `2 * k - 1 ≥ 1`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.instFintype",
-      "justification": "The enumeration transports the subtype of bonded functions at the same length. It gives one vector at zero and counts no proof multiplicities.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "`Fintype` instance for `Width3Vec k` via `Fin (2 * k - 1) → Tri`; invoked only at `k + 1` or under `1 ≤ k` where `2 * k - 1 ≥ 1`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.le",
-      "justification": "The order tests every coordinate via its 0,1,2 code. Its empty conjunction at zero is the order on the singleton empty vector.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Coordinatewise order on `Fin (2 * k - 1)` for `Width3Vec k`; used exclusively under `1 ≤ k` in `paper_prop2_slice_lattice`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.mk",
-      "justification": "The constructor packages a function of natural length 2k−1 and its bond proof. Only the empty function is possible at zero.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Structure constructor inheriting `Fin (2 * k - 1)` from `Width3Vec k`; invoked only at `k + 1` or under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.mk.inj",
-      "justification": "The injectivity lemma compares coordinate functions of the same length. The singleton domain of vector values at k=0 introduces no ambiguity.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Compiler-generated injectivity lemma inheriting `Fin (2 * k - 1)` from `Width3Vec k`; benign under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.mk.injEq",
-      "justification": "The generated equivalence for constructor equality respects function equality and proof irrelevance even at the truncated zero length.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Compiler-generated injectivity-iff lemma inheriting `Fin (2 * k - 1)` from `Width3Vec k`; benign under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.Width3Vec.rec",
-      "justification": "The recursor exposes exactly the function on the bounded domain and its bond proof, including the length-zero instance.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Compiler-generated recursor inheriting `Fin (2 * k - 1)` from `Width3Vec k`; benign under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.eventFreeCount",
-      "justification": "For k=0 the sole empty word is admissible, event-free and ends at 0. Its count is one for j=0 and zero for positive j. Positive-width assertions use the ordinary length.",
-      "blocking": false
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "DominoFlips.Challenge.hexLe",
-      "justification": "Remainders are natural. The bottom adjacency uses odd source, top adjacency odd target, and mixed-layer clauses test the indicated endpoint parities. Distances use natural addition without wraparound.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "DominoFlips.Challenge.hexLe",
-      "justification": "The dimension is Fin(2k−1), empty at k=0. The compared hexagon assertions require k≥1. The distance tests themselves use additions.",
-      "blocking": false
+      "justification": "Counts admissible event-free `UMWord k = StepWord (2 * k - 1)` words; called in theorems only for `i ∈ Finset.Icc 2 k` (in `width3BlockMult`) or under `2 ≤ k` / `k = 4 ∨ 6 ≤ k` (in `paper_lem3_um_involution`), where `2 * k - 1 ≥ 3`."
     },
     {
-      "kind": "shadows_library_name",
+      "declaration": "DominoFlips.Challenge.hexLe",
+      "kind": "modulo_operator",
+      "justification": "Uses `x.idx.val % 2 = 1` and `y.idx.val % 2 = 1` on `ℕ` strictly to test odd index parity; unsigned `ℕ` modulo has no signed ambiguity."
+    },
+    {
+      "declaration": "DominoFlips.Challenge.hexLe",
+      "kind": "nat_truncating_sub",
+      "justification": "Inherits `Fin (2 * k - 1)` from `HexagonElem k`; used exclusively under `1 ≤ k` in `paper_prop2_slice_lattice` where `2 * k - 1 ≥ 1`."
+    },
+    {
       "declaration": "DominoFlips.Challenge.instDecidableEqDomino.decEq",
-      "justification": "The qualified generated procedure decides actual Domino equality by orientation, row and column. Equal coordinates on opposite orientations give unequal constructors.",
-      "blocking": false
+      "kind": "shadows_library_name",
+      "justification": "Auto-generated `deriving DecidableEq` helper inside `instDecidableEqDomino`; does not shadow any user or Mathlib symbol in scope."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.instDecidableEqHexagonElem.decEq",
-      "justification": "Equality of hexagon elements compares index and Bool at the specified length. At k=0 the type has no values to compare.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Auto-generated `deriving DecidableEq` helper inheriting `Fin (2 * k - 1)` from `HexagonElem k`; used only under `1 ≤ k`."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.instDecidableEqStepWord.decEq",
-      "justification": "The procedure compares underlying functions of valid words. The even-index proof constrains inputs and is proof-irrelevant for equality.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "Auto-generated `deriving DecidableEq` helper inheriting `p.val % 2 = 0` on `ℕ` from `StepWord`; benign unsigned parity check."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.instDecidableEqWidth3Vec.decEq",
-      "justification": "Equality compares bonded vectors at fixed length. At zero their coordinate functions are empty and all such vectors coincide.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Auto-generated `deriving DecidableEq` helper inheriting `Fin (2 * k - 1)` from `Width3Vec k`; used only at `k + 1` or under `1 ≤ k`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.instFintypeHexagonElem",
-      "justification": "The finite enumeration is transported from Fin(2k−1) × Bool. Its cardinality is zero at zero and twice the ordinary length for k≥1.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "`Fintype` instance for `HexagonElem k` via `Fin (2 * k - 1) × Bool`; used exclusively under `1 ≤ k` in `paper_prop2_slice_lattice`."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.instFintypeStepWord",
-      "justification": "Filtering functions by nonzero letters at even positions implements exactly StepWord, with one empty word at m=0.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "`Fintype` instance for `StepWord m` inheriting `p.val % 2 = 0` on `ℕ` strictly for unsigned even-index parity."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "DominoFlips.Challenge.isBlue",
-      "justification": "The Boolean tests natural (r+c)%2=0, making the origin blue. This fixes both flip direction and vertical weight sign.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "DominoFlips.Challenge.paper_lem3_um_involution",
-      "justification": "The word sum requires k≥1, the adjacent-coefficient and block statements k≥2, and the strict clause k=4 or k≥6. Coefficient differences are in ℤ. The separate length 2k′+3 permits k′=0.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "DominoFlips.Challenge.paper_prop2_slice_lattice",
-      "justification": "Each fitting domino has an anchor in the finite rectangle and two possible orientations. Tilings inject into the powerset of these candidates, so every Nat.card in the recurrence is finite.",
-      "blocking": false
-    },
-    {
       "kind": "modulo_operator",
-      "declaration": "DominoFlips.Challenge.paper_prop2_slice_lattice",
-      "justification": "The three covers require an even shared index across layers, an odd bottom source, or an odd top target. Adjacency uses natural values, never cyclic Fin arithmetic.",
-      "blocking": false
+      "justification": "Uses `(r + c) % 2 == 0` on `r, c : ℕ` strictly for chessboard parity; unsigned `ℕ` modulo has no negative-sign ambiguity."
     },
     {
+      "declaration": "DominoFlips.Challenge.paper_lem3_um_involution",
       "kind": "nat_truncating_sub",
-      "declaration": "DominoFlips.Challenge.paper_prop2_slice_lattice",
-      "justification": "For k≥1 the length L=2k−1 and size 4k−2 are ordinary differences. Summing L letters of value ≥−1 gives L+coordSum≥0 before Int.toNat. The rank test r−L is signed, including r=0.",
-      "blocking": false
+      "justification": "Uses `2 * k - 1` only under explicit guards `1 ≤ k` (Part 1), `2 ≤ k` (Parts 2, 4), or `k = 4 ∨ 6 ≤ k` (Part 5), so `2 * k - 1 ≥ 1` never underflows."
     },
     {
+      "declaration": "DominoFlips.Challenge.paper_prop2_slice_lattice",
+      "kind": "junk_value_api",
+      "justification": "Applies `Nat.card` only to `Tiling (rectBoard 3 (2 * m))`, which is provably finite (`DominoFlips.Tiling.instFintype`, transported via `tilingEquiv`), so `Nat.card` returns exact finite cardinality."
+    },
+    {
+      "declaration": "DominoFlips.Challenge.paper_prop2_slice_lattice",
+      "kind": "modulo_operator",
+      "justification": "Uses `x.idx.val % 2 = 0`, `x.idx.val % 2 = 1`, and `y.idx.val % 2 = 1` on `ℕ` strictly for unsigned index parity in the `hexCovBy` characterization."
+    },
+    {
+      "declaration": "DominoFlips.Challenge.paper_prop2_slice_lattice",
       "kind": "nat_truncating_sub",
+      "justification": "All `2 * k - 1` and `4 * k - 2` subtractions are guarded by `1 ≤ k`, and `Int.toNat` is applied to `(2 * k - 1 : ℤ) + (e T).coordSum`, which is always nonnegative by `Width3Vec.coordSum_bounds`."
+    },
+    {
       "declaration": "DominoFlips.Challenge.paper_prop4_rect_sym_failures",
-      "justification": "R−k is guarded by k≤R, including equality. All k in the two explicit finite sets are positive, protecting 4k−2. Minor differences use the Laurent ring.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Uses `R - k` under the explicit guard `k ≤ R` and `4 * k - 2` for `k ∈ {1, 2, 3, 4}`, so no natural-number subtraction ever truncates."
     },
     {
+      "declaration": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
       "kind": "junk_value_api",
-      "declaration": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
-      "justification": "The anchor/orientation powerset injection applies to every finite Young board, every worked rectangle and the staircase. A ψ-filtered subtype remains finite.",
-      "blocking": false
+      "justification": "Applies `Nat.card` only to `Tiling B` and subtypes of `Tiling B` for finite `B : Finset (ℕ × ℕ)`, which are provably finite (`DominoFlips.Tiling.instFintype`), so `Nat.card` never hits the infinite-set junk value `0`."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.paper_prop5_worked_and_staircase",
-      "justification": "The two ψ values are integers and the same conjunct proves ψ(T₀)≤ψ(T). Int.toNat therefore returns the exact difference, including zero at T₀.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Applies `Int.toNat` to `T.psi - T₀.psi` in direct conjunction with `T₀.psi ≤ T.psi`, guaranteeing `0 ≤ T.psi - T₀.psi` so `Int.toNat` never clamps."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "DominoFlips.Challenge.paper_thm1_width3_main",
-      "justification": "k≥1 makes 2k−1, 4k−2 and 4k−1 ordinary differences. Reflection is guarded by i≤4k−2. Negation of the shift follows its cast to ℤ. The odd-width clause includes k=0 without subtraction.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Uses `4 * k - 2`, `4 * k - 1`, `2 * k - 1`, and `4 * k - 2 - i` solely under explicit guards `1 ≤ k` and `i ≤ 4 * k - 2`, so no natural-number subtraction ever truncates."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "DominoFlips.Challenge.tilingRankCount",
-      "justification": "The counted subtype injects into finite tilings via its endpoint. Proofs of global minimality and existence of a length-k path add no multiplicity. Empty subtypes have genuine count zero.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "Applies `Nat.card` to a subtype of `Tiling B` for finite `B : Finset (ℕ × ℕ)`, which is provably finite (`DominoFlips.Tiling.instFintype` transported via `tilingEquiv`), so `Nat.card` always returns exact finite cardinality."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "DominoFlips.Challenge.upFlipCount",
-      "justification": "The counted subtype embeds into the product of two finite tiling types. Each directed endpoint pair is counted once regardless of the number of witnesses for its location.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "Applies `Nat.card` to a subtype of `Tiling B × Tiling B` for finite `B : Finset (ℕ × ℕ)`, which is provably finite (`DominoFlips.Tiling.instFintype`), so `Nat.card` always returns exact finite cardinality."
     }
   ],
-  "shipped_source_files": 14
+  "external_hypotheses": [],
+  "open_problems": []
 }

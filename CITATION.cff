@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Domino Flips on a Rectangle: Width-3 Rank Unimodality and a Computational Census"
+title: "Domino Flips Rank-Unimodality (Width 3x2k Lean 4; 5,097 Boards)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

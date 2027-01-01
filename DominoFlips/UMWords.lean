@@ -7,7 +7,10 @@ module
 
 public import DominoFlips.GeneratingFunction
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SimpRw
 
 /-!
 # UM-Words, Signed-Matching Cancellation, Reflection Involution, and Width-3 Unimodality
@@ -21,7 +24,7 @@ Formalizes the complete Phase 4 proof of rank-symmetry and rank-unimodality for 
   `D k = ∑ y ∈ W_k, q^(endHeight y)` over admissible UM-words of length `2k - 1`.
 - **Theorem 4 (`D_diff_eq_eventFree`, `D_block_decomp`)**: Reflection involution `phi`
   (events `A, B, T, T'`) on `W_k` (`k ≥ 2`) proving `a_j - a_{j+1} = f_{k,j}` (count of
-  event-free admissible words ending at `j`), explicit characterization by conditions 1–4
+  event-free admissible words ending at `j`), characterization by all five clauses of `SatisfiesCond14`
   (`eventFree_iff_conditions`), and `D k = ∑_{j < 2k} f_{k,j} [2j + 1]`.
 - **Theorem 5 (`width3_block_decomp`, `width3_rank_symmetric`, `width3_rank_unimodal`,
   `width3_transposed_rank_symmetric`, `width3_transposed_rank_unimodal`)**: Unconditional
@@ -1440,7 +1443,7 @@ private theorem event_kind_exclusive {m : ℕ} (y : StepWord m) (p : ℕ) :
     · rintro ⟨_, _, hh2, _⟩; omega
     · rintro ⟨_, hp0, _, _⟩; omega
 
-/-- Prefix heights agree strictly up to `p` under `phiAt y p`. -/
+/-- Step values for event A, used to compute prefix heights after the toggle at `p`. -/
 private theorem phiAt_val_of_A {k' : ℕ} (y : StepWord (2 * k' + 3)) {p : ℕ}
     (hA : EventA y p) (i : Fin (2 * k' + 3)) :
     (phiAt y p).val i =
@@ -1509,8 +1512,9 @@ private theorem prefixHeight_mirror_tail {m : ℕ} (y z : StepWord m) (m0 : ℕ)
       ih (by omega) (by omega), htail ⟨m0 + d, hlt⟩ (by dsimp only; omega), Tri.toInt_negate]
     ring
 
-/-- **Theorem 4 (i)**: `phiAt` mirrors every suffix height and in particular
-`endHeight (phiAt y p) = -1 - endHeight y`. -/
+/-- At an event, `phiAt` sends the final height `h` to `-1 - h`. Within the word, the same
+formula holds for prefix lengths from `p + 1` for A and B and from `p + 3` for T.
+For T′ the lemma asserts only the final-height identity. -/
 private theorem phiAt_heights_mirror {k' : ℕ} (y : StepWord (2 * k' + 3)) (p : ℕ)
     (hev : HasEvent y p) :
     (phiAt y p).endHeight = -1 - y.endHeight ∧
@@ -2122,7 +2126,7 @@ theorem prefixHeight_nonneg_of_eventFree {k' : ℕ} (y : StepWord (2 * k' + 3))
               Fin.ext (by dsimp only; omega)
             rw [hidx]; exact hm1
 
-/-- Explicit Conditions 1–4 characterizing event-free admissible UM-words (Phase 4 Theorem 4). -/
+/-- Five conditions characterizing event-free admissible UM-words for `k ≥ 2` (Phase 4 Theorem 4). -/
 def StepWord.SatisfiesCond14 {k' : ℕ} (y : StepWord (2 * k' + 3)) : Prop :=
   (∀ r ≤ 2 * k' + 3, 0 ≤ y.prefixHeight r) ∧
   (∀ p (hp : p + 1 < 2 * k' + 3), ¬ (y.val ⟨p, by omega⟩ = .pos ∧ y.val ⟨p + 1, hp⟩ = .neg)) ∧
@@ -2133,7 +2137,7 @@ def StepWord.SatisfiesCond14 {k' : ℕ} (y : StepWord (2 * k' + 3)) : Prop :=
       y.val ⟨2 * k' + 1, by omega⟩ = .zero ∧ y.val ⟨2 * k' + 2, by omega⟩ = .neg)
 
 /-- **Phase 4 Theorem 4 (Explicit Characterization)**:
-An UM-word of size `k ≥ 2` is admissible and event-free iff it satisfies Conditions 1–4. -/
+A UM-word of size `k ≥ 2` is admissible and event-free iff it satisfies all five clauses of `SatisfiesCond14`. -/
 theorem eventFree_iff_conditions {k' : ℕ} (y : StepWord (2 * k' + 3)) :
     (y.Admissible ∧ y.EventFree) ↔ y.SatisfiesCond14 := by
   constructor
@@ -2364,9 +2368,9 @@ theorem D_block_decomp {k : ℕ} (hk : 2 ≤ k) :
     (fun s hs => D_coeff_eq_zero_of_abs_ge (by omega) (by simpa using hs))
     (fun j _ => D_diff_eq_eventFree hk j)
 
-/-! ## Theorem 5: Unconditional Rank-Symmetry & Rank-Unimodality of Every `3 × 2k` Rectangle -/
+/-! ## Theorem 5: Rank-Symmetry & Rank-Unimodality of `3 × 2k` Rectangles for `k ≥ 1` -/
 
-/-- Total block multiplicity `F_{k, j} = [j = 1] + ∑_{i = 2}^k f_{i, j}` in `S_k`. -/
+/-- For `k ≥ 1` and `j < 2k`, the multiplicity of the centered row of radius `j` in `S k` is `[j = 1] + ∑_{i = 2}^k f_{i, j}`. -/
 def width3BlockMult (k j : ℕ) : ℕ :=
   (if j = 1 then 1 else 0) + ∑ i ∈ Finset.Icc 2 k, eventFreeCount i j
 
@@ -2602,7 +2606,7 @@ private theorem satisfiesCond14_appendPosPos {k' : ℕ} {y : StepWord (2 * k' + 
     simp only [appendPosPos, show ¬ (2 * (k' + 1) + 2 < 2 * k' + 3) by omega, ↓reduceDIte] at hlast
     cases hlast
 
-/-- Helper: existence of a `StepWord (2 * k' + 3)` satisfying Conditions 1–4 and ending at `j`
+/-- Helper: existence of a `StepWord (2 * k' + 3)` satisfying all five clauses of `SatisfiesCond14` and ending at `j`
 implies `0 < eventFreeCount (k' + 2) j`. -/
 private theorem eventFreeCount_pos_of_witness {k' j : ℕ}
     (y : StepWord (2 * k' + 3)) (hcond : y.SatisfiesCond14) (hend : y.endHeight = (j : ℤ)) :
@@ -2619,7 +2623,7 @@ private theorem eventFreeCount_pos_of_witness {k' j : ℕ}
   exact Finset.card_pos.mpr ⟨y, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hadm, hef, hend⟩⟩
 
 /-- **Step Inequality (`f_{k+1, j+2} ≥ f_{k, j}`)** for all `k ≥ 2`: appending `(+1, +1)` injects
-event-free words of size `k` ending at `j` into those of size `k + 1` ending at `j + 2`. -/
+admissible event-free words of size `k` ending at `j` into those of size `k + 1` ending at `j + 2`. -/
 theorem eventFreeCount_le_succ {k : ℕ} (hk : 2 ≤ k) (j : ℕ) :
     eventFreeCount k j ≤ eventFreeCount (k + 1) (j + 2) := by
   obtain ⟨k', rfl⟩ : ∃ k', k = k' + 2 := ⟨k - 2, by omega⟩
@@ -2658,7 +2662,7 @@ private def wordOfList {m : ℕ} (l : List Tri) (hl : l.length = m)
   val := fun p => l[p.val]'(by omega)
   even_nonzero := heven
 
-/-- Helper: check Conditions 1–4 by a decidable Fin-quantified form on explicit finite words. -/
+/-- Helper: verify the five clauses of `SatisfiesCond14` on explicit words using finite quantifiers. -/
 private theorem satisfiesCond14_of_decide {k' : ℕ} (y : StepWord (2 * k' + 3))
     (h1 : ∀ r : Fin (2 * k' + 4), 0 ≤ y.prefixHeight r.val)
     (h2 : ∀ p : Fin (2 * k' + 2), ¬ (y.val ⟨p.val, by omega⟩ = .pos ∧ y.val ⟨p.val + 1, by omega⟩ = .neg))

@@ -7,7 +7,9 @@ module
 
 public import DominoFlips.Board
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Universal Thurston Height Function and Unique Lowest Tiling for Young Diagrams
@@ -27,7 +29,9 @@ and prove unconditionally:
 5. **Main theorem (`young_unique_minimal_and_graded`)**: Every tileable Young diagram has a
    unique minimal tiling `T₀`, every tiling is reachable from `T₀` by a unique number of up-flips,
    and that up-flip rank equals `(T.psi - T₀.psi).toNat`.
-6. Transpose rank-reversal (`tilingRankCount_rectBoard_transpose`) for all rectangles `m × n`.
+6. Transpose rank reversal (`tilingRankCount_rectBoard_transpose`) through rank `M` for a
+   tileable rectangle when each minimal tiling reaches a maximal tiling in `M` up-flips
+   and that maximal tiling is reachable from every tiling.
 -/
 
 @[expose] public section
@@ -449,7 +453,7 @@ theorem eq_of_thurstonHeight_eq {B : Board} (hY : IsYoungBoard B) {T₁ T₂ : T
       · intro hmem
         exact absurd (T₂.subset_board _ hmem (by simp [Domino.cells])) hrc
 
-/-- **Thurston Local-Maximum Down-Flip Lemma**:
+/-- **Local-Maximum Down-Flip Lemma for the Thurston Height Function**:
 If `T₁` and `T₂` are tilings of a Young diagram `B` and `thurstonHeight T₁ i j < thurstonHeight T₂ i j`
 at some corner `(i, j)`, then `T₂` admits a downward `2 × 2` flip. -/
 theorem exists_downFlip_of_thurstonHeight_lt {B : Board} (hY : IsYoungBoard B)
@@ -596,8 +600,9 @@ theorem exists_downFlip_of_thurstonHeight_lt {B : Board} (hY : IsYoungBoard B)
     rw [Finset.union_sdiff_cancel_right hdisj, Finset.sdiff_union_of_subset hsubH]
 
 /-- **Universal Unique-Minimal & Graded Flip-Lattice Theorem for Young Diagrams**:
-Every tileable Young diagram `B` (including every tileable rectangle `rectBoard m n` and every
-staircase board `youngBoard parts`) has a unique minimal tiling `T₀`, every tiling `T` is
+Every tileable Young diagram `B` (including tileable rectangles and tileable
+staircase boards `youngBoard parts` with weakly decreasing row lengths) has a unique minimal
+tiling `T₀`. Every tiling `T` is
 reachable from `T₀` by a unique number of up-flips, and that up-flip rank equals
 `(T.psi - T₀.psi).toNat`. -/
 theorem young_unique_minimal_and_graded {B : Board} (hY : IsYoungBoard B)

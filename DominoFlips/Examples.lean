@@ -9,7 +9,6 @@ public import DominoFlips.UMWords
 public import DominoFlips.TransferDP
 public import Mathlib.Basic.Real.Basic
 
-import Mathlib.Tactic
 
 /-!
 # Worked Examples, Exact Small Rectangles, Non-Log-Concavity, and the 40-Square Staircase Counterexample

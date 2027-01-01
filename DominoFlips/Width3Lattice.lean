@@ -11,7 +11,7 @@ public import Mathlib.Order.Cover
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Width-3 Domino Flip Lattice `L_k` and Exact Bijection (Phase 4 Theorem 1 & Lemma 6(a))
@@ -24,10 +24,10 @@ Formalizes the exact coordinate lattice `Width3Vec k` (`L_k ⊆ {-1, 0, +1}^(2k-
   increasing a single coordinate of `v ∈ Width3Vec k` by `+1`.
 - **Theorem 1(c)**: `Width3Vec k` is a distributive lattice (closed under componentwise `min`/`max`),
   its cover relations are exactly `UnitStepUp`, `botVec k` is the unique minimal element, and
-  every tiling `T` has flip-rank `(2 * k - 1) + coordSum (toVec T)` (with top rank `4 * k - 2`).
-- **Theorem 1(d)**: `T.psi = coordSum (toVec T)` and `T.totalHorizWeight = k + coordSum (toVec T)`.
+  for `k ≥ 1`, every tiling `T` has flip-rank `(2 * k - 1) + (tilingToVec T).coordSum` (top rank `4 * k - 2`).
+- **Theorem 1(d)** gives `T.psi = (tilingToVec T).coordSum` and `T.totalHorizWeight = k + (tilingToVec T).coordSum` for `k ≥ 1`.
 - **Lemma 6(a)**: `Width3Vec k` is order-isomorphic to the lattice of order ideals of the
-  chain-of-hexagons poset `HexagonPoset k`, preserving cardinality = rank.
+  chain-of-hexagons poset `HexagonElem k`. The ideal type is `HexOrderIdeal k`, with ideal size equal to rank.
 -/
 
 @[expose] public section
